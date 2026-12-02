@@ -1684,12 +1684,6 @@ __r2.add(function(A){
 <script id="r2-gi-desk-js">
 (function(){if(!window.__r2a)return;
 var qa=function(s,r){return [].slice.call((r||document).querySelectorAll(s));};
-__r2a.add(function(A){var w=innerWidth;if(w<=768||w>=1800)return;
- /* features under the phones: the shorter phone wording, so they don't run to three or four lines */
- function nl(e){var r=document.createRange();r.selectNodeContents(e);var t={};[].forEach.call(r.getClientRects(),function(x){if(x.width>1)t[Math.round(x.top)]=1;});return Object.keys(t).length;}
- var X=[['Personalized gifts found via their social media.','Gifts picked from their social media.']];
- qa('.fts .ft-txt p').filter(function(p){return p.getClientRects().length;}).forEach(function(p,i){var m=p.querySelector('.text-mobile');if(!m||!m.textContent.trim())return;var mh=m.outerHTML,C=[m.textContent.trim()].concat(X[i]||[]);for(var k=0;k<C.length;k++){A.html(p,'<span class="text-desktop">'+A.esc(C[k])+'</span>'+mh);if(nl(p)<=2)break;}});
-});
 __r2a.add(function(A){var w=innerWidth;if(w<=768||w>=1600)return;
  /* overview on narrower laptops: four long, even lines, the same letter and word spacing throughout */
  var p=qa('p').filter(function(x){return x.getClientRects().length&&/^Give It finds/.test(x.textContent.trim());})[0];if(!p)return;

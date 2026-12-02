@@ -2219,10 +2219,10 @@ var R=function(e){return e.getBoundingClientRect();};
 function nl(p){var r=document.createRange();r.selectNodeContents(p);var t={};[].forEach.call(r.getClientRects(),function(x){if(x.width>1)t[Math.round(x.top)]=1;});return Object.keys(t).length;}
 function alts(el){var a=[el.textContent.trim()];var d=el.getAttribute('data-fit');if(d)d.split('||').forEach(function(x){var t=document.createElement('div');t.innerHTML=x;var m=t.querySelector('.text-desktop');var v=(m||t).textContent.trim();if(v&&a.indexOf(v)<0)a.push(v);});return a;}
 __r2a.add(function(A){var w=innerWidth;if(w<=768||w>=1800)return;
- /* "One suite, many services.": much larger, reaching the end of the white box, in a lighter weight */
+ /* "One suite, many services.": the same size as the other section headings, in a lighter weight */
  var s=q('.sec.ctx'),h=s&&q('h2',s),tk=s&&q('.tasks',s);
- if(h&&tk&&h.getClientRects().length){A.css(h,{'font-weight':'600','white-space':'nowrap','letter-spacing':'.005em'});var x=R(tk).right,f=parseFloat(getComputedStyle(h).fontSize);
-  for(var k=0;k<4;k++){A.css(h,{'font-size':f.toFixed(2)+'px'});var r=document.createRange();r.selectNodeContents(h);var b=r.getBoundingClientRect();f=f*(x-b.left)/b.width;}A.css(h,{'font-size':(f-.25).toFixed(2)+'px'});}
+ var ref=qa('#story h2').filter(function(x){return x.getClientRects().length&&/market|different/i.test(x.textContent);})[0];
+ if(h&&ref&&h.getClientRects().length)A.css(h,{'font-weight':'600','font-size':getComputedStyle(ref).fontSize});
  /* the icons sit in the middle of their white box: as much room above as below */
  if(tk&&tk.getClientRects().length){var cs=getComputedStyle(tk),pt=parseFloat(cs.paddingTop)||0,pb=parseFloat(cs.paddingBottom)||0,m=((pt+pb)/2).toFixed(1)+'px';A.css(tk,{'padding-top':m,'padding-bottom':m});}
  /* personas: airier quotes, always three lines (a shorter wording when needed) */
@@ -2231,8 +2231,6 @@ __r2a.add(function(A){var w=innerWidth;if(w<=768||w>=1800)return;
   for(var k=0;k<C.length;k++){A.html(p,A.esc(C[k]));if(nl(p)<=3)break;}});
  /* competitors: airier letters; the longest wording that still fits two lines */
  qa('.comp .cc .lt').forEach(function(e){if(!e.getClientRects().length)return;A.css(e,{'letter-spacing':'.045em'});var C=alts(e).sort(function(a,b){return b.length-a.length;});for(var k=0;k<C.length;k++){A.html(e,A.esc(C[k]));if(nl(e)<=2)break;}});
- /* flows: airier letters, with the shorter phone wording */
- qa('.dc p').forEach(function(p){if(!p.getClientRects().length)return;var d=q('.text-desktop',p),m=q('.text-mobile',p);A.css(p,{'letter-spacing':'.05em'});if(d){A.css(d,{'letter-spacing':'.05em'});/* the shorter phone wording, so each flow stays on two lines */if(m&&m.textContent.trim())A.html(d,A.esc(m.textContent.trim()));var r=document.createRange();r.selectNodeContents(p);var t={};[].forEach.call(r.getClientRects(),function(x){if(x.width>1)t[Math.round(x.top)]=1;});if(Object.keys(t).length>2){A.css(p,{'letter-spacing':'.03em'});A.css(d,{'letter-spacing':'.03em'});}}});
 });})();
 </script>
 </body></html>
