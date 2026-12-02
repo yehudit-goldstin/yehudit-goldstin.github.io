@@ -1484,6 +1484,14 @@ setTimeout(function(){if(el.classList.contains('show'))close();},16000);
 /* footer: airier letters at every width */
 html:root body footer{letter-spacing:.1em!important}
 </style>
+<style id="mobile-notes-r1">
+/* mobile only (up to 760px): a little more air between letters in the marquee, the "Let's work together" sentence and About */
+@media (max-width:760px){
+  .mq-set span{letter-spacing:.05em!important}
+  .contact p{letter-spacing:.04em!important}
+  .about .ab-body,.about .ab-em{letter-spacing:.05em!important;line-height:1.4!important}
+}
+</style>
 <script id="d80-home-js">
 (function(){try{var mq=matchMedia('(min-width:769px) and (max-width:1399px)');
 function lastRect(e){var r=document.createRange();r.selectNodeContents(e);var rs=r.getClientRects(),b=null;for(var i=0;i<rs.length;i++)if(rs[i].width>1&&(!b||rs[i].bottom>=b.bottom))b=rs[i];return b;}
