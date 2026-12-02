@@ -1212,20 +1212,15 @@ var addr=a.getAttribute('href').replace(/^mailto:/,'').split('?')[0];
 try{navigator.clipboard&&navigator.clipboard.writeText(addr).catch(function(){});}catch(e){}
 var t=document.createElement('div');t.className='m-toast';t.setAttribute('role','status');t.textContent=addr+' · copied';
 document.body.appendChild(t);setTimeout(function(){t.remove();},3200);});});}catch(e){}})();</script>
-<script>/* mobile: “Let's work together” spans exactly the last line of the text under it (first letter to last letter) */
+<script>/* mobile: the sentence under “Let's work together” a little larger; the heading spans its widest line and reaches a touch past it on both sides */
 (function(){try{var mq=matchMedia('(max-width:768px)');
-function vis(n){var r=document.createRange();r.selectNodeContents(n);return r.getClientRects().length>0;}
+function box(n){var r=document.createRange();r.selectNodeContents(n);var a=[].filter.call(r.getClientRects(),function(x){return x.width>1;});var L={};a.forEach(function(x){var t=Math.round(x.top);L[t]=L[t]||[1e9,-1e9];L[t][0]=Math.min(L[t][0],x.left);L[t][1]=Math.max(L[t][1],x.right);});var w=0;for(var t in L)w=Math.max(w,L[t][1]-L[t][0]);return w;}
 function fit(){document.querySelectorAll('.contact').forEach(function(c){var h=c.querySelector('h2'),p=c.querySelector('p');if(!h||!p)return;
-h.style.removeProperty('letter-spacing');h.style.removeProperty('padding-left');h.style.removeProperty('white-space');h.style.removeProperty('text-align');if(!mq.matches)return;
-var w=document.createTreeWalker(p,NodeFilter.SHOW_TEXT),n,chars=[];while(n=w.nextNode()){if(!vis(n))continue;for(var i=0;i<n.length;i++){if(/\s/.test(n.data[i]))continue;var r=document.createRange();r.setStart(n,i);r.setEnd(n,i+1);var b=r.getBoundingClientRect();if(b.width)chars.push({c:n.data[i],b:b});}}
-if(!chars.length)return;var last=chars[chars.length-1].b.top,line=chars.filter(function(x){return Math.abs(x.b.top-last)<4;});
-while(line.length&&/[.,!?]/.test(line[line.length-1].c))line.pop();if(!line.length)return;
-var L=line[0].b.left,R=line[line.length-1].b.right;var ins=parseFloat(getComputedStyle(p).fontSize)*.5;L-=ins;R=Math.max(R,chars[chars.length-1].b.right)+ins;var ins=parseFloat(getComputedStyle(p).fontSize)*.3;L-=ins;R=Math.max(R,chars[chars.length-1].b.right)+ins;h.style.whiteSpace='nowrap';h.style.setProperty('text-align','left','important');
-var hr=document.createRange();hr.selectNodeContents(h);var t=hr.getBoundingClientRect(),k=h.textContent.trim().length;
-h.style.setProperty('padding-left',(parseFloat(getComputedStyle(h).paddingLeft)+L-t.left)+'px','important');
-h.style.setProperty('letter-spacing',((R-L)-t.width)/(k-1)+'px','important');
-hr.selectNodeContents(h);t=hr.getBoundingClientRect();var ls=parseFloat(h.style.letterSpacing)||0;h.style.setProperty('letter-spacing',(ls+((R-L)-(t.width-ls))/(k-1))+'px','important');});}
-addEventListener('load',fit);addEventListener('resize',fit);document.addEventListener('transitionend',function(e){if(e.target.closest&&e.target.closest('.contact'))fit();});if(document.fonts)document.fonts.ready.then(fit);fit();}catch(e){}})();</script>
+['letter-spacing','padding-left','white-space','text-align'].forEach(function(k){h.style.removeProperty(k);});p.style.removeProperty('font-size');p.style.removeProperty('left');if(!mq.matches)return;
+h.style.setProperty('text-align','center','important');h.style.setProperty('padding-left','0px','important');p.style.setProperty('left','0px','important');
+var f=Math.min(18,Math.round(18*innerWidth/390*4)/4);p.style.setProperty('font-size',f+'px','important');h.style.whiteSpace='nowrap';
+var W=box(p)+2*f*.3,n=h.textContent.trim().length;for(var k=0;k<3;k++){var hw=box(h),ls=parseFloat(getComputedStyle(h).letterSpacing)||0;h.style.setProperty('letter-spacing',(ls+(W-hw)/Math.max(1,n-1)).toFixed(3)+'px','important');}});}
+addEventListener('load',fit);addEventListener('resize',fit);if(document.fonts)document.fonts.ready.then(fit);fit();setTimeout(fit,1500);}catch(e){}})();</script>
 <style>
 html body .cover-wrap{position:relative}
 @media (max-width:700px){
@@ -2151,6 +2146,10 @@ if(window.__r2a)__r2a.add(function(A){if(innerWidth<=768)return;
   put();for(var k=0;k<14&&P.some(function(p,i){return nl(p)>n0[i];});k++){f-=.25;put();}});
 });
 __r2.add(function(A){
+ function nl(e){var r=document.createRange();r.selectNodeContents(e);var t={};[].forEach.call(r.getClientRects(),function(x){if(x.width>1)t[Math.round(x.top)]=1;});return Object.keys(t).length;}
+ /* the first (longest) wording that fits in n lines */
+ function pick(el,C,n,wrap){for(var i=0;i<C.length;i++){A.html(el,wrap(C[i]));if(nl(el)<=n||i===C.length-1)return C[i];}}
+ function alts(el){var a=[el.textContent.trim()];var d=el.getAttribute('data-fit');if(d)d.split('||').forEach(function(x){var t=document.createElement('div');t.innerHTML=x;var m=t.querySelector('.text-mobile');var v=(m||t).textContent.trim();if(v&&a.indexOf(v)<0)a.push(v);});return a;}
  /* pick the first wording whose letters can be spaced at least `lo`; space it to end at x (never more than `hi`) */
  function fitLines(el,C,x,fs,lo,hi,st){var best=null;for(var i=0;i<C.length;i++){A.html(el,A.lines(C[i],st||''));var L=qa('.r2ln',el);var ls=A.fitLs(L,x,fs*lo);if(ls>=fs*lo-.01||i===C.length-1){best={T:C[i],ls:Math.max(fs*(lo-.02),Math.min(fs*hi,ls))};break;}}
   A.html(el,A.lines(best.T,(st||'')+'letter-spacing:'+best.ls.toFixed(2)+'px'));return best;}
@@ -2192,13 +2191,16 @@ __r2.add(function(A){
 
  /* problem / solution / value, why Eventy is different, competitors: the weight and spacing of Give It's colour boxes */
  var BX='font-weight:460;letter-spacing:.05em';
- qa('.summary:not(.diffc) .sc p').forEach(function(p){if(!p.getClientRects().length)return;var m=q('.text-mobile',p);var t=(m||p).textContent.trim();A.html(p,'<span class="text-mobile" style="'+BX+'">'+A.esc(t)+'</span>');});
+ var SM=[['Organizing an event is complex and takes time.','Organizing an event is complex and slow.','Event planning is complex and slow.'],['Automated actions that save time and effort.','Automated actions save time and effort.','Automation saves time and effort.'],['All event tasks in one place, live and synced.','All event tasks in one synced place.','Every task in one synced place.']];
+ qa('.summary:not(.diffc) .sc p').filter(function(p){return p.getClientRects().length;}).forEach(function(p,i){if(!SM[i])return;pick(p,SM[i],2,function(t){return '<span class="text-mobile" style="'+BX+'">'+A.esc(t)+'</span>';});});
  var D=[['Relevant info syncs live','with all suppliers.'],['Eventy also adds every','extra service needed.'],['Every detail organized,','easy to view and edit.']];
  qa('.diffc .sc').forEach(function(sc,i){var p=q('p',sc);if(!p||!D[i]||!p.offsetParent)return;A.html(p,A.lines(D[i],BX));A.css(p,{'white-space':'normal'});});
- qa('.comp .cc .lt').forEach(function(e){if(!e.getClientRects().length)return;if(/^Overloaded screens/.test(e.textContent.trim()))A.html(e,'Cluttered screens bury the key information.');A.css(e,{'font-weight':'460','letter-spacing':'.05em'});});
+ qa('.comp .cc .lt').forEach(function(e){if(!e.getClientRects().length)return;var C=alts(e);A.css(e,{'font-weight':'460','letter-spacing':'.05em'});pick(e,C,2,function(t){return A.esc(t);});});
 
- /* where it comes alive: a little less air between the letters */
- qa('.decs .dc p .text-mobile, .dc p .text-mobile').forEach(function(sp){var L=qa('.ln',sp);if(!L.length)return;var T=L.map(function(x){return x.textContent;});A.html(sp,T.map(function(t){return '<span class="ln" style="letter-spacing:.095em">'+A.esc(t)+'</span>';}).join(' '));});
+ /* where it comes alive: the colour boxes' weight and line height, letters spaced between the two earlier versions */
+ qa('.decs .dc p .text-mobile, .dc p .text-mobile').forEach(function(sp){var L=qa('.ln',sp);if(!L.length)return;var T=L.map(function(x){return x.textContent;});A.html(sp,T.map(function(t){return '<span class="ln" style="letter-spacing:.108em;font-weight:460;line-height:1.6">'+A.esc(t)+'</span>';}).join(' '));});
+ /* "Flow 1" … a little closer to its title */
+ qa('.dc small').forEach(function(s){if(!s.getClientRects().length)return;var mb=parseFloat(getComputedStyle(s).marginBottom)||0;A.css(s,{'margin-bottom':(mb/2).toFixed(1)+'px'});});
 
  /* what guided the design: a little larger, one line each, inside the margins */
  var CT=['Data entry feels like play.','Tech does the work.','Every step can wait.','One clear, simple system.'];

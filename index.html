@@ -1230,20 +1230,15 @@ var addr=a.getAttribute('href').replace(/^mailto:/,'').split('?')[0];
 try{navigator.clipboard&&navigator.clipboard.writeText(addr).catch(function(){});}catch(e){}
 var t=document.createElement('div');t.className='m-toast';t.setAttribute('role','status');t.textContent=addr+' · copied';
 document.body.appendChild(t);setTimeout(function(){t.remove();},3200);});});}catch(e){}})();</script>
-<script>/* mobile: “Let's work together” spans exactly the last line of the text under it (first letter to last letter) */
+<script>/* mobile: the sentence under “Let's work together” a little larger; the heading spans its widest line and reaches a touch past it on both sides */
 (function(){try{var mq=matchMedia('(max-width:768px)');
-function vis(n){var r=document.createRange();r.selectNodeContents(n);return r.getClientRects().length>0;}
+function box(n){var r=document.createRange();r.selectNodeContents(n);var a=[].filter.call(r.getClientRects(),function(x){return x.width>1;});var L={};a.forEach(function(x){var t=Math.round(x.top);L[t]=L[t]||[1e9,-1e9];L[t][0]=Math.min(L[t][0],x.left);L[t][1]=Math.max(L[t][1],x.right);});var w=0;for(var t in L)w=Math.max(w,L[t][1]-L[t][0]);return w;}
 function fit(){document.querySelectorAll('.contact').forEach(function(c){var h=c.querySelector('h2'),p=c.querySelector('p');if(!h||!p)return;
-h.style.removeProperty('letter-spacing');h.style.removeProperty('padding-left');h.style.removeProperty('white-space');h.style.removeProperty('text-align');if(!mq.matches)return;
-var w=document.createTreeWalker(p,NodeFilter.SHOW_TEXT),n,chars=[];while(n=w.nextNode()){if(!vis(n))continue;for(var i=0;i<n.length;i++){if(/\s/.test(n.data[i]))continue;var r=document.createRange();r.setStart(n,i);r.setEnd(n,i+1);var b=r.getBoundingClientRect();if(b.width)chars.push({c:n.data[i],b:b});}}
-if(!chars.length)return;var last=chars[chars.length-1].b.top,line=chars.filter(function(x){return Math.abs(x.b.top-last)<4;});
-while(line.length&&/[.,!?]/.test(line[line.length-1].c))line.pop();if(!line.length)return;
-var L=line[0].b.left,R=line[line.length-1].b.right;var ins=parseFloat(getComputedStyle(p).fontSize)*.5;L-=ins;R=Math.max(R,chars[chars.length-1].b.right)+ins;var ins=parseFloat(getComputedStyle(p).fontSize)*.3;L-=ins;R=Math.max(R,chars[chars.length-1].b.right)+ins;h.style.whiteSpace='nowrap';h.style.setProperty('text-align','left','important');
-var hr=document.createRange();hr.selectNodeContents(h);var t=hr.getBoundingClientRect(),k=h.textContent.trim().length;
-h.style.setProperty('padding-left',(parseFloat(getComputedStyle(h).paddingLeft)+L-t.left)+'px','important');
-h.style.setProperty('letter-spacing',((R-L)-t.width)/(k-1)+'px','important');
-hr.selectNodeContents(h);t=hr.getBoundingClientRect();var ls=parseFloat(h.style.letterSpacing)||0;h.style.setProperty('letter-spacing',(ls+((R-L)-(t.width-ls))/(k-1))+'px','important');});}
-addEventListener('load',fit);addEventListener('resize',fit);document.addEventListener('transitionend',function(e){if(e.target.closest&&e.target.closest('.contact'))fit();});if(document.fonts)document.fonts.ready.then(fit);fit();}catch(e){}})();</script>
+['letter-spacing','padding-left','white-space','text-align'].forEach(function(k){h.style.removeProperty(k);});p.style.removeProperty('font-size');p.style.removeProperty('left');if(!mq.matches)return;
+h.style.setProperty('text-align','center','important');h.style.setProperty('padding-left','0px','important');p.style.setProperty('left','0px','important');
+var f=Math.min(18,Math.round(18*innerWidth/390*4)/4);p.style.setProperty('font-size',f+'px','important');h.style.whiteSpace='nowrap';
+var W=box(p)+2*f*.3,n=h.textContent.trim().length;for(var k=0;k<3;k++){var hw=box(h),ls=parseFloat(getComputedStyle(h).letterSpacing)||0;h.style.setProperty('letter-spacing',(ls+(W-hw)/Math.max(1,n-1)).toFixed(3)+'px','important');}});}
+addEventListener('load',fit);addEventListener('resize',fit);if(document.fonts)document.fonts.ready.then(fit);fit();setTimeout(fit,1500);}catch(e){}})();</script>
 <script>(function(){function pos(){var s=document.querySelector('.hero .scroll'),pd=document.querySelector('.hero h1 .h1-pd');if(!s||!pd)return;s.style.left='';s.style.top='';s.style.transform='';s.style.removeProperty('translate');var sk=document.querySelector('.hero .stickers'),sm=document.querySelector('.hero h1 .stk.small'),h=document.querySelector('.hero'),h1=document.querySelector('.hero h1');if(sk){sk.style.top='';sk.style.right='';}if(sm){sm.style.top='';sm.style.right='';}if(innerWidth<761)return;var S=Math.min(144,Math.round(innerWidth*.11)),l2=document.querySelector('.hero .lead2');s.style.transform='scale('+(S/s.offsetWidth)+')';var r=document.createRange();r.selectNodeContents(pd);var rr=r.getBoundingClientRect().right,q=s.getBoundingClientRect(),lt=l2?l2.getBoundingClientRect().top:q.top;s.style.left=Math.round(rr+51-q.left)+'px';var lb=l2?l2.getBoundingClientRect():q;s.style.top=Math.round(lb.top+lb.height/2-S/2-24-q.top)+'px';if(sk&&sm){var place=function(inw){sk.style.right=inw+'px';var h1r=h1.getBoundingClientRect(),br=sk.querySelector('.stk.big').getBoundingClientRect();sm.style.right=Math.round(h1r.right-(br.left-18+sm.offsetWidth))+'px';sm.style.top=Math.round(br.top+br.height*.9-h1r.top)+'px';};place(0);if(innerWidth>=1800){var L0=sm.getBoundingClientRect().left,free=L0-rr-S;place(Math.max(0,Math.min(90,Math.round(free-110))));}}if(sm){var smr=sm.getBoundingClientRect(),q2=s.getBoundingClientRect();s.style.left=Math.round((parseFloat(s.style.left)||0)+((rr+smr.left)/2-q2.width/2-q2.left))+'px';}if(window.__ringFit)window.__ringFit();}pos();addEventListener('resize',pos);addEventListener('load',pos);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(pos);})();</script>
 <script>(function(){function c(){var gt=document.querySelector('#giveit .text'),ph=document.querySelector('#gishot');if(!gt||!ph)return;gt.style.transform='';return;var a=gt.getBoundingClientRect(),b=ph.getBoundingClientRect();gt.style.transform='translateY('+Math.round((b.top+b.height/2)-(a.top+a.height/2))+'px)';}function r(){setTimeout(c,60);}addEventListener('load',r);addEventListener('resize',r);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(r);r();})();</script>
 <style id="m-hero-pd">
@@ -1570,12 +1565,13 @@ addEventListener('resize',function(){sch();});addEventListener('load',function()
 <style id="r2-home">
 @media (max-width:768px){
   /* intro text under "Product Designer": airier letters */
-  html:root body .hero-row .lead .lead-short .ld1,html:root body .hero-row .lead .lead-short .ld2{letter-spacing:calc(clamp(0px,max(calc((88vw - 32px) * .001004 - .04px),calc((88vw - 32px) * .032352 - 9.408px)),2.52px) + 1.2px)!important}
+  html:root body .hero-row .lead .lead-short .ld1,html:root body .hero-row .lead .lead-short .ld2{letter-spacing:calc(clamp(0px,max(calc((88vw - 32px) * .001004 - .04px),calc((88vw - 32px) * .032352 - 9.408px)),2.52px) + .85px)!important}
   /* View case study: stays in its upper place, no rising while scrolling */
   html:root body #projects .project .case.cs,html:root body #projects .project:not(.inview) .case.cs{transform:none!important;translate:none!important;transition:none!important}
-  /* About: lines a little closer, airier letters, the last three lines softly bold */
+  /* About: airier letters; the first line softly bold, the three under it regular */
   html:root body .about .ab-body,html:root body .about .ab-em{letter-spacing:.06em!important}
-  html:root body .about .ab-em{font-weight:500!important}
+  html:root body .about .ab-body{font-weight:500!important}
+  html:root body .about .ab-em{font-weight:400!important}
   /* About flowers: all five a little higher, together */
   html:root body .about .portrait .fl-art{translate:0 -9.2%}
 }

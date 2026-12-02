@@ -798,20 +798,15 @@ var addr=a.getAttribute('href').replace(/^mailto:/,'').split('?')[0];
 try{navigator.clipboard&&navigator.clipboard.writeText(addr).catch(function(){});}catch(e){}
 var t=document.createElement('div');t.className='m-toast';t.setAttribute('role','status');t.textContent=addr+' · copied';
 document.body.appendChild(t);setTimeout(function(){t.remove();},3200);});});}catch(e){}})();</script>
-<script>/* mobile: “Let's work together” spans exactly the last line of the text under it (first letter to last letter) */
+<script>/* mobile: the sentence under “Let's work together” a little larger; the heading spans its widest line and reaches a touch past it on both sides */
 (function(){try{var mq=matchMedia('(max-width:768px)');
-function vis(n){var r=document.createRange();r.selectNodeContents(n);return r.getClientRects().length>0;}
+function box(n){var r=document.createRange();r.selectNodeContents(n);var a=[].filter.call(r.getClientRects(),function(x){return x.width>1;});var L={};a.forEach(function(x){var t=Math.round(x.top);L[t]=L[t]||[1e9,-1e9];L[t][0]=Math.min(L[t][0],x.left);L[t][1]=Math.max(L[t][1],x.right);});var w=0;for(var t in L)w=Math.max(w,L[t][1]-L[t][0]);return w;}
 function fit(){document.querySelectorAll('.contact').forEach(function(c){var h=c.querySelector('h2'),p=c.querySelector('p');if(!h||!p)return;
-h.style.removeProperty('letter-spacing');h.style.removeProperty('padding-left');h.style.removeProperty('white-space');h.style.removeProperty('text-align');if(!mq.matches)return;
-var w=document.createTreeWalker(p,NodeFilter.SHOW_TEXT),n,chars=[];while(n=w.nextNode()){if(!vis(n))continue;for(var i=0;i<n.length;i++){if(/\s/.test(n.data[i]))continue;var r=document.createRange();r.setStart(n,i);r.setEnd(n,i+1);var b=r.getBoundingClientRect();if(b.width)chars.push({c:n.data[i],b:b});}}
-if(!chars.length)return;var last=chars[chars.length-1].b.top,line=chars.filter(function(x){return Math.abs(x.b.top-last)<4;});
-while(line.length&&/[.,!?]/.test(line[line.length-1].c))line.pop();if(!line.length)return;
-var L=line[0].b.left,R=line[line.length-1].b.right;var ins=parseFloat(getComputedStyle(p).fontSize)*.5;L-=ins;R=Math.max(R,chars[chars.length-1].b.right)+ins;var ins=parseFloat(getComputedStyle(p).fontSize)*.3;L-=ins;R=Math.max(R,chars[chars.length-1].b.right)+ins;h.style.whiteSpace='nowrap';h.style.setProperty('text-align','left','important');
-var hr=document.createRange();hr.selectNodeContents(h);var t=hr.getBoundingClientRect(),k=h.textContent.trim().length;
-h.style.setProperty('padding-left',(parseFloat(getComputedStyle(h).paddingLeft)+L-t.left)+'px','important');
-h.style.setProperty('letter-spacing',((R-L)-t.width)/(k-1)+'px','important');
-hr.selectNodeContents(h);t=hr.getBoundingClientRect();var ls=parseFloat(h.style.letterSpacing)||0;h.style.setProperty('letter-spacing',(ls+((R-L)-(t.width-ls))/(k-1))+'px','important');});}
-addEventListener('load',fit);addEventListener('resize',fit);document.addEventListener('transitionend',function(e){if(e.target.closest&&e.target.closest('.contact'))fit();});if(document.fonts)document.fonts.ready.then(fit);fit();}catch(e){}})();</script>
+['letter-spacing','padding-left','white-space','text-align'].forEach(function(k){h.style.removeProperty(k);});p.style.removeProperty('font-size');p.style.removeProperty('left');if(!mq.matches)return;
+h.style.setProperty('text-align','center','important');h.style.setProperty('padding-left','0px','important');p.style.setProperty('left','0px','important');
+var f=Math.min(18,Math.round(18*innerWidth/390*4)/4);p.style.setProperty('font-size',f+'px','important');h.style.whiteSpace='nowrap';
+var W=box(p)+2*f*.3,n=h.textContent.trim().length;for(var k=0;k<3;k++){var hw=box(h),ls=parseFloat(getComputedStyle(h).letterSpacing)||0;h.style.setProperty('letter-spacing',(ls+(W-hw)/Math.max(1,n-1)).toFixed(3)+'px','important');}});}
+addEventListener('load',fit);addEventListener('resize',fit);if(document.fonts)document.fonts.ready.then(fit);fit();setTimeout(fit,1500);}catch(e){}})();</script>
 <style id="mobile-v3">
 /* =====================================================================
    mobile-v3 – phone-only layout (max-width:700px). Desktop untouched:
@@ -1631,6 +1626,10 @@ api.run=run;return api;};window.__r2=__r2mk('(max-width:768px)');window.__r2a=__
   html:root body .fts>svg.ft-arrow:nth-of-type(1) .dca-h,html:root body .fts>svg.ft-arrow:nth-of-type(4) .dca-h{fill:rgb(239,10,128)!important;stroke:rgb(239,10,128)!important}
   html:root body .fts>svg.ft-arrow:nth-of-type(2) .dca-l{stroke:rgb(227,168,60)!important}
   html:root body .fts>svg.ft-arrow:nth-of-type(2) .dca-h{fill:rgb(227,168,60)!important;stroke:rgb(227,168,60)!important}
+  /* features: the phones keep their tilt from the start, no movement; they sit alternately towards the right and the left of their colour box */
+  html:root body .fts .ft-vis,html:root body .fts .ft-vis *{transition:none!important;animation:none!important}
+  html:root body .fts>article.ft.ft:nth-of-type(odd) .ft-vis .ph.ph.ph{transform:translateX(15%) rotate(3deg) translateY(-6px)!important}
+  html:root body .fts>article.ft.ft:nth-of-type(even) .ft-vis .ph.ph.ph{transform:translateX(-15%) rotate(-3deg) translateY(-6px)!important}
   /* next project: the name closer to its line, both a little lower; the arrow stays */
   html:root body a.nextp h3{transform:translateY(11px)}
   html:root body a.nextp p{transform:translateY(5px)}
