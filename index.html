@@ -1,4 +1,6 @@
-<!doctype html><html><head>
+<!doctype html><html><head><script id="r2-noresize">/* phones: scrolling makes the browser bar slide in and out, which reports a "resize" with the same width; ignore those so no text is re-fitted mid-scroll */
+(function(){try{var w=innerWidth,mq=matchMedia('(max-width:768px)');addEventListener('resize',function(e){var nw=innerWidth;if(e.isTrusted&&nw===w&&mq.matches){e.stopImmediatePropagation();return;}w=nw;},true);}catch(e){}})();</script>
+
 <style id="d93-pre">html.d93w body{opacity:0!important}html.d93g body{transition:opacity .28s ease}</style>
 <script>(function(){var d=document.documentElement;d.classList.add('d93w');setTimeout(function(){d.classList.remove('d93w');},3200);})();</script>
 <meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
@@ -1236,7 +1238,7 @@ h.style.removeProperty('letter-spacing');h.style.removeProperty('padding-left');
 var w=document.createTreeWalker(p,NodeFilter.SHOW_TEXT),n,chars=[];while(n=w.nextNode()){if(!vis(n))continue;for(var i=0;i<n.length;i++){if(/\s/.test(n.data[i]))continue;var r=document.createRange();r.setStart(n,i);r.setEnd(n,i+1);var b=r.getBoundingClientRect();if(b.width)chars.push({c:n.data[i],b:b});}}
 if(!chars.length)return;var last=chars[chars.length-1].b.top,line=chars.filter(function(x){return Math.abs(x.b.top-last)<4;});
 while(line.length&&/[.,!?]/.test(line[line.length-1].c))line.pop();if(!line.length)return;
-var L=line[0].b.left,R=line[line.length-1].b.right;h.style.whiteSpace='nowrap';h.style.setProperty('text-align','left','important');
+var L=line[0].b.left,R=line[line.length-1].b.right;var ins=parseFloat(getComputedStyle(p).fontSize)*.5;L-=ins;R=Math.max(R,chars[chars.length-1].b.right)+ins;h.style.whiteSpace='nowrap';h.style.setProperty('text-align','left','important');
 var hr=document.createRange();hr.selectNodeContents(h);var t=hr.getBoundingClientRect(),k=h.textContent.trim().length;
 h.style.setProperty('padding-left',(parseFloat(getComputedStyle(h).paddingLeft)+L-t.left)+'px','important');
 h.style.setProperty('letter-spacing',((R-L)-t.width)/(k-1)+'px','important');
@@ -1484,14 +1486,6 @@ setTimeout(function(){if(el.classList.contains('show'))close();},16000);
 /* footer: airier letters at every width */
 html:root body footer{letter-spacing:.1em!important}
 </style>
-<style id="mobile-notes-r1">
-/* mobile only (up to 760px): a little more air between letters in the marquee, the "Let's work together" sentence and About */
-@media (max-width:760px){
-  .mq-set span{letter-spacing:.05em!important}
-  .contact p{letter-spacing:.04em!important}
-  .about .ab-body,.about .ab-em{letter-spacing:.05em!important;line-height:1.4!important}
-}
-</style>
 <script id="d80-home-js">
 (function(){try{var mq=matchMedia('(min-width:769px) and (max-width:1399px)');
 function lastRect(e){var r=document.createRange();r.selectNodeContents(e);var rs=r.getClientRects(),b=null;for(var i=0;i<rs.length;i++)if(rs[i].width>1&&(!b||rs[i].bottom>=b.bottom))b=rs[i];return b;}
@@ -1555,6 +1549,36 @@ addEventListener('pageshow',function(e){if(e.persisted){d.classList.remove('d93w
 /* no jumps: blocks appear with a soft fade only, without sliding */
 html:root body .rv,html:root body .rv:not(.in),html:root body .rv.in{transform:none!important;translate:none!important}
 </style>
+<style id="r2-home">
+@media (max-width:768px){
+  /* intro text under "Product Designer": airier letters */
+  html:root body .hero-row .lead .lead-short .ld1,html:root body .hero-row .lead .lead-short .ld2{letter-spacing:calc(clamp(0px,max(calc((88vw - 32px) * .001004 - .04px),calc((88vw - 32px) * .032352 - 9.408px)),2.52px) + 1.2px)!important}
+  /* View case study: stays in its upper place, no rising while scrolling */
+  html:root body #projects .project .case.cs,html:root body #projects .project:not(.inview) .case.cs{transform:none!important;translate:none!important;transition:none!important}
+  /* About: lines a little closer, airier letters, the last three lines softly bold */
+  html:root body .about .ab-body,html:root body .about .ab-em{letter-spacing:.06em!important}
+  html:root body .about .ab-body{line-height:1.55!important}
+  html:root body .about .ab-em{line-height:1.55!important;margin-top:12px!important;font-weight:500!important}
+}
+</style>
+<style id="r2-shared">
+@media (max-width:768px){
+  /* Let's work together: the sentence a little smaller with airier letters (the heading now reaches a little past it on both sides) */
+  html:root body .contact p{font-size:16px!important;letter-spacing:.1em!important}
+  /* popup: closer to the bottom of the screen; never shown while the menu is open */
+  html:root body #desk-tip{bottom:calc(8px + env(safe-area-inset-bottom,0px))}
+  html:has(header.open) body #desk-tip,html:has(header.m-open) body #desk-tip{opacity:0!important;visibility:hidden!important;pointer-events:none!important;transition:none!important}
+}
+</style>
+<script id="r2-shared-js">
+/* phone popup: half the empty room under the text */
+(function(){try{var el=document.getElementById('desk-tip');if(!el)return;var mq=matchMedia('(max-width:768px)');
+function run(){el.style.removeProperty('min-height');if(!mq.matches)return;var inn=el.querySelector('.dt-in');if(!inn)return;
+ var r=el.getBoundingClientRect(),c=inn.getBoundingClientRect().bottom-r.top;var h=r.height;if(h>c+1)el.style.setProperty('min-height',((h+c)/2).toFixed(1)+'px','important');}
+var t;function sch(d){clearTimeout(t);t=setTimeout(run,d==null?200:d);}
+addEventListener('resize',function(){sch();});addEventListener('load',function(){sch(50);setTimeout(run,1200);});if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){sch(60);});sch(0);
+}catch(e){}})();
+</script>
 </body></html>
 
 <style id="d97-home">

@@ -1,4 +1,6 @@
-<!doctype html><html><head>
+<!doctype html><html><head><script id="r2-noresize">/* phones: scrolling makes the browser bar slide in and out, which reports a "resize" with the same width; ignore those so no text is re-fitted mid-scroll */
+(function(){try{var w=innerWidth,mq=matchMedia('(max-width:768px)');addEventListener('resize',function(e){var nw=innerWidth;if(e.isTrusted&&nw===w&&mq.matches){e.stopImmediatePropagation();return;}w=nw;},true);}catch(e){}})();</script>
+
 <style id="d93-pre">html.d93w body{opacity:0!important}html.d93g body{transition:opacity .28s ease}</style>
 <script>(function(){var d=document.documentElement;d.classList.add('d93w');setTimeout(function(){d.classList.remove('d93w');},3200);})();</script>
 <style id="nav-preload">.dmenu{display:none}html:not(.nav-ready) #mainnav,html:not(.nav-ready) #mainnav *,html:not(.nav-ready) header .dmenu,html:not(.nav-ready) header .dmenu *{transition:none!important}@media (min-width:769px){html:not(.nav-ready) header:not(.open) #mainnav{visibility:hidden!important}}</style><script>(function(){var d=document.documentElement;function ok(){requestAnimationFrame(function(){requestAnimationFrame(function(){setTimeout(function(){d.classList.add('nav-ready');},120);});});}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ok);else ok();})();</script><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
@@ -804,7 +806,7 @@ h.style.removeProperty('letter-spacing');h.style.removeProperty('padding-left');
 var w=document.createTreeWalker(p,NodeFilter.SHOW_TEXT),n,chars=[];while(n=w.nextNode()){if(!vis(n))continue;for(var i=0;i<n.length;i++){if(/\s/.test(n.data[i]))continue;var r=document.createRange();r.setStart(n,i);r.setEnd(n,i+1);var b=r.getBoundingClientRect();if(b.width)chars.push({c:n.data[i],b:b});}}
 if(!chars.length)return;var last=chars[chars.length-1].b.top,line=chars.filter(function(x){return Math.abs(x.b.top-last)<4;});
 while(line.length&&/[.,!?]/.test(line[line.length-1].c))line.pop();if(!line.length)return;
-var L=line[0].b.left,R=line[line.length-1].b.right;h.style.whiteSpace='nowrap';h.style.setProperty('text-align','left','important');
+var L=line[0].b.left,R=line[line.length-1].b.right;var ins=parseFloat(getComputedStyle(p).fontSize)*.5;L-=ins;R=Math.max(R,chars[chars.length-1].b.right)+ins;h.style.whiteSpace='nowrap';h.style.setProperty('text-align','left','important');
 var hr=document.createRange();hr.selectNodeContents(h);var t=hr.getBoundingClientRect(),k=h.textContent.trim().length;
 h.style.setProperty('padding-left',(parseFloat(getComputedStyle(h).paddingLeft)+L-t.left)+'px','important');
 h.style.setProperty('letter-spacing',((R-L)-t.width)/(k-1)+'px','important');
@@ -990,9 +992,11 @@ addEventListener('load',fit);addEventListener('resize',fit);document.addEventLis
 <script>/* mobile-v3 (max-width:700px only): screens strip opens on its middle phone and the phones shrink towards the sides; flow headings keep their size when the charts are scaled */
 (function(){try{var mq=matchMedia('(max-width:700px)');
 var c=document.querySelector('.cover.cover2.s6'),f=c&&c.querySelector('.fan');
-function k(){if(!f)return;var ps=f.querySelectorAll('.ph');if(!mq.matches){[].forEach.call(ps,function(p){['--s','--r','--y','z-index'].forEach(function(n){p.style.removeProperty(n)})});return}var cw=c.clientWidth,mid=c.scrollLeft+cw/2,pitch=1;[].forEach.call(ps,function(p){pitch=Math.max(pitch,p.offsetWidth+2*(parseFloat(getComputedStyle(p).marginLeft)||0))});[].forEach.call(ps,function(p){var d=(p.offsetLeft+p.offsetWidth/2-mid)/pitch,a=Math.min(2,Math.abs(d)),g=d<0?-1:1;p.style.setProperty('--s',(1.07-.135*a).toFixed(3));p.style.setProperty('--r',(g*6*a).toFixed(2)+'deg');p.style.setProperty('--y',(5.5*a).toFixed(2)+'%');p.style.zIndex=String(20-Math.round(Math.abs(d)*4))})}
+function k(){if(!f)return;var ps=f.querySelectorAll('.ph');if(!mq.matches){[].forEach.call(ps,function(p){['--s','--r','--y','z-index'].forEach(function(n){p.style.removeProperty(n)})});return}var cw=c.clientWidth,mid=c.scrollLeft+cw/2,pitch=(k._n===ps.length&&k._w===cw&&k._p)||0;if(!pitch){pitch=1;[].forEach.call(ps,function(p){pitch=Math.max(pitch,p.offsetWidth+2*(parseFloat(getComputedStyle(p).marginLeft)||0))});k._p=pitch;k._n=ps.length;k._w=cw;}
+/* phones: read every position first, then write, and leave the far-away copies alone, so swiping stays smooth */
+var C=[].map.call(ps,function(p){return p.offsetLeft+p.offsetWidth/2;});[].forEach.call(ps,function(p,i){var d=(C[i]-mid)/pitch,a=Math.min(2,Math.abs(d)),g=d<0?-1:1;var key=Math.abs(d)>=2.5?('f'+g):'';if(key&&p._k===key)return;p._k=key;p.style.setProperty('--s',(1.07-.135*a).toFixed(3));p.style.setProperty('--r',(g*6*a).toFixed(2)+'deg');p.style.setProperty('--y',(5.5*a).toFixed(2)+'%');p.style.zIndex=String(20-Math.round(Math.min(Math.abs(d),4.5)*4))})}
 function loop(){if(!f||!mq.matches||f.dataset.loop)return;var seq=['fl2','fl','fm','fr','fr2'].map(function(n){return f.querySelector('.ph.'+n)});if(seq.some(function(p){return !p}))return;f.dataset.loop='1';seq.forEach(function(p,i){p.style.order=String(20+i)});[-4,-3,-2,-1,1,2,3,4].forEach(function(s){seq.forEach(function(p,i){var n=p.cloneNode(true);n.classList.add('fc');n.setAttribute('aria-hidden','true');n.style.order=String(20+s*5+i);f.appendChild(n)})})}
-function wrap(){if(!f||!mq.matches||!f.dataset.loop)return;var m=f.querySelector('.fm');if(!m)return;var S=5*(m.offsetWidth+2*(parseFloat(getComputedStyle(m).marginLeft)||0)),x0=m.offsetLeft+m.offsetWidth/2-c.clientWidth/2,d=c.scrollLeft-x0;if(Math.abs(d)>S*.5){var sv=c.style.scrollSnapType;c.style.scrollSnapType='none';c.scrollLeft+=(d>0?-S:S);k();c.getBoundingClientRect();requestAnimationFrame(function(){requestAnimationFrame(function(){c.style.scrollSnapType=sv;});});}}
+function wrap(){return;/* phones: no jump back to the middle copy any more; there are copies enough on both sides for any swipe */if(!f||!mq.matches||!f.dataset.loop)return;var m=f.querySelector('.fm');if(!m)return;var S=5*(m.offsetWidth+2*(parseFloat(getComputedStyle(m).marginLeft)||0)),x0=m.offsetLeft+m.offsetWidth/2-c.clientWidth/2,d=c.scrollLeft-x0;if(Math.abs(d)>S*.5){var sv=c.style.scrollSnapType;c.style.scrollSnapType='none';c.scrollLeft+=(d>0?-S:S);k();c.getBoundingClientRect();requestAnimationFrame(function(){requestAnimationFrame(function(){c.style.scrollSnapType=sv;});});}}
 var wt;function wrapSoon(){clearTimeout(wt);wt=setTimeout(wrap,130)}
 function mid0(){if(!f||!mq.matches)return;var m=f.querySelector('.fm');if(m)c.scrollLeft=m.offsetLeft+m.offsetWidth/2-c.clientWidth/2;k()}
 var moved=false;if(c){c.addEventListener('scroll',k,{passive:true});if('onscrollend' in window)c.addEventListener('scrollend',wrap);else c.addEventListener('scroll',wrapSoon,{passive:true});['touchstart','pointerdown','wheel'].forEach(function(e){c.addEventListener(e,function(){moved=true},{passive:true})})}
@@ -1561,6 +1565,104 @@ c.addEventListener('dragstart',function(e){e.preventDefault()});
 function all(){if(!mq.matches){k();return;}hiq();pw();loop();if(!moved)mid0();else k()}
 all();addEventListener('resize',function(){all();});addEventListener('load',function(){all();setTimeout(all,350);setTimeout(all,1200)});if(document.fonts&&document.fonts.ready)document.fonts.ready.then(all);
 }catch(e){}})();</script>
+<script id="r2-lock-lib">
+/* phones (up to 768px): texts and spacing chosen in this round are measured once the fonts are in and then held still.
+   Anything else that tries to re-fit them while scrolling is undone before the screen is painted, so nothing jumps. */
+window.__r2=(function(){var mq=matchMedia('(max-width:768px)'),items=[],busy=0,mo=null,cfg=[];
+function rec(el){for(var i=0;i<items.length;i++)if(items[i].el===el)return items[i];var it={el:el,oh:el.innerHTML,os:el.getAttribute('style'),html:null,css:null};items.push(it);if(mo)mo.observe(el,{attributes:true,attributeFilter:['style','class'],childList:true,characterData:true,subtree:true});return it;}
+function put(it){if(it.html!=null&&it.el.innerHTML!==it.html){it.el.innerHTML=it.html;it.html=it.el.innerHTML;}
+ var c=it.css||{};for(var k in c){if(it.el.style.getPropertyValue(k)!==c[k]||it.el.style.getPropertyPriority(k)!=='important'){it.el.style.setProperty(k,c[k],'important');c[k]=it.el.style.getPropertyValue(k);}}}
+function hold(){busy++;try{items.forEach(put);}finally{busy--;}}
+function release(){busy++;try{items.forEach(function(it){if(it.el.innerHTML!==it.oh)it.el.innerHTML=it.oh;if(it.os==null)it.el.removeAttribute('style');else it.el.setAttribute('style',it.os);});items=[];}finally{busy--;}}
+var api={
+ html:function(el,h){if(!el)return;var it=rec(el);busy++;try{el.innerHTML=h;it.html=el.innerHTML;}finally{busy--;}},
+ css:function(el,c){if(!el)return;var it=rec(el);it.css=it.css||{};busy++;try{for(var k in c){el.style.setProperty(k,c[k],'important');it.css[k]=el.style.getPropertyValue(k);}}finally{busy--;}},
+ /* width of the text itself (not of its box) */
+ tw:function(el){var r=document.createRange();r.selectNodeContents(el);var b=r.getBoundingClientRect();return b.width;},
+ tr:function(el){var r=document.createRange();r.selectNodeContents(el);var rs=[].filter.call(r.getClientRects(),function(x){return x.width>.5;});return rs.length?Math.max.apply(null,rs.map(function(x){return x.right;})):0;},
+ tl:function(el){var r=document.createRange();r.selectNodeContents(el);var rs=[].filter.call(r.getClientRects(),function(x){return x.width>.5;});return rs.length?Math.min.apply(null,rs.map(function(x){return x.left;})):0;},
+ esc:function(t){return t.replace(/&/g,'&amp;').replace(/</g,'&lt;');},
+ /* block lines that never wrap */
+ lines:function(a,st){return a.map(function(t){return '<span class="r2ln" style="display:block;white-space:nowrap;'+(st||'')+'">'+api.esc(t)+'</span>';}).join('');},
+ /* letter spacing (px) that makes the widest of the given elements end at x */
+ fitLs:function(els,x,ls0){var ls=ls0||0;for(var k=0;k<4;k++){els.forEach(function(e){e.style.setProperty('letter-spacing',ls.toFixed(3)+'px','important');});var mx=-1e9,n=1;els.forEach(function(e){var r=api.tr(e);if(r>mx){mx=r;n=Math.max(1,e.textContent.length-1);}});ls+=(x-mx)/n;}return ls;},
+ add:function(fn){cfg.push(fn);}
+};
+function run(){if(!document.body)return;busy++;try{release();if(!mq.matches)return;cfg.forEach(function(fn){try{fn(api);}catch(e){}});}finally{busy--;}}
+try{mo=new MutationObserver(function(){if(busy||!mq.matches||!items.length)return;hold();});}catch(e){}
+var lw=innerWidth,t1,t2;function sch(){clearTimeout(t1);clearTimeout(t2);t1=setTimeout(run,250);t2=setTimeout(run,3200);}
+addEventListener('resize',function(){if(innerWidth===lw&&items.length)return;lw=innerWidth;sch();});
+function boot(){run();setTimeout(run,700);setTimeout(run,1800);setTimeout(run,3200);}
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){run();});
+addEventListener('load',boot);if(document.readyState!=='loading')setTimeout(run,0);else document.addEventListener('DOMContentLoaded',function(){run();});
+api.run=run;return api;})();
+</script>
+<style id="r2-gi">
+@media (max-width:768px){
+  /* problem / solution / value and "How is it different?": the text a little further below its title and a touch bolder; the cards grow with it */
+  html:root body #story .summary .sc p.mo2{padding-top:9px!important}
+  html:root body #story .summary .sc p.mo2,html:root body #story .summary .sc p.mo2 .ml{font-weight:460!important}
+  /* problem / solution / value: the same room between the cards as in "How is it different?" */
+  html:root body #story > .summary:not(.diffc){row-gap:22px!important;gap:22px!important}
+  /* competitors: the line under Benchmark / Deficiency runs from its first letter to its last, a little thicker and closer */
+  html:root body .rt .rt-k{border-bottom:0!important;padding-bottom:5px!important;background-image:linear-gradient(currentColor,currentColor)!important;background-repeat:no-repeat!important;background-position:right bottom!important;background-size:calc(100% - 30px) 1.6px!important}
+  /* features: a little more room above each text */
+  html:root body .fts .ft-txt p{padding-top:5px!important}
+  /* arrows between the features take the colour of the number they lead to: pink, orange, turquoise, pink */
+  html:root body .fts>svg.ft-arrow:nth-of-type(1) .dca-l,html:root body .fts>svg.ft-arrow:nth-of-type(4) .dca-l{stroke:rgb(239,10,128)!important}
+  html:root body .fts>svg.ft-arrow:nth-of-type(1) .dca-h,html:root body .fts>svg.ft-arrow:nth-of-type(4) .dca-h{fill:rgb(239,10,128)!important;stroke:rgb(239,10,128)!important}
+  html:root body .fts>svg.ft-arrow:nth-of-type(2) .dca-l{stroke:rgb(227,168,60)!important}
+  html:root body .fts>svg.ft-arrow:nth-of-type(2) .dca-h{fill:rgb(227,168,60)!important;stroke:rgb(227,168,60)!important}
+  /* next project: the name closer to its line, both a little lower; the arrow stays */
+  html:root body a.nextp h3{transform:translateY(11px)}
+  html:root body a.nextp p{transform:translateY(5px)}
+}
+</style>
+<script id="r2-gi-js">
+(function(){if(!window.__r2)return;__r2.add(function(A){
+ var q=function(s,r){return (r||document).querySelector(s);},qa=function(s,r){return [].slice.call((r||document).querySelectorAll(s));};
+ var R=function(e){return e.getBoundingClientRect();};
+ function byH(re){return qa('#story .sec').filter(function(s){var h=q('h2',s);return h&&re.test(h.textContent);})[0];}
+
+ /* opening: three long lines instead of four */
+ var ip=qa('p.mo2').filter(function(p){return /Give It suggests/.test(p.textContent);})[0];
+ if(ip&&ip.offsetParent){var T=['Give It suggests gifts from','the recipient’s social media,','and makes group gifts easy.'];var fs=parseFloat(getComputedStyle(ip).fontSize);A.html(ip,A.lines(T));var L=qa('.r2ln',ip);
+  var ls=A.fitLs(L,R(ip).right-1,fs*.06);ls=Math.max(fs*.04,Math.min(fs*.08,ls));A.html(ip,A.lines(T,'letter-spacing:'+ls.toFixed(2)+'px'));}
+
+ /* sub-headings under the big headings: the larger size used on the Eventy page, ending a little before the cards' edge */
+ var card=q('#story .summary .sc')||q('.rt');var FS=card?Math.round(22*R(card).width/296*4)/4:22;
+ function sub(el,T,boxEl){if(!el||!el.offsetParent)return;var lim=(boxEl&&boxEl.offsetParent?R(boxEl).right:R(el).right)-7;A.css(el,{'font-size':FS+'px'});A.html(el,A.lines(T,'font-size:'+FS+'px'));var L=qa('.r2ln',el);
+  var ls=A.fitLs(L,lim,FS*.05);ls=Math.max(FS*.03,Math.min(FS*.075,ls));A.html(el,A.lines(T,'font-size:'+FS+'px;letter-spacing:'+ls.toFixed(2)+'px'));}
+ var s1=q('#story > section.sec.ctx');if(s1)sub(q('p.body-m',s1),['A rival launched midway,','so I added new features.'],q('.tl',s1)||card);
+ var s2=byH(/Who I designed/);if(s2)sub(q('p.body-m',s2),['Three personas who gift','together, and their pains.'],q('.pc',s2)||card);
+ var s3=byH(/What gift apps/);if(s3)sub(q('p.body-m',s3),['What to keep, what to fix.'],q('.rt',s3)||card);
+
+ /* "Two ways to give.": reaches the right margin, still starting on the left */
+ var s5=byH(/Two ways to give/);if(s5){var h=q('h2 .text-mobile',s5);if(h&&h.offsetParent){var x=card?R(card).right:R(h.closest('h2')).right;var H2=h.closest('h2'),ref=byH(/How is it different/),rh=ref&&q('h2',ref);A.css(H2,{'text-align':'left'});if(rh){var pl=A.tl(rh)-R(H2).left;if(pl>0&&pl<30)A.css(H2,{'padding-left':pl.toFixed(1)+'px'});}A.css(h,{'white-space':'nowrap','letter-spacing':'.062em'});var f=parseFloat(getComputedStyle(h).fontSize);for(var k=0;k<4;k++){var w=A.tr(h)-A.tl(h);f=f*(x-A.tl(h))/w;A.css(h,{'font-size':f.toFixed(2)+'px'});}}}
+
+ /* features: a little more air between the letters, never past the margin */
+ qa('.fts .ft-txt p .text-mobile').forEach(function(sp){var L=qa('.ml',sp);if(!L.length||!sp.offsetParent)return;var T=L.map(function(x){return x.textContent;});var fs=parseFloat(getComputedStyle(sp).fontSize);
+  A.html(sp,A.lines(T));var M=qa('.r2ln',sp);var x=R(sp.closest('.ft')).right-2;var ls=Math.min(fs*.068,A.fitLs(M,x,fs*.05));A.html(sp,A.lines(T,'letter-spacing:'+ls.toFixed(2)+'px'));});
+});})();
+</script>
+<style id="r2-shared">
+@media (max-width:768px){
+  /* Let's work together: the sentence a little smaller with airier letters (the heading now reaches a little past it on both sides) */
+  html:root body .contact p{font-size:16px!important;letter-spacing:.1em!important}
+  /* popup: closer to the bottom of the screen; never shown while the menu is open */
+  html:root body #desk-tip{bottom:calc(8px + env(safe-area-inset-bottom,0px))}
+  html:has(header.open) body #desk-tip,html:has(header.m-open) body #desk-tip{opacity:0!important;visibility:hidden!important;pointer-events:none!important;transition:none!important}
+}
+</style>
+<script id="r2-shared-js">
+/* phone popup: half the empty room under the text */
+(function(){try{var el=document.getElementById('desk-tip');if(!el)return;var mq=matchMedia('(max-width:768px)');
+function run(){el.style.removeProperty('min-height');if(!mq.matches)return;var inn=el.querySelector('.dt-in');if(!inn)return;
+ var r=el.getBoundingClientRect(),c=inn.getBoundingClientRect().bottom-r.top;var h=r.height;if(h>c+1)el.style.setProperty('min-height',((h+c)/2).toFixed(1)+'px','important');}
+var t;function sch(d){clearTimeout(t);t=setTimeout(run,d==null?200:d);}
+addEventListener('resize',function(){sch();});addEventListener('load',function(){sch(50);setTimeout(run,1200);});if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){sch(60);});sch(0);
+}catch(e){}})();
+</script>
 </body></html>
 
 <style id="d80-common">
