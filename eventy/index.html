@@ -1724,7 +1724,7 @@ var mq=matchMedia('(min-width:1001px)'),SEQ=['fl','fm','fr'];
  function base(){return SEQ.map(function(n){return f.querySelector('.frame.'+n+':not(.dkc):not(.fc)')});}
  var on=false,t;
  function kw(){var k=Math.round(Math.min(innerWidth*.52,800));if((innerWidth-k)%2)k-=1;return k;}
- var spread=false,prog=0;function scales(){if(!on)return;var cr=c.getBoundingClientRect(),mid=cr.left+cr.width/2,W=kw(),S1=W*.285;[].forEach.call(f.querySelectorAll('.frame'),function(x){if(x.offsetParent===null)return;var tx=parseFloat(x.style.getPropertyValue('--tx'))||0;var r=x.getBoundingClientRect(),cx=r.left+r.width/2-tx,dd=(cx-mid)/(W-24),d=Math.min(1,Math.abs(dd));if(d<.035)d=0;x.style.setProperty('--ks',(1-.14*d).toFixed(3));var k=Math.round(dd);var ak=Math.abs(k);x.style.setProperty('--tx',spread||ak!==1?'0px':(-Math.sign(k)*S1).toFixed(1)+'px');x.style.opacity=(!spread&&ak>=2)?'0':'';x.style.zIndex=String(5-Math.min(Math.abs(k),3));});}
+ var spread=true,prog=0;/* tablets: already spread out, so nothing jumps when the strip is first moved */function scales(){if(!on)return;var cr=c.getBoundingClientRect(),mid=cr.left+cr.width/2,W=kw(),S1=W*.285;[].forEach.call(f.querySelectorAll('.frame'),function(x){if(x.offsetParent===null)return;var tx=parseFloat(x.style.getPropertyValue('--tx'))||0;var r=x.getBoundingClientRect(),cx=r.left+r.width/2-tx,dd=(cx-mid)/(W-24),d=Math.min(1,Math.abs(dd));if(d<.035)d=0;x.style.setProperty('--ks',(1-.14*d).toFixed(3));var k=Math.round(dd);var ak=Math.abs(k);x.style.setProperty('--tx',spread||ak!==1?'0px':(-Math.sign(k)*S1).toFixed(1)+'px');x.style.opacity=(!spread&&ak>=2)?'0':'';x.style.zIndex=String(5-Math.min(Math.abs(k),3));});}
  function goSpread(){if(spread||!on)return;spread=true;w.classList.add('spreading');scales();setTimeout(function(){w.classList.remove('spreading');},760);}
  function center(el){var cr=c.getBoundingClientRect(),r=el.getBoundingClientRect(),s=parseFloat(el.style.getPropertyValue('--ks'))||1;return c.scrollLeft+(r.left+r.width/2)-(cr.left+cr.width/2);}
  function S(){var W=kw();return 3*(W-24);}
@@ -2140,10 +2140,13 @@ var R=function(e){return e.getBoundingClientRect();};
 /* colour boxes, every width: the same soft weight and letter spacing as the phone version of Give It */
 if(window.__r2a)__r2a.add(function(A){if(innerWidth<=768)return;
  function nl(p){var r=document.createRange();r.selectNodeContents(p);var t={};[].forEach.call(r.getClientRects(),function(x){if(x.width>1)t[Math.round(x.top)]=1;});return Object.keys(t).length;}
- /* each row of boxes keeps the number of lines it had; if the bolder, airier text needs more room, the row's text steps down a touch together */
- qa('.summary').forEach(function(g){var P=qa('.sc p',g).filter(function(p){return p.getClientRects().length;});if(!P.length)return;var n0=P.map(nl),f0=parseFloat(getComputedStyle(P[0]).fontSize),f=f0;
-  function put(){P.forEach(function(p){A.css(p,{'font-weight':'460','letter-spacing':'.05em','font-size':f.toFixed(2)+'px'});qa('span',p).forEach(function(s){A.css(s,{'font-weight':'460','letter-spacing':'.05em','font-size':'inherit'});});});}
-  put();for(var k=0;k<14&&P.some(function(p,i){return nl(p)>n0[i];});k++){f-=.25;put();}});
+ /* colour boxes on laptop and desktop: a touch bolder and airier than before, at their own size; each keeps the number of lines it had, by taking a shorter wording when needed */
+ [{"sel": ".summary:not(.diffc) .sc p", "alts": [["Events juggle guests, menus, seats and transport by hand.", "Events juggle guests, menus, seats and transport.", "Events juggle guests, food and seating.", "Events mean endless juggling."], ["A fast, tech-driven flow: step by step, with full automation.", "A fast, automated, step-by-step flow.", "A fast, automated flow."], ["All event tasks in one shared place, synced with providers.", "Every event task in one place, live and synced.", "All tasks in one synced place."]]}, {"sel": ".diffc .sc p", "alts": [["Every piece of info is synced with all suppliers in real time.", "Relevant info syncs with all suppliers in real time.", "Info syncs live with every supplier.", "Info syncs with all suppliers."], ["Eventy also adds every extra service needed in one place.", "Eventy adds every extra service the event needs.", "Eventy adds every extra service.", "Every extra service, built in."], ["Every detail is organized and ready to view or edit anytime.", "Each detail is organized, easy to edit at any time.", "Every detail organized, easy to edit.", "Every detail in order."]]}].forEach(function(G){var P=qa(G.sel).filter(function(p){return p.getClientRects().length;});
+  P.forEach(function(p,i){var L=p.textContent.trim().length,t=[].filter.call(p.children,function(s){return s.tagName==='SPAN'&&s.getClientRects().length&&s.textContent.trim().length>L*.6;})[0]||p;var n0=nl(p),cur=t.textContent.trim();
+   var C=[cur].concat((G.alts[i]||[]).filter(function(x){return x!==cur;})).sort(function(a,b){return b.length-a.length;});
+   A.css(p,{'font-weight':'430','letter-spacing':'.05em'});if(t!==p)A.css(t,{'font-weight':'430','letter-spacing':'.05em'});
+   for(var k=0;k<C.length;k++){A.html(t,A.esc(C[k]));if(nl(p)<=n0)break;}
+  });});
 });
 __r2.add(function(A){
  function nl(e){var r=document.createRange();r.selectNodeContents(e);var t={};[].forEach.call(r.getClientRects(),function(x){if(x.width>1)t[Math.round(x.top)]=1;});return Object.keys(t).length;}
@@ -2207,6 +2210,35 @@ __r2.add(function(A){
  var C=qa('.checks li .text-mobile');if(C.length&&C[0].offsetParent){var li=C[0].closest('li'),fs=Math.round(20.5*R(li).width/296*4)/4;C.forEach(function(s,i){if(CT[i])A.html(s,A.esc(CT[i]));});
   for(var k=0;k<12;k++){C.forEach(function(s){s.style.setProperty('font-size',fs+'px','important');s.style.setProperty('letter-spacing',(fs*.07).toFixed(2)+'px','important');});var lim=R(li).right-2,mx=Math.max.apply(null,C.map(function(s){return A.tr(s);}));if(mx<=lim)break;fs-=.25;}
   C.forEach(function(s){A.css(s,{'font-size':fs+'px','letter-spacing':(fs*.07).toFixed(2)+'px','white-space':'nowrap'});});}
+});})();
+</script>
+<style id="r2-ev-desk">
+@media (min-width:769px){
+  /* next project: the name a little lower, nearer its line, the arrow lowered with it so both stay on one line */
+  html:root body a.nextp h3,html:root body a.nextp > svg,html:root body a.nextp svg.big{translate:0 12px}
+}
+</style>
+<script id="r2-ev-desk-js">
+(function(){if(!window.__r2a)return;
+var q=function(s,r){return (r||document).querySelector(s);},qa=function(s,r){return [].slice.call((r||document).querySelectorAll(s));};
+var R=function(e){return e.getBoundingClientRect();};
+function nl(p){var r=document.createRange();r.selectNodeContents(p);var t={};[].forEach.call(r.getClientRects(),function(x){if(x.width>1)t[Math.round(x.top)]=1;});return Object.keys(t).length;}
+function alts(el){var a=[el.textContent.trim()];var d=el.getAttribute('data-fit');if(d)d.split('||').forEach(function(x){var t=document.createElement('div');t.innerHTML=x;var m=t.querySelector('.text-desktop');var v=(m||t).textContent.trim();if(v&&a.indexOf(v)<0)a.push(v);});return a;}
+__r2a.add(function(A){var w=innerWidth;if(w<=768||w>=1800)return;
+ /* "One suite, many services.": much larger, reaching the end of the white box, in a lighter weight */
+ var s=q('.sec.ctx'),h=s&&q('h2',s),tk=s&&q('.tasks',s);
+ if(h&&tk&&h.getClientRects().length){A.css(h,{'font-weight':'600','white-space':'nowrap','letter-spacing':'.005em'});var x=R(tk).right,f=parseFloat(getComputedStyle(h).fontSize);
+  for(var k=0;k<4;k++){A.css(h,{'font-size':f.toFixed(2)+'px'});var r=document.createRange();r.selectNodeContents(h);var b=r.getBoundingClientRect();f=f*(x-b.left)/b.width;}A.css(h,{'font-size':(f-.25).toFixed(2)+'px'});}
+ /* the icons sit in the middle of their white box: as much room above as below */
+ if(tk&&tk.getClientRects().length){var cs=getComputedStyle(tk),pt=parseFloat(cs.paddingTop)||0,pb=parseFloat(cs.paddingBottom)||0,m=((pt+pb)/2).toFixed(1)+'px';A.css(tk,{'padding-top':m,'padding-bottom':m});}
+ /* personas: airier quotes, always three lines (a shorter wording when needed) */
+ var PQ=[["“One place to see who’s coming and what every guest eats.”","“One place for who’s coming and what each guest eats.”","“One place for who’s coming and what they eat.”","“One place for guests and what they eat.”"],["“More than a few taps, and I’ll ask my grandkids to do it.”","“If it takes more than a few taps, I’ll ask my grandkids.”","“More than a few taps, and I ask my grandkids.”"],["“Late changes to the guest list cost me time, money and stress.”","“Late guest list changes cost me time, money and stress.”","“Late guest changes cost me time, money and stress.”","“Late changes cost me time, money and stress.”","“Late changes cost me time and money.”"]];
+ qa('.pcs .pc').forEach(function(pc,i){var p=q('.pc-q',pc);if(!p||!p.getClientRects().length)return;A.css(p,{'letter-spacing':'.04em'});var cur=p.textContent.trim(),C=[cur].concat((PQ[i]||[]).filter(function(x){return x!==cur;}));
+  for(var k=0;k<C.length;k++){A.html(p,A.esc(C[k]));if(nl(p)<=3)break;}});
+ /* competitors: airier letters; the longest wording that still fits two lines */
+ qa('.comp .cc .lt').forEach(function(e){if(!e.getClientRects().length)return;A.css(e,{'letter-spacing':'.045em'});var C=alts(e).sort(function(a,b){return b.length-a.length;});for(var k=0;k<C.length;k++){A.html(e,A.esc(C[k]));if(nl(e)<=2)break;}});
+ /* flows: airier letters */
+ qa('.dc p').forEach(function(p){if(!p.getClientRects().length)return;A.css(p,{'letter-spacing':'.05em'});qa('span',p).forEach(function(sp){A.css(sp,{'letter-spacing':'.05em'});});});
 });})();
 </script>
 </body></html>
