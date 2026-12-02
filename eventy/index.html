@@ -2139,14 +2139,8 @@ var q=function(s,r){return (r||document).querySelector(s);},qa=function(s,r){ret
 var R=function(e){return e.getBoundingClientRect();};
 /* colour boxes, every width: the same soft weight and letter spacing as the phone version of Give It */
 if(window.__r2a)__r2a.add(function(A){if(innerWidth<=768)return;
- function nl(p){var r=document.createRange();r.selectNodeContents(p);var t={};[].forEach.call(r.getClientRects(),function(x){if(x.width>1)t[Math.round(x.top)]=1;});return Object.keys(t).length;}
- /* colour boxes on laptop and desktop: a touch bolder and airier than before, at their own size; each keeps the number of lines it had, by taking a shorter wording when needed */
- [{"sel": ".summary:not(.diffc) .sc p", "alts": [["Events juggle guests, menus, seats and transport by hand.", "Events juggle guests, menus, seats and transport.", "Events juggle guests, food and seating.", "Events mean endless juggling."], ["A fast, tech-driven flow: step by step, with full automation.", "A fast, automated, step-by-step flow.", "A fast, automated flow."], ["All event tasks in one shared place, synced with providers.", "Every event task in one place, live and synced.", "All tasks in one synced place."]]}, {"sel": ".diffc .sc p", "alts": [["Every piece of info is synced with all suppliers in real time.", "Relevant info syncs with all suppliers in real time.", "Info syncs live with every supplier.", "Info syncs with all suppliers."], ["Eventy also adds every extra service needed in one place.", "Eventy adds every extra service the event needs.", "Eventy adds every extra service.", "Every extra service, built in."], ["Every detail is organized and ready to view or edit anytime.", "Each detail is organized, easy to edit at any time.", "Every detail organized, easy to edit.", "Every detail in order."]]}].forEach(function(G){var P=qa(G.sel).filter(function(p){return p.getClientRects().length;});
-  P.forEach(function(p,i){var L=p.textContent.trim().length,t=[].filter.call(p.children,function(s){return s.tagName==='SPAN'&&s.getClientRects().length&&s.textContent.trim().length>L*.6;})[0]||p;var n0=nl(p),cur=t.textContent.trim();
-   var C=[cur].concat((G.alts[i]||[]).filter(function(x){return x!==cur;})).sort(function(a,b){return b.length-a.length;});
-   A.css(p,{'font-weight':'430','letter-spacing':'.05em'});if(t!==p)A.css(t,{'font-weight':'430','letter-spacing':'.05em'});
-   for(var k=0;k<C.length;k++){A.html(t,A.esc(C[k]));if(nl(p)<=n0)break;}
-  });});
+ /* colour boxes on laptop and desktop: their own wording and size, in a lighter weight */
+ qa('.summary .sc p').forEach(function(p){if(!p.getClientRects().length)return;A.css(p,{'font-weight':'430'});[].forEach.call(p.children,function(s){if(s.tagName==='SPAN')A.css(s,{'font-weight':'430'});});});
 });
 __r2.add(function(A){
  function nl(e){var r=document.createRange();r.selectNodeContents(e);var t={};[].forEach.call(r.getClientRects(),function(x){if(x.width>1)t[Math.round(x.top)]=1;});return Object.keys(t).length;}
@@ -2237,8 +2231,8 @@ __r2a.add(function(A){var w=innerWidth;if(w<=768||w>=1800)return;
   for(var k=0;k<C.length;k++){A.html(p,A.esc(C[k]));if(nl(p)<=3)break;}});
  /* competitors: airier letters; the longest wording that still fits two lines */
  qa('.comp .cc .lt').forEach(function(e){if(!e.getClientRects().length)return;A.css(e,{'letter-spacing':'.045em'});var C=alts(e).sort(function(a,b){return b.length-a.length;});for(var k=0;k<C.length;k++){A.html(e,A.esc(C[k]));if(nl(e)<=2)break;}});
- /* flows: airier letters */
- qa('.dc p').forEach(function(p){if(!p.getClientRects().length)return;A.css(p,{'letter-spacing':'.05em'});qa('span',p).forEach(function(sp){A.css(sp,{'letter-spacing':'.05em'});});});
+ /* flows: airier letters, with the shorter phone wording */
+ qa('.dc p').forEach(function(p){if(!p.getClientRects().length)return;var d=q('.text-desktop',p),m=q('.text-mobile',p);A.css(p,{'letter-spacing':'.05em'});if(d){A.css(d,{'letter-spacing':'.05em'});/* the shorter phone wording, so each flow stays on two lines */if(m&&m.textContent.trim())A.html(d,A.esc(m.textContent.trim()));var r=document.createRange();r.selectNodeContents(p);var t={};[].forEach.call(r.getClientRects(),function(x){if(x.width>1)t[Math.round(x.top)]=1;});if(Object.keys(t).length>2){A.css(p,{'letter-spacing':'.03em'});A.css(d,{'letter-spacing':'.03em'});}}});
 });})();
 </script>
 </body></html>

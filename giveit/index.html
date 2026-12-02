@@ -1641,14 +1641,8 @@ api.run=run;return api;};window.__r2=__r2mk('(max-width:768px)');window.__r2a=__
  var R=function(e){return e.getBoundingClientRect();};
 /* colour boxes, every width: the same soft weight and letter spacing as on the phone */
 if(window.__r2a)__r2a.add(function(A){if(innerWidth<=768)return;
- function nl(p){var r=document.createRange();r.selectNodeContents(p);var t={};[].forEach.call(r.getClientRects(),function(x){if(x.width>1)t[Math.round(x.top)]=1;});return Object.keys(t).length;}
- /* colour boxes on laptop and desktop: a touch bolder and airier than before, at their own size; each keeps the number of lines it had, by taking a shorter wording when needed */
- [{"sel": "#story > .summary:not(.diffc) .sc p", "alts": [["Choosing a gift is a guess, and group gifts are hard to run.", "Finding a fitting gift is guesswork, and group gifts are hard to run.", "A fitting gift is guesswork; group gifts are hard to run.", "Gifts are a guess, and group gifts are harder still.", "Gifts are a guess; group gifts are hard."], ["A joint group purchase with gift ideas from their social media.", "A joint group purchase, plus gift ideas from their social networks.", "Group buying, plus ideas from their social media.", "Group buying with gift ideas from social networks.", "Group buying, plus social media ideas."], ["Less organizing, faster choices, and give a gift that truly fits.", "Less organizing, faster choices, and a gift that really fits the recipient.", "Less hassle, and a gift that suits the recipient.", "Less organizing, faster choices, and a gift that fits.", "Less hassle, and a gift that fits."]]}, {"sel": ".diffc .sc p", "alts": [["Group buying is a shared, collaborative experience.", "Group buying becomes a shared experience.", "Group buying is a shared experience.", "Buying together, as one."], ["Ideas from social media or a friendly get-to-know-you quiz.", "Ideas come from social media or a friendly quiz.", "Ideas from social media or a quiz."], ["Animated videos, made solo or together, are sent with the gift.", "Fun animated greetings are sent with every gift.", "Animated video greetings come with every gift.", "Animated greetings go with every gift.", "Animated greetings, sent with the gift."]]}].forEach(function(G){var P=qa(G.sel).filter(function(p){return p.getClientRects().length;});
-  P.forEach(function(p,i){var L=p.textContent.trim().length,t=[].filter.call(p.children,function(s){return s.tagName==='SPAN'&&s.getClientRects().length&&s.textContent.trim().length>L*.6;})[0]||p;var n0=nl(p),cur=t.textContent.trim();
-   var C=[cur].concat((G.alts[i]||[]).filter(function(x){return x!==cur;})).sort(function(a,b){return b.length-a.length;});
-   A.css(p,{'font-weight':'430','letter-spacing':'.05em'});if(t!==p)A.css(t,{'font-weight':'430','letter-spacing':'.05em'});
-   for(var k=0;k<C.length;k++){A.html(t,A.esc(C[k]));if(nl(p)<=n0)break;}
-  });});
+ /* colour boxes on laptop and desktop: their own wording and size, in a lighter weight */
+ qa('.summary .sc p').forEach(function(p){if(!p.getClientRects().length)return;A.css(p,{'font-weight':'430'});[].forEach.call(p.children,function(s){if(s.tagName==='SPAN')A.css(s,{'font-weight':'430'});});});
 });
 __r2.add(function(A){
  function fitLines(el,C,x,fs,lo,hi,st){var best=null;for(var i=0;i<C.length;i++){A.html(el,A.lines(C[i],st||''));var L=qa('.r2ln',el);var ls=A.fitLs(L,x,fs*lo);if(ls>=fs*lo-.01||i===C.length-1){best={T:C[i],ls:Math.max(fs*(lo-.02),Math.min(fs*hi,ls))};break;}}
@@ -1690,6 +1684,12 @@ __r2.add(function(A){
 <script id="r2-gi-desk-js">
 (function(){if(!window.__r2a)return;
 var qa=function(s,r){return [].slice.call((r||document).querySelectorAll(s));};
+__r2a.add(function(A){var w=innerWidth;if(w<=768||w>=1800)return;
+ /* features under the phones: the shorter phone wording, so they don't run to three or four lines */
+ function nl(e){var r=document.createRange();r.selectNodeContents(e);var t={};[].forEach.call(r.getClientRects(),function(x){if(x.width>1)t[Math.round(x.top)]=1;});return Object.keys(t).length;}
+ var X=[['Personalized gifts found via their social media.','Gifts picked from their social media.']];
+ qa('.fts .ft-txt p').filter(function(p){return p.getClientRects().length;}).forEach(function(p,i){var m=p.querySelector('.text-mobile');if(!m||!m.textContent.trim())return;var mh=m.outerHTML,C=[m.textContent.trim()].concat(X[i]||[]);for(var k=0;k<C.length;k++){A.html(p,'<span class="text-desktop">'+A.esc(C[k])+'</span>'+mh);if(nl(p)<=2)break;}});
+});
 __r2a.add(function(A){var w=innerWidth;if(w<=768||w>=1600)return;
  /* overview on narrower laptops: four long, even lines, the same letter and word spacing throughout */
  var p=qa('p').filter(function(x){return x.getClientRects().length&&/^Give It finds/.test(x.textContent.trim());})[0];if(!p)return;
