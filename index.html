@@ -900,7 +900,7 @@ body{overflow-x:clip}
 
   <section id="contact" class="contact">
     <h2>Let’s work together</h2>
-    <p><span class="cp-full">Open to product design roles and freelance projects.</span><span class="cp-short m-only">Open to product design roles and freelance work.</span></p>
+    <p><span class="cp-full">Open to product design roles and freelance projects</span><span class="cp-short m-only">Open to product design roles and freelance work</span></p>
     <div class="links">
       <a class="btn" href="mailto:yehuditg2017@gmail.com?subject=Hi%20Yehudit" rel="noopener" aria-label="Email yehuditg2017@gmail.com"><span class="text-desktop">yehuditg2017@gmail.com</span><span class="text-mobile ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.4"/><path d="m4 7.4 8 6 8-6"/></svg></span></a>
       <a class="btn" href="https://www.linkedin.com/in/yehudit-goldshtin-1ba10a3b3/" target="_blank" rel="noopener" aria-label="LinkedIn"><span class="text-desktop">LinkedIn</span><span class="text-mobile ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg></span></a>
@@ -1238,7 +1238,7 @@ h.style.removeProperty('letter-spacing');h.style.removeProperty('padding-left');
 var w=document.createTreeWalker(p,NodeFilter.SHOW_TEXT),n,chars=[];while(n=w.nextNode()){if(!vis(n))continue;for(var i=0;i<n.length;i++){if(/\s/.test(n.data[i]))continue;var r=document.createRange();r.setStart(n,i);r.setEnd(n,i+1);var b=r.getBoundingClientRect();if(b.width)chars.push({c:n.data[i],b:b});}}
 if(!chars.length)return;var last=chars[chars.length-1].b.top,line=chars.filter(function(x){return Math.abs(x.b.top-last)<4;});
 while(line.length&&/[.,!?]/.test(line[line.length-1].c))line.pop();if(!line.length)return;
-var L=line[0].b.left,R=line[line.length-1].b.right;var ins=parseFloat(getComputedStyle(p).fontSize)*.5;L-=ins;R=Math.max(R,chars[chars.length-1].b.right)+ins;h.style.whiteSpace='nowrap';h.style.setProperty('text-align','left','important');
+var L=line[0].b.left,R=line[line.length-1].b.right;var ins=parseFloat(getComputedStyle(p).fontSize)*.5;L-=ins;R=Math.max(R,chars[chars.length-1].b.right)+ins;var ins=parseFloat(getComputedStyle(p).fontSize)*.3;L-=ins;R=Math.max(R,chars[chars.length-1].b.right)+ins;h.style.whiteSpace='nowrap';h.style.setProperty('text-align','left','important');
 var hr=document.createRange();hr.selectNodeContents(h);var t=hr.getBoundingClientRect(),k=h.textContent.trim().length;
 h.style.setProperty('padding-left',(parseFloat(getComputedStyle(h).paddingLeft)+L-t.left)+'px','important');
 h.style.setProperty('letter-spacing',((R-L)-t.width)/(k-1)+'px','important');
@@ -1445,10 +1445,10 @@ function w(e){var r=document.createRange();r.selectNodeContents(e);return r.getB
 window.__dtFit2=function(on){el.style.removeProperty('padding-left');el.style.removeProperty('padding-right');if(!on||!mq.matches){L.forEach(function(l,i){if(l.textContent!==O[i])l.textContent=O[i];});return;}
  var cs=getComputedStyle(el),pl=parseFloat(cs.paddingLeft)||24;el.style.setProperty('padding-left',(pl*2/3).toFixed(1)+'px','important');el.style.setProperty('padding-right',(pl*2/3).toFixed(1)+'px','important');
  var hw=w(t),f0=parseFloat(getComputedStyle(b).fontSize),best=null;
- C.forEach(function(c){L[0].textContent=c[0];L[1].textContent=c[1];L.forEach(function(l){l.style.setProperty('letter-spacing',(f0*.06).toFixed(3)+'px','important');});
+ C.forEach(function(c){L[0].textContent=c[0];L[1].textContent=c[1];L.forEach(function(l){l.style.setProperty('letter-spacing',(f0*.09).toFixed(3)+'px','important');});
   var a=w(L[0]),z=w(L[1]),mx=Math.max(a,z),k=hw/mx,bal=Math.min(a,z)/mx;if(k<.9||k>1.1||bal<.82)return;var sc=Math.abs(1-k)+(1-bal)*.5;if(!best||sc<best.sc)best={c:c,sc:sc,k:k};});
  if(!best)best={c:C[0],k:hw/Math.max(w(L[0]),w(L[1]))};
- L[0].textContent=best.c[0];L[1].textContent=best.c[1];var f=f0*best.k;b.style.setProperty('font-size',f.toFixed(2)+'px','important');L.forEach(function(l){l.style.setProperty('letter-spacing',(f*.06).toFixed(3)+'px','important');});};
+ L[0].textContent=best.c[0];L[1].textContent=best.c[1];var f=f0*best.k;b.style.setProperty('font-size',f.toFixed(2)+'px','important');L.forEach(function(l){l.style.setProperty('letter-spacing',(f*.09).toFixed(3)+'px','important');});};
 }catch(e){}})();
 </script>
 <script id="dt2-js">/* popup: the two lines of text each run exactly as wide as "Best on a larger screen" */
@@ -1549,22 +1549,10 @@ addEventListener('pageshow',function(e){if(e.persisted){d.classList.remove('d93w
 /* no jumps: blocks appear with a soft fade only, without sliding */
 html:root body .rv,html:root body .rv:not(.in),html:root body .rv.in{transform:none!important;translate:none!important}
 </style>
-<style id="r2-home">
-@media (max-width:768px){
-  /* intro text under "Product Designer": airier letters */
-  html:root body .hero-row .lead .lead-short .ld1,html:root body .hero-row .lead .lead-short .ld2{letter-spacing:calc(clamp(0px,max(calc((88vw - 32px) * .001004 - .04px),calc((88vw - 32px) * .032352 - 9.408px)),2.52px) + 1.2px)!important}
-  /* View case study: stays in its upper place, no rising while scrolling */
-  html:root body #projects .project .case.cs,html:root body #projects .project:not(.inview) .case.cs{transform:none!important;translate:none!important;transition:none!important}
-  /* About: lines a little closer, airier letters, the last three lines softly bold */
-  html:root body .about .ab-body,html:root body .about .ab-em{letter-spacing:.06em!important}
-  html:root body .about .ab-body{line-height:1.55!important}
-  html:root body .about .ab-em{line-height:1.55!important;margin-top:12px!important;font-weight:500!important}
-}
-</style>
 <style id="r2-shared">
 @media (max-width:768px){
   /* Let's work together: the sentence a little smaller with airier letters (the heading now reaches a little past it on both sides) */
-  html:root body .contact p{font-size:16px!important;letter-spacing:.1em!important}
+  html:root body .contact p{font-size:17px!important;letter-spacing:.1em!important}
   /* popup: closer to the bottom of the screen; never shown while the menu is open */
   html:root body #desk-tip{bottom:calc(8px + env(safe-area-inset-bottom,0px))}
   html:has(header.open) body #desk-tip,html:has(header.m-open) body #desk-tip{opacity:0!important;visibility:hidden!important;pointer-events:none!important;transition:none!important}
@@ -1579,6 +1567,19 @@ var t;function sch(d){clearTimeout(t);t=setTimeout(run,d==null?200:d);}
 addEventListener('resize',function(){sch();});addEventListener('load',function(){sch(50);setTimeout(run,1200);});if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){sch(60);});sch(0);
 }catch(e){}})();
 </script>
+<style id="r2-home">
+@media (max-width:768px){
+  /* intro text under "Product Designer": airier letters */
+  html:root body .hero-row .lead .lead-short .ld1,html:root body .hero-row .lead .lead-short .ld2{letter-spacing:calc(clamp(0px,max(calc((88vw - 32px) * .001004 - .04px),calc((88vw - 32px) * .032352 - 9.408px)),2.52px) + 1.2px)!important}
+  /* View case study: stays in its upper place, no rising while scrolling */
+  html:root body #projects .project .case.cs,html:root body #projects .project:not(.inview) .case.cs{transform:none!important;translate:none!important;transition:none!important}
+  /* About: lines a little closer, airier letters, the last three lines softly bold */
+  html:root body .about .ab-body,html:root body .about .ab-em{letter-spacing:.06em!important}
+  html:root body .about .ab-em{font-weight:500!important}
+  /* About flowers: all five a little higher, together */
+  html:root body .about .portrait .fl-art{translate:0 -9.2%}
+}
+</style>
 </body></html>
 
 <style id="d97-home">
