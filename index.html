@@ -2,13 +2,31 @@
 (function(){try{var inR=false,oT=window.setTimeout;
 addEventListener('resize',function(){if(innerWidth<=768)return;inR=true;oT.call(window,function(){inR=false;},0);},true);
 window.setTimeout=function(fn,ms){if(inR&&typeof ms==='number'&&ms>60){arguments[1]=60;}return oT.apply(window,arguments);};
-}catch(e){}})();</script><script id="r2-noresize">/* phones: scrolling makes the browser bar slide in and out, which reports a "resize" with the same width; ignore those so no text is re-fitted mid-scroll */
+}catch(e){}})();</script><script id="r3-cap">/* screens wider than 1728px (desktop monitors) show the page exactly as on the 16-inch laptop at 1728px:
+   the same layout and line breaks, centred. Width checks in the page's scripts see 1728, and vw sizes stop growing past it. */
+(function(){try{var d=document.documentElement,CAP=1728;
+var dI=Object.getOwnPropertyDescriptor(window,'innerWidth')||Object.getOwnPropertyDescriptor(Window.prototype,'innerWidth');
+var realW=function(){return dI&&dI.get?dI.get.call(window):window.innerWidth;};window.__r3realW=realW;
+function on(){return realW()>CAP;}
+function apply(){if(on()){d.classList.add('r3cap');d.style.setProperty('--vw1',(CAP/100)+'px');}else{d.classList.remove('r3cap');d.style.removeProperty('--vw1');}}
+apply();addEventListener('resize',apply,true);
+if(dI&&dI.get)Object.defineProperty(window,'innerWidth',{configurable:true,get:function(){var w=realW();return w>CAP?CAP:w;}});
+try{var dC=Object.getOwnPropertyDescriptor(Element.prototype,'clientWidth');Object.defineProperty(d,'clientWidth',{configurable:true,get:function(){var w=dC.get.call(d);return on()?Math.min(w,CAP):w;}});}catch(e){}
+var mm=window.matchMedia;window.matchMedia=function(q){if(on()&&typeof q==='string'){q=q.replace(/\((min|max)-width:\s*([\d.]+)px\)/g,function(m,k,n){n=+n;if(k==='min')return n<=CAP?'(min-width:0px)':'(min-width:99999px)';return n>=CAP?'(min-width:0px)':'(max-width:0px)';});}return mm.call(window,q);};
+}catch(e){}})();</script><style id="r3-cap-css">
+:root{--vw1:1vw}
+/* wider than 1728px: the page is laid out at 1728px and centred; fixed bars line up with it */
+@media (min-width:1729px){
+  html.r3cap{max-width:1728px;margin-left:auto;margin-right:auto}
+  html.r3cap body header,html.r3cap body #mainnav{left:calc(50% - 864px)!important;right:calc(50% - 864px)!important;width:auto!important;max-width:1728px}
+}
+</style><script id="r2-noresize">/* phones: scrolling makes the browser bar slide in and out, which reports a "resize" with the same width; ignore those so no text is re-fitted mid-scroll */
 (function(){try{var w=innerWidth,mq=matchMedia('(max-width:768px)');addEventListener('resize',function(e){var nw=innerWidth;if(e.isTrusted&&nw===w&&mq.matches){e.stopImmediatePropagation();return;}w=nw;},true);}catch(e){}})();</script>
 
 <style id="d93-pre">html.d93w body{opacity:0!important}html.d93g body{transition:opacity .28s ease}</style>
 <script>(function(){var d=document.documentElement;d.classList.add('d93w');setTimeout(function(){d.classList.remove('d93w');},3200);})();</script>
 <meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<!doctype html><html><head><style id="m-hero-early">@media (max-width:768px){html body .hero h1{font-size:calc((100vw - 78px) / 8.82)!important}html body .hero h1 .h1-pd{display:block!important;white-space:nowrap;letter-spacing:.022em}}</style><style id="nav-preload">.dmenu{display:none}html:not(.nav-ready) #mainnav,html:not(.nav-ready) #mainnav *,html:not(.nav-ready) header .dmenu,html:not(.nav-ready) header .dmenu *{transition:none!important}@media (min-width:769px){html:not(.nav-ready) header:not(.open) #mainnav{visibility:hidden!important}}</style><script>(function(){var d=document.documentElement;function ok(){requestAnimationFrame(function(){requestAnimationFrame(function(){setTimeout(function(){d.classList.add('nav-ready');},120);});});}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ok);else ok();})();</script><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}#projects .sub .sb-w{display:none}.gphone video{aspect-ratio:754/1698;object-fit:cover;background:#fafafa}.tshot .tab video{background:#fafafa;pointer-events:none}.gphone video{pointer-events:none}
+<!doctype html><html><head><style id="m-hero-early">@media (max-width:768px){html body .hero h1{font-size:calc((calc(100*var(--vw1)) - 78px) / 8.82)!important}html body .hero h1 .h1-pd{display:block!important;white-space:nowrap;letter-spacing:.022em}}</style><style id="nav-preload">.dmenu{display:none}html:not(.nav-ready) #mainnav,html:not(.nav-ready) #mainnav *,html:not(.nav-ready) header .dmenu,html:not(.nav-ready) header .dmenu *{transition:none!important}@media (min-width:769px){html:not(.nav-ready) header:not(.open) #mainnav{visibility:hidden!important}}</style><script>(function(){var d=document.documentElement;function ok(){requestAnimationFrame(function(){requestAnimationFrame(function(){setTimeout(function(){d.classList.add('nav-ready');},120);});});}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ok);else ok();})();</script><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}#projects .sub .sb-w{display:none}.gphone video{aspect-ratio:754/1698;object-fit:cover;background:#fafafa}.tshot .tab video{background:#fafafa;pointer-events:none}.gphone video{pointer-events:none}
 </style></head><body>
 <!DOCTYPE html>
 <html lang="en">
@@ -45,7 +63,7 @@ html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:'Raleway',system-ui,sans-serif;font-size:18px;line-height:1.7}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-header{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:12px 6vw;border-bottom:1px solid var(--hline)}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:12px calc(6*var(--vw1));border-bottom:1px solid var(--hline)}
 .logo{font-weight:600;font-size:19px;text-decoration:none}
 nav{display:flex;gap:33px;align-items:center}
 nav a{text-decoration:none;color:var(--navtxt);font-weight:400;font-size:16px;line-height:1}
@@ -56,9 +74,9 @@ nav a:hover{color:var(--ink)}
 .btn-fill{transition:transform .25s ease}
 .btn-fill:hover{background:var(--btn);color:var(--btnfg);transform:scale(1.07)}
 .btn-fill svg{width:16px;height:16px;flex:none}
-main{max-width:1100px;margin:0 auto;padding:0 6vw}
+main{max-width:1100px;margin:0 auto;padding:0 calc(6*var(--vw1))}
 .hero{position:relative;padding:125px 0 70px}
-.hero h1{font-family:'Raleway',system-ui,sans-serif;font-weight:700;font-size:clamp(34px,9vw,104px);line-height:1.1;margin:0;color:var(--ink)}
+.hero h1{font-family:'Raleway',system-ui,sans-serif;font-weight:700;font-size:clamp(34px,calc(9*var(--vw1)),104px);line-height:1.1;margin:0;color:var(--ink)}
 .hero h1 em{font-style:normal;color:var(--teal)}
 .hero-row{display:grid;grid-template-columns:45.2% 1fr;align-items:start;margin-top:12px}
 .scroll{display:flex;align-items:flex-start;gap:16px;margin:8px 0 0 7px;text-decoration:none;color:var(--ink);width:max-content}
@@ -73,7 +91,7 @@ main{max-width:1100px;margin:0 auto;padding:0 6vw}
 .ring{width:118px;height:118px;flex:none;animation:spin 20s linear infinite}
 .ring text{font-family:'Raleway',system-ui,sans-serif;font-size:11px;font-weight:500;letter-spacing:.2em;fill:var(--ink)}
 .lead-short{display:none}
-.lead{margin:0;max-width:25.2em;font-size:clamp(17px,1.78vw,21px);line-height:1.7;color:var(--ink)}
+.lead{margin:0;max-width:25.2em;font-size:clamp(17px,calc(1.78*var(--vw1)),21px);line-height:1.7;color:var(--ink)}
 .stickers{position:absolute;top:60px;right:40px;width:96px;height:163px;pointer-events:none}
 .stk{position:absolute;box-sizing:border-box;border-radius:50%;display:grid;place-items:center;border:2px solid var(--bg);box-shadow:0 10px 30px rgba(13,19,47,.10)}
 .stk svg{display:block;color:var(--ink)}
@@ -89,12 +107,12 @@ main{max-width:1100px;margin:0 auto;padding:0 6vw}
   .hero{padding:44px 0 40px}
   .hero-row{grid-template-columns:1fr;gap:28px}
   .scroll{margin-left:0}
-  .stickers{top:calc(79px + 1.1 * clamp(36px,10vw,118px));transform:scale(.62);transform-origin:top right}
+  .stickers{top:calc(79px + 1.1 * clamp(36px,calc(10*var(--vw1)),118px));transform:scale(.62);transform-origin:top right}
   .hero h1 .stk.small{left:calc(100% + 6px);top:50%;margin-top:-20px;width:40px;height:40px}
   .hero h1 .stk.small svg{width:19px;height:19px}
 }
 body{overflow-x:clip}
-.marquee{width:100vw;margin-left:calc(50% - 50vw);border-top:1px solid var(--hline);border-bottom:1px solid var(--hline);overflow:hidden;height:56px;display:flex;align-items:center}
+.marquee{width:calc(100*var(--vw1));margin-left:calc(50% - calc(50*var(--vw1)));border-top:1px solid var(--hline);border-bottom:1px solid var(--hline);overflow:hidden;height:56px;display:flex;align-items:center}
 .mq-track{display:flex;flex:none;width:max-content;animation:mq 28s linear infinite}
 .marquee:hover .mq-track{animation-play-state:paused}
 .mq-set{display:flex;align-items:center;flex:none}
@@ -107,7 +125,7 @@ body{overflow-x:clip}
 .mq2{margin-top:40px;margin-bottom:0}
 .mq2 .mq-track{animation-direction:reverse}
 @media (prefers-reduced-motion:reduce){.mq-track{animation:none}}
-.sec-title{font-size:clamp(30px,6vw,72px);font-weight:700;line-height:1.1;margin:72px 0 0;text-align:left}
+.sec-title{font-size:clamp(30px,calc(6*var(--vw1)),72px);font-weight:700;line-height:1.1;margin:72px 0 0;text-align:left}
 .project{display:grid;grid-template-columns:1.15fr 1fr;gap:48px;align-items:center;padding:56px 0}
 .project:nth-of-type(even){grid-template-columns:1fr 1.15fr}
 .project:nth-of-type(even) .text{order:2}
@@ -162,14 +180,14 @@ body{overflow-x:clip}
 .about{padding:96px 0 64px;border-top:1px solid var(--line);display:grid;grid-template-columns:1.3fr 1fr;gap:48px;align-items:center}
 .about h2{font-size:34px;margin:0 0 16px}
 .about p{margin:0 0 14px;max-width:38em;text-wrap:pretty}.about .ab-em{font-weight:500;margin-top:22px}@media (min-width:761px){.about{padding:94px 0 70px}.about p{max-width:636px;margin:0 0 8px;text-wrap:pretty;font-size:20px}.about .ab-body{font-size:20.5px;line-height:1.75;color:color-mix(in srgb,var(--ink) 70%,transparent);margin-bottom:22px}.about .ab-em{margin-top:0;font-size:20.5px;line-height:1.55}.about h2{margin-bottom:10px}}
-.portrait{aspect-ratio:1;border-radius:28px;background:var(--aqua);display:grid;place-items:center;color:#1b1b1b;padding:6%;box-sizing:border-box;overflow:hidden}.fl-art{width:100%;height:100%}.fl-art path,.fl-art circle,.fl-art ellipse{fill:none;stroke:currentColor;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}.fl-art .vn{stroke-width:.65}.fl-art .fn{stroke-width:.4;opacity:.8}.fl-art .st{stroke-width:1.6}.fl-art .cal{stroke-width:1.2}.fl-art .pt{stroke-width:1.05}@media (min-width:761px){.about{grid-template-columns:1fr auto;column-gap:32px}.about .portrait{width:clamp(310px,24vw,372px);justify-self:end}}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .portrait{color:var(--ink)}}:root[data-theme="dark"] .portrait{color:var(--ink)}.fl-art .pt,.fl-art .lf{fill:var(--aqua)}.fl-art .dot{fill:currentColor;stroke:none}
+.portrait{aspect-ratio:1;border-radius:28px;background:var(--aqua);display:grid;place-items:center;color:#1b1b1b;padding:6%;box-sizing:border-box;overflow:hidden}.fl-art{width:100%;height:100%}.fl-art path,.fl-art circle,.fl-art ellipse{fill:none;stroke:currentColor;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}.fl-art .vn{stroke-width:.65}.fl-art .fn{stroke-width:.4;opacity:.8}.fl-art .st{stroke-width:1.6}.fl-art .cal{stroke-width:1.2}.fl-art .pt{stroke-width:1.05}@media (min-width:761px){.about{grid-template-columns:1fr auto;column-gap:32px}.about .portrait{width:clamp(310px,calc(24*var(--vw1)),372px);justify-self:end}}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .portrait{color:var(--ink)}}:root[data-theme="dark"] .portrait{color:var(--ink)}.fl-art .pt,.fl-art .lf{fill:var(--aqua)}.fl-art .dot{fill:currentColor;stroke:none}
 .contact{padding:64px 0;border-top:1px solid var(--line);text-align:center}
-.contact h2{font-size:clamp(28px,4vw,40px);margin:0 0 12px}
+.contact h2{font-size:clamp(28px,calc(4*var(--vw1)),40px);margin:0 0 12px}
 .contact p{color:var(--muted);margin:0 0 24px;font-size:19px;letter-spacing:.03em}
 .links{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
 .links .btn{transition:transform .25s ease,background .25s,color .25s}
 .links .btn:hover{transform:scale(1.07)}
-.vshot{background:none;padding:0;overflow:visible}.vshot video{display:block;width:152%;max-width:none;height:auto;margin:-10px -15% -10px -37%;mix-blend-mode:multiply}@media (max-width:760px){.vshot video{width:108%;margin:0 -4%}}.tab-frame{background:#fff;border-radius:clamp(16px,1.5vw,24px);padding:clamp(8px,1vw,14px);box-shadow:0 36px 70px -28px rgba(12,18,53,.42);transform:rotate(5deg);width:160%;max-width:none;margin:-44px -15% -14px -45%;transition:transform .5s cubic-bezier(.2,.8,.2,1)}@media (max-width:760px){.tab-frame{width:104%;margin:0 -2%}}@media (max-width:760px){.abr{display:none}}@media (min-width:1400px){.shot.pink{padding:64px 44px;min-height:540px}.tab-frame{width:136%;margin:-26px -10% -8px -26%}}.shot:hover .tab-frame{transform:rotate(0)}.tab-frame video{display:block;width:100%;border-radius:9px}footer{text-align:center;color:var(--muted);font-size:14px;letter-spacing:.05em;padding:32px 6vw 40px;border-top:1px solid var(--line)}
+.vshot{background:none;padding:0;overflow:visible}.vshot video{display:block;width:152%;max-width:none;height:auto;margin:-10px -15% -10px -37%;mix-blend-mode:multiply}@media (max-width:760px){.vshot video{width:108%;margin:0 -4%}}.tab-frame{background:#fff;border-radius:clamp(16px,calc(1.5*var(--vw1)),24px);padding:clamp(8px,calc(1*var(--vw1)),14px);box-shadow:0 36px 70px -28px rgba(12,18,53,.42);transform:rotate(5deg);width:160%;max-width:none;margin:-44px -15% -14px -45%;transition:transform .5s cubic-bezier(.2,.8,.2,1)}@media (max-width:760px){.tab-frame{width:104%;margin:0 -2%}}@media (max-width:760px){.abr{display:none}}@media (min-width:1400px){.shot.pink{padding:64px 44px;min-height:540px}.tab-frame{width:136%;margin:-26px -10% -8px -26%}}.shot:hover .tab-frame{transform:rotate(0)}.tab-frame video{display:block;width:100%;border-radius:9px}footer{text-align:center;color:var(--muted);font-size:14px;letter-spacing:.05em;padding:32px calc(6*var(--vw1)) 40px;border-top:1px solid var(--line)}
 @media (max-width:760px){
   .project,.project:nth-of-type(even),.about{grid-template-columns:1fr;gap:28px}
   .project:nth-of-type(even) .text{order:0}
@@ -184,8 +202,8 @@ body{overflow-x:clip}
   .hero h1 .stk.small{left:auto;right:12px;top:auto;bottom:-124px;margin-top:0;width:46px;height:46px;z-index:3}
   .hero h1 .stk.small svg{width:20px;height:20px}
   .hero{display:flex;flex-direction:column;align-items:flex-start;padding-top:48px;padding-bottom:42px;padding-left:0;padding-right:0}
-  main{padding-left:calc(6vw + 16px);padding-right:calc(6vw + 16px)}
-  header,footer{padding-left:calc(6vw + 16px);padding-right:calc(6vw + 16px)}
+  main{padding-left:calc(calc(6*var(--vw1)) + 16px);padding-right:calc(calc(6*var(--vw1)) + 16px)}
+  header,footer{padding-left:calc(calc(6*var(--vw1)) + 16px);padding-right:calc(calc(6*var(--vw1)) + 16px)}
   .hero-row{display:contents}
   #projects{padding-top:6px !important}
   .tags span{font-size:13px;padding:0 12px;height:29px}
@@ -224,8 +242,8 @@ body{overflow-x:clip}
 .project .case:hover{gap:16px}
 @media (max-width:760px){.project .case{font-size:19px}.project .case svg{width:22px;height:22px}}
 /* site margins: 17.8% each side on desktop */
-@media (min-width:1001px){main{max-width:none!important;padding-left:17.8vw!important;padding-right:17.8vw!important}}
-@media (min-width:761px) and (max-width:1000px){main{max-width:none!important;padding-left:8vw!important;padding-right:8vw!important}}
+@media (min-width:1001px){main{max-width:none!important;padding-left:calc(17.8*var(--vw1))!important;padding-right:calc(17.8*var(--vw1))!important}}
+@media (min-width:761px) and (max-width:1000px){main{max-width:none!important;padding-left:calc(8*var(--vw1))!important;padding-right:calc(8*var(--vw1))!important}}
 .tshot .tab{width:100%;max-width:520px;background:#fff;border-radius:18px;padding:10px;border:1px solid var(--line);box-shadow:0 18px 40px rgba(12,18,53,.14)}.tshot .tab :is(img,video){display:block;width:100%;height:auto;border-radius:10px;aspect-ratio:16/9;object-fit:cover}@media (min-width:761px){.shot.pink.tshot{padding:64px 40px 64px 0;min-height:0;align-items:center;justify-content:flex-end;overflow:visible}.tshot .tab{max-width:none;width:calc(100% + 190px);flex:none;border-radius:24px;padding:13px;box-shadow:0 34px 64px -24px rgba(12,18,53,.38)}.tshot .tab :is(img,video){border-radius:13px}}
 .pshot{align-items:center}.gphone{--pw:250px;width:var(--pw);flex:none;background:#fff;border-radius:calc(var(--pw)*.131);padding:calc(var(--pw)*.027);border:1px solid #e6e8ef;box-shadow:0 34px 64px -24px rgba(12,18,53,.38)}.gphone :is(img,video){display:block;width:100%;height:auto;border-radius:calc(var(--pw)*.104)}@media (min-width:761px){.shot.aqua.pshot{padding:0 40px 40px;justify-content:center;align-items:flex-end;overflow:visible}.pshot .gphone{margin-top:-130px}#giveit{grid-template-columns:auto 1fr}#giveit .text{padding-left:0;justify-self:end;width:max-content;max-width:100%}.shot.aqua.pshot{justify-content:flex-start;padding-left:0;padding-right:0}}@media (max-width:760px){.gphone{--pw:180px}}
 .project .text{width:max-content;max-width:100%}.project .case.cs{display:flex;width:100%;align-items:center;gap:0;padding:0;border:0;text-decoration:none;color:var(--ink);font-size:20px;font-weight:600;letter-spacing:.005em;--b:var(--pink)}.case.cs.cs-aq{--b:var(--aqua)}.cs-t{display:flex;align-items:center;flex:1 1 auto;height:56px;padding:0 26px;border-radius:999px;background:var(--b);position:relative;z-index:1;white-space:nowrap}.case.cs .cs-n{width:30px;height:56px;margin:0 -12px;flex:none;fill:var(--b);animation:none!important;transform:none!important;display:block}.cs-c{width:56px;height:56px;border-radius:50%;background:var(--b);display:grid;place-items:center;flex:none;position:relative;z-index:1;transition:transform .35s cubic-bezier(.3,1.5,.5,1)}.case.cs .cs-a{width:24px;height:24px;animation:none!important;transform:none;transition:transform .4s cubic-bezier(.3,1.4,.5,1)}.case.cs:hover .cs-a,.case.cs:focus-visible .cs-a,.project:has(.shot:hover) .case.cs .cs-a{transform:rotate(-45deg)!important}.case.cs:hover .cs-c{transform:scale(1.06)}.project .case.cs:hover{gap:0}#giveit .text{justify-self:start!important;width:max-content}@media (max-width:760px){.project .case.cs,.project .case.cs.cs-aq{font-size:18px;--b:#fff}.cs-t{height:50px;padding:0 22px}.case.cs .cs-n{height:50px}.cs-c{width:50px;height:50px}}
@@ -260,7 +278,7 @@ body{overflow-x:clip}
   /* ---------- 4. Finger-sized targets (44px+) and 16px+ text ---------- */
   .logo{display:inline-flex;align-items:center;min-height:44px}
   .burger{width:44px;height:44px;padding:0 10px}
-  .contact h2{font-size:clamp(24px,7.4vw,28px)}
+  .contact h2{font-size:clamp(24px,calc(7.4*var(--vw1)),28px)}
   .contact p{text-wrap:balance}
   footer{font-size:16px;line-height:1.5;text-wrap:balance}
 
@@ -291,7 +309,7 @@ body{overflow-x:clip}
     .hero h1 .stk.small{left:auto;right:12px;top:auto;bottom:-124px;margin-top:0;width:46px;height:46px;z-index:3}
     .hero h1 .stk.small svg{width:20px;height:20px}
     .hero{display:flex;flex-direction:column;align-items:flex-start;padding-top:48px;padding-bottom:42px;padding-left:0;padding-right:0}
-    header,footer{padding-left:calc(6vw + 16px);padding-right:calc(6vw + 16px)}
+    header,footer{padding-left:calc(calc(6*var(--vw1)) + 16px);padding-right:calc(calc(6*var(--vw1)) + 16px)}
     .hero-row{display:contents}
     #projects{padding-top:6px!important}
     .tags span{font-size:13px;padding:0 12px;height:29px}
@@ -319,7 +337,7 @@ body{overflow-x:clip}
     .cs .cs-t{padding:0 14px}
 
     /* undo the page's ≥761px desktop rules in this band */
-    main{max-width:none;padding-left:calc(6vw + 16px)!important;padding-right:calc(6vw + 16px)!important}
+    main{max-width:none;padding-left:calc(calc(6*var(--vw1)) + 16px)!important;padding-right:calc(calc(6*var(--vw1)) + 16px)!important}
     .about{padding:96px 0 64px}
     .about p{max-width:38em;margin:0 0 14px;font-size:inherit}
     .about .ab-body{font-size:inherit;line-height:inherit;color:inherit;margin-bottom:14px}
@@ -340,7 +358,7 @@ body{overflow-x:clip}
     #giveit .text{margin-left:0!important}
     #gishot{width:auto!important;margin-left:0!important;margin-right:0!important}
     #gishot .gphone{margin-left:0!important}
-    #projects .project .text .sub{font-size:min(22px,calc((88vw - 46px) / 15.2))!important;white-space:normal!important;display:block!important}
+    #projects .project .text .sub{font-size:min(22px,calc((calc(88*var(--vw1)) - 46px) / 15.2))!important;white-space:normal!important;display:block!important}
   }
 
   /* =====================================================================
@@ -354,8 +372,8 @@ body{overflow-x:clip}
   /* Hero: no rotating ring; the name runs from the logo to the menu icon,
      the intro uses the same width, larger, in three lines */
   .scroll{display:none!important}
-  .hero h1{font-size:calc((88vw - 32px) / 7);white-space:nowrap;line-height:1.08}
-  .hero-row .lead{max-width:none;width:100%;margin-top:18px;font-size:max(16px,calc((88vw - 32px) / 16.3));line-height:1.7}
+  .hero h1{font-size:calc((calc(88*var(--vw1)) - 32px) / 7);white-space:nowrap;line-height:1.08}
+  .hero-row .lead{max-width:none;width:100%;margin-top:18px;font-size:max(16px,calc((calc(88*var(--vw1)) - 32px) / 16.3));line-height:1.7}
 
   /* Menu: plain left-aligned links, thin rules as wide as "My project's" */
   #mainnav{display:none;width:100%;grid-template-columns:max-content;justify-content:start;align-items:stretch;gap:0;padding:12px 0 2px;text-align:left}
@@ -371,7 +389,7 @@ body{overflow-x:clip}
   #projects .project:first-child{padding-top:56px}
   #projects .project:last-child{padding-bottom:56px}
   #projects .project h2{order:1;margin:0}
-  #projects .project .sub{order:2;margin:4px 0 26px;font-size:min(22px,calc((88vw - 32px) / 13.8));line-height:1.35}
+  #projects .project .sub{order:2;margin:4px 0 26px;font-size:min(22px,calc((calc(88*var(--vw1)) - 32px) / 13.8));line-height:1.35}
   #projects .project .shot{order:3}
   #projects .project .case{order:4;position:static;margin:40px 0 0;justify-self:start}
   #projects .project .shot.pink.tshot,#projects .project .shot.aqua.pshot{padding:22px 14px}
@@ -397,7 +415,7 @@ body{overflow-x:clip}
      ===================================================================== */
 
   /* Intro: from the "I" of "I'm" to the period of "Yehudit.", three short lines */
-  .hero-row .lead{margin-top:14px;margin-left:calc((88vw - 32px) * .2113);width:calc((88vw - 32px) * .7778);font-size:16px;line-height:1.45;letter-spacing:.05em;text-wrap:balance}
+  .hero-row .lead{margin-top:14px;margin-left:calc((calc(88*var(--vw1)) - 32px) * .2113);width:calc((calc(88*var(--vw1)) - 32px) * .7778);font-size:16px;line-height:1.45;letter-spacing:.05em;text-wrap:balance}
 
   /* Floating circles: a little lower, bigger and bolder icons */
   .stickers{bottom:-128px}
@@ -413,13 +431,13 @@ body{overflow-x:clip}
 
   /* Project titles and subtitles: indented a little; subtitles lighter and airier */
   #projects .project h2,#projects .project .sub{padding-left:14px}
-  #projects .project .sub{font-weight:300;letter-spacing:.04em;font-size:min(22px,calc((88vw - 46px) / 14.3))}
+  #projects .project .sub{font-weight:300;letter-spacing:.04em;font-size:min(22px,calc((calc(88*var(--vw1)) - 46px) / 14.3))}
 
   /* Eventy: the tablet is larger than its box, running past the left margin to the
      screen edge and 24px above and below the box */
   #projects .project{grid-template-columns:minmax(0,1fr)}
   #projects .project .shot.pink.tshot{padding:0;justify-content:flex-start;align-items:center;min-width:0}
-  #projects .project .tshot .tab{flex:none;width:calc(94vw - 32px);max-width:none;margin:-24px 16px -24px calc(-6vw - 16px)}
+  #projects .project .tshot .tab{flex:none;width:calc(calc(94*var(--vw1)) - 32px);max-width:none;margin:-24px 16px -24px calc(-6vw - 16px)}
   #projects .project:not(#giveit) .sub{margin-bottom:50px}
   #projects .project:not(#giveit) .case{margin-top:64px}
 
@@ -433,7 +451,7 @@ body{overflow-x:clip}
   #projects .project .case.cs .cs-t{padding:0 40px 0 30px}
 
   /* About: airier letters, three long lines, closing line tighter */
-  .about .ab-body,.about .ab-em{letter-spacing:.03em;text-wrap:balance;font-size:clamp(16px,calc((88vw - 32px) / 16.6),18px)}
+  .about .ab-body,.about .ab-em{letter-spacing:.03em;text-wrap:balance;font-size:clamp(16px,calc((calc(88*var(--vw1)) - 32px) / 16.6),18px)}
   .about .ab-em{line-height:1.4}
 
   /* Let's work together: closer to the flowers and to its rule */
@@ -453,7 +471,7 @@ body{overflow-x:clip}
      ===================================================================== */
 
   /* Intro: two short lines, the size of the project subtitles */
-  .hero-row .lead{font-size:min(20.8px,calc((88vw - 46px) / 14.3));font-weight:300;line-height:1.35;letter-spacing:.03em;text-wrap:wrap}
+  .hero-row .lead{font-size:min(20.8px,calc((calc(88*var(--vw1)) - 46px) / 14.3));font-weight:300;line-height:1.35;letter-spacing:.03em;text-wrap:wrap}
 
   /* Marquees: halfway between the original and the small version */
   .marquee{height:46px}
@@ -467,7 +485,7 @@ body{overflow-x:clip}
   .hero h1 .stk.small svg{width:22px;height:22px}
 
   /* Eventy tablet: sticks out into half of the left margin */
-  #projects .project .tshot .tab{width:calc(91vw - 40px);margin:-24px 16px -24px calc(-3vw - 8px)}
+  #projects .project .tshot .tab{width:calc(calc(91*var(--vw1)) - 40px);margin:-24px 16px -24px calc(-3vw - 8px)}
 
   /* About: three bold lines, original spacing in the closing line */
   .about .ab-body,.about .ab-em{font-weight:600}
@@ -487,7 +505,7 @@ body{overflow-x:clip}
      ===================================================================== */
 
   /* Intro: right-aligned, ending exactly at the period of "Yehudit." */
-  .hero-row .lead{margin-left:0;width:calc((88vw - 32px) * .989);text-align:right}
+  .hero-row .lead{margin-left:0;width:calc((calc(88*var(--vw1)) - 32px) * .989);text-align:right}
 
   /* Floating circles: star alone and larger; plain arrow, a bit larger; same line weight */
   .stk.big svg path:nth-child(2),.stk.big svg circle{display:none}
@@ -499,12 +517,12 @@ body{overflow-x:clip}
   .stickers svg *,.hero h1 .stk.small svg *{vector-effect:non-scaling-stroke;stroke-width:2.4px}
 
   /* Project subtitles: a touch heavier, airier */
-  #projects .project .sub{font-weight:400;letter-spacing:.06em;font-size:min(22px,calc((88vw - 46px) / 15.2))}
+  #projects .project .sub{font-weight:400;letter-spacing:.06em;font-size:min(22px,calc((calc(88*var(--vw1)) - 46px) / 15.2))}
   @media (max-width:340px){#projects .project .sub{font-size:16px;letter-spacing:.03em}}
 
   /* Eventy: the pink box frames the tablet on the right and below;
      the tablet still sticks out above and into half the left margin */
-  #projects .project .tshot .tab{width:calc(91vw - 46px);margin:-24px 22px 22px calc(-3vw - 8px)}
+  #projects .project .tshot .tab{width:calc(calc(91*var(--vw1)) - 46px);margin:-24px 22px 22px calc(-3vw - 8px)}
   #projects .project:not(#giveit) .case{margin-top:40px}
 
   /* View case study: a shorter pill, the label starting further left */
@@ -541,12 +559,12 @@ body{overflow-x:clip}
 
   /* Menu: a blue panel that drops over the page on the right; items stay left-aligned */
   header{position:relative}
-  #mainnav{position:absolute;top:calc(100% - 4px);right:calc(6vw + 16px);z-index:100;width:auto;padding:6px 26px;background:var(--ink);border-radius:18px;box-shadow:0 18px 40px -16px rgba(12,18,53,.45)}
+  #mainnav{position:absolute;top:calc(100% - 4px);right:calc(calc(6*var(--vw1)) + 16px);z-index:100;width:auto;padding:6px 26px;background:var(--ink);border-radius:18px;box-shadow:0 18px 40px -16px rgba(12,18,53,.45)}
   #mainnav a,#mainnav a.btn,#mainnav a.btn-fill{color:var(--bg);border-bottom-color:color-mix(in srgb,var(--bg) 30%,transparent)}
   #mainnav a.btn:hover,#mainnav a.btn-fill:hover{color:var(--bg)}
 
   /* Intro: left-aligned, airier letters */
-  .hero-row .lead{text-align:left;letter-spacing:.05em;font-size:min(20px,calc((88vw - 46px) / 15))}
+  .hero-row .lead{text-align:left;letter-spacing:.05em;font-size:min(20px,calc((calc(88*var(--vw1)) - 46px) / 15))}
   @media (max-width:340px){.hero-row .lead{font-size:16px;letter-spacing:.03em}}
 
   /* Marquees: a little larger */
@@ -563,7 +581,7 @@ body{overflow-x:clip}
   .stickers svg *,.hero h1 .stk.small svg *{stroke-width:1.4px}
 
   /* About heading the same size as "Let's work together" */
-  .about h2{font-size:clamp(24px,7.4vw,28px)}
+  .about h2{font-size:clamp(24px,calc(7.4*var(--vw1)),28px)}
 
   /* Flowers: the middle one a little lower with a smaller head; the second from the right
      a little lower; the two short ones stay at different heights */
@@ -593,10 +611,10 @@ body{overflow-x:clip}
   #mainnav a:nth-child(2){border-bottom:0}
 
   /* Intro: "Product Designer" spans from the I of I'm to the period; one smaller line below */
-  .hero-row .lead{margin-left:calc((88vw - 32px) * .2113);width:calc((88vw - 32px) * .7778);text-align:left;line-height:1.25}
+  .hero-row .lead{margin-left:calc((calc(88*var(--vw1)) - 32px) * .2113);width:calc((calc(88*var(--vw1)) - 32px) * .7778);text-align:left;line-height:1.25}
   .lead-short .ld1,.lead-short .ld2{display:block;white-space:nowrap;letter-spacing:.05em}
-  .lead-short .ld1{font-size:calc((88vw - 32px) * .7778 / 8.8)}
-  .lead-short .ld2{font-size:max(16px,calc((88vw - 32px) * .7778 / 12.8));margin-top:4px}
+  .lead-short .ld1{font-size:calc((calc(88*var(--vw1)) - 32px) * .7778 / 8.8)}
+  .lead-short .ld2{font-size:max(16px,calc((calc(88*var(--vw1)) - 32px) * .7778 / 12.8));margin-top:4px}
   @media (max-width:340px){.lead-short .ld2{letter-spacing:.01em}}
 
   /* More air: above the marquee, and between the marquee and the circles / Eventy */
@@ -609,7 +627,7 @@ body{overflow-x:clip}
   #projects .project .shot,.about .portrait{border-radius:5px}
 
   /* Eventy: the tablet grows to the right */
-  #projects .project .tshot .tab{width:calc(91vw - 36px);margin:-24px 12px 22px calc(-3vw - 8px)}
+  #projects .project .tshot .tab{width:calc(calc(91*var(--vw1)) - 36px);margin:-24px 12px 22px calc(-3vw - 8px)}
 
   /* View case study: closer to the boxes */
   #projects .project:not(#giveit) .case{margin-top:28px}
@@ -632,7 +650,7 @@ body{overflow-x:clip}
 
   /* Intro: both lines the same size, each running from the I of "I'm" to the period */
   .hero-row .lead{line-height:1.35}
-  .lead-short .ld1,.lead-short .ld2{font-size:max(16px,calc((88vw - 32px) * .7778 / 12.8));margin-top:0}
+  .lead-short .ld1,.lead-short .ld2{font-size:max(16px,calc((calc(88*var(--vw1)) - 32px) * .7778 / 12.8));margin-top:0}
   .lead-short .ld1{letter-spacing:.05em}
   .lead-short .ld2{letter-spacing:.06em}
   @media (max-width:340px){.lead-short .ld1,.lead-short .ld2{letter-spacing:.01em}}
@@ -673,7 +691,7 @@ body{overflow-x:clip}
   header.open{z-index:120}
   header .logo,header .burger{position:relative;z-index:1}
   header.open .logo,header.open .burger{color:var(--bg)}
-  #mainnav{position:fixed;inset:0;z-index:0;width:auto;height:100dvh;margin:0;padding:104px calc(6vw + 16px) 40px;grid-template-columns:max-content;align-content:start;justify-content:start;gap:0;background:color-mix(in srgb,var(--ink) 92%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-radius:0;box-shadow:none;overflow:auto}
+  #mainnav{position:fixed;inset:0;z-index:0;width:auto;height:100dvh;margin:0;padding:104px calc(calc(6*var(--vw1)) + 16px) 40px;grid-template-columns:max-content;align-content:start;justify-content:start;gap:0;background:color-mix(in srgb,var(--ink) 92%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-radius:0;box-shadow:none;overflow:auto}
   header.open #mainnav{display:grid}
   #mainnav>a,#mainnav>a:not(.btn),#mainnav>a.btn,#mainnav>a.btn-fill{min-height:68px;font-size:32px;font-weight:400;letter-spacing:.02em;border-bottom:1px solid color-mix(in srgb,var(--bg) 30%,transparent)}
   #mainnav>a:last-child{order:1}
@@ -689,7 +707,7 @@ body{overflow-x:clip}
 
   /* Intro: a little closer to the name, a bolder weight, airier letters (still I-to-period) */
   .hero-row .lead{margin-top:8px}
-  .lead-short .ld1,.lead-short .ld2{font-weight:400;font-size:max(16px,calc((88vw - 32px) * .7778 / 13.7))}
+  .lead-short .ld1,.lead-short .ld2{font-weight:400;font-size:max(16px,calc((calc(88*var(--vw1)) - 32px) * .7778 / 13.7))}
   .lead-short .ld1{letter-spacing:.08em}
   .lead-short .ld2{letter-spacing:.0945em}
   @media (max-width:340px){.lead-short .ld1,.lead-short .ld2{letter-spacing:.01em}}
@@ -819,7 +837,7 @@ body{overflow-x:clip}
   @keyframes m-glide-in{0%,15%{transform:rotate(0)}40%,60%{transform:rotate(9deg)}85%,100%{transform:rotate(0)}}
 
   /* About heading about one capital-letter height higher */
-  .about{padding-top:calc(122px - 1.2 * clamp(24px,7.4vw,28px))}
+  .about{padding-top:calc(122px - 1.2 * clamp(24px,calc(7.4*var(--vw1)),28px))}
 }
 
 /* Let's work together: a shorter line on narrow phones keeps the text on two lines */
@@ -1028,21 +1046,21 @@ document.addEventListener('click',function(e){if(hd.classList.contains('open')&&
   .hero-row .lead{letter-spacing:.04em;max-width:27.2em}
   #projects .project .text .sub{letter-spacing:.05em}
   .about p{letter-spacing:.03em;max-width:671px}
-  .about .ab-body,.about .ab-em{font-size:clamp(17px,1.42vw,20.5px)}
+  .about .ab-body,.about .ab-em{font-size:clamp(17px,calc(1.42*var(--vw1)),20.5px)}
   .about .ab-em{margin-bottom:0}
   .about h2{line-height:1.1}
   /* the flowers box runs from the top of "About" to the last line of the text, and keeps its distance from the text */
-  .about{column-gap:clamp(48px,5vw,72px);align-items:stretch}
-  .about .portrait{position:relative;aspect-ratio:auto;height:auto;align-self:stretch;width:clamp(240px,24vw,372px);margin:4px 0 5px;padding:0}
+  .about{column-gap:clamp(48px,calc(5*var(--vw1)),72px);align-items:stretch}
+  .about .portrait{position:relative;aspect-ratio:auto;height:auto;align-self:stretch;width:clamp(240px,calc(24*var(--vw1)),372px);margin:4px 0 5px;padding:0}
   /* flowers: as large as on the original square box; their tops sit just under the two circles, the stems run out at the bottom */
   .about .portrait .fl-art{position:absolute;left:50%;top:60px;width:auto;height:115%;aspect-ratio:1;transform:translate(-50%,-21.75%)}
   /* hero: a two-line headline ("Hi, I'm Yehudit." / "Product Designer") with a few small lines under it; the Scroll ring sits on the right of those lines */
-  html body .hero{--hpt:clamp(72px,7vw,120px);--stt:clamp(10px,1.6vw,34px);padding:var(--hpt) 0 clamp(56px,5vw,84px)}
-  html body .hero h1{display:block;position:relative;left:0;margin:0!important;font-size:7.05vw;line-height:1.06;letter-spacing:-.012em;white-space:nowrap}
+  html body .hero{--hpt:clamp(72px,calc(7*var(--vw1)),120px);--stt:clamp(10px,calc(1.6*var(--vw1)),34px);padding:var(--hpt) 0 clamp(56px,calc(5*var(--vw1)),84px)}
+  html body .hero h1{display:block;position:relative;left:0;margin:0!important;font-size:calc(7.05*var(--vw1));line-height:1.06;letter-spacing:-.012em;white-space:nowrap}
   html body .hero h1 .h1-pd{display:block;letter-spacing:.022em}
-  html body .hero .hero-row{display:flex!important;flex-direction:row-reverse;justify-content:space-between;align-items:flex-start;gap:32px;margin-top:clamp(4px,.5vw,10px)}
+  html body .hero .hero-row{display:flex!important;flex-direction:row-reverse;justify-content:space-between;align-items:flex-start;gap:32px;margin-top:clamp(4px,calc(.5*var(--vw1)),10px)}
   html body .hero .hero-row .lead{display:none}
-  html body .hero .hero-row .lead2{display:block;margin:0;font-size:clamp(19px,1.9vw,32px);line-height:1.45;letter-spacing:.05em;color:var(--ink)}
+  html body .hero .hero-row .lead2{display:block;margin:0;font-size:clamp(19px,calc(1.9*var(--vw1)),32px);line-height:1.45;letter-spacing:.05em;color:var(--ink)}
   html body .hero .hero-row .scroll{position:relative!important;top:0;left:0;margin:6px 0 0!important;flex:none}
   /* the pointer circle keeps a fixed place under the star, at every width */
   html body .hero .stickers{top:var(--stt);right:-52px;translate:none!important}
@@ -1059,9 +1077,9 @@ document.addEventListener('click',function(e){if(hd.classList.contains('open')&&
   header.open .dmenu,header.open .dmenu:hover{color:var(--bg)}
   header.open .dmenu svg{transform:rotate(45deg)}
   header.open .dmenu:hover svg{transform:rotate(135deg)}
-  #mainnav{position:fixed;top:0;right:0;bottom:0;z-index:0;box-sizing:border-box;width:clamp(480px,44vw,700px);max-width:100vw;display:grid;grid-template-columns:max-content;align-content:center;justify-content:start;align-items:stretch;gap:0;padding:96px 6vw 56px clamp(48px,5vw,84px);background:var(--ink);border-radius:44px 0 0 44px;box-shadow:-30px 0 80px -40px rgba(12,18,53,.55);overflow:auto;transform:translateX(105%);visibility:hidden;transition:transform .5s cubic-bezier(.2,.8,.2,1),visibility 0s .5s}
+  #mainnav{position:fixed;top:0;right:0;bottom:0;z-index:0;box-sizing:border-box;width:clamp(480px,calc(44*var(--vw1)),700px);max-width:calc(100*var(--vw1));display:grid;grid-template-columns:max-content;align-content:center;justify-content:start;align-items:stretch;gap:0;padding:96px calc(6*var(--vw1)) 56px clamp(48px,calc(5*var(--vw1)),84px);background:var(--ink);border-radius:44px 0 0 44px;box-shadow:-30px 0 80px -40px rgba(12,18,53,.55);overflow:auto;transform:translateX(105%);visibility:hidden;transition:transform .5s cubic-bezier(.2,.8,.2,1),visibility 0s .5s}
   header.open #mainnav{transform:none;visibility:visible;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
-  #mainnav>a,#mainnav>a.btn,#mainnav>a.btn-fill{display:flex!important;align-items:center;justify-content:flex-start;gap:0;min-height:0;height:auto;margin:0;padding:.3em 0;border:0;border-bottom:1px solid color-mix(in srgb,var(--bg) 45%,transparent);border-radius:0;background:none;color:var(--bg);font-size:clamp(36px,3.4vw,54px);font-weight:500;letter-spacing:.035em;line-height:1.12;white-space:nowrap;text-decoration:none;transform:none;transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .25s}
+  #mainnav>a,#mainnav>a.btn,#mainnav>a.btn-fill{display:flex!important;align-items:center;justify-content:flex-start;gap:0;min-height:0;height:auto;margin:0;padding:.3em 0;border:0;border-bottom:1px solid color-mix(in srgb,var(--bg) 45%,transparent);border-radius:0;background:none;color:var(--bg);font-size:clamp(36px,calc(3.4*var(--vw1)),54px);font-weight:500;letter-spacing:.035em;line-height:1.12;white-space:nowrap;text-decoration:none;transform:none;transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .25s}
   #mainnav>a:hover,#mainnav>a.btn-fill:hover{background:none;color:var(--bg);transform:translateX(10px)}
   #mainnav:has(>a:hover)>a:not(:hover){opacity:.5}
   #mainnav a.btn-fill svg{display:none}
@@ -1082,11 +1100,11 @@ document.addEventListener('click',function(e){if(hd.classList.contains('open')&&
    The two projects swap sides: Eventy's box on the left with its text on the right, Give It's text on the left with the phone on the right. */
 /* wide screens (1400px+): a smaller headline and a lower top area, so about half of the Eventy tablet shows before scrolling */
 @media (min-width:1400px){
-  html body .hero{--hpt:clamp(40px,3.4vw,64px);padding-bottom:clamp(36px,3vw,56px)}
-  html body .hero h1{font-size:5.1vw}
+  html body .hero{--hpt:clamp(40px,calc(3.4*var(--vw1)),64px);padding-bottom:clamp(36px,calc(3*var(--vw1)),56px)}
+  html body .hero h1{font-size:calc(5.1*var(--vw1))}
 }
 /* narrower page margins on laptops, so the boxes, the texts, About and the headline all start further left (and end further right) */
-@media (min-width:1001px) and (max-width:1399px){main{padding-left:13vw!important;padding-right:13vw!important}}
+@media (min-width:1001px) and (max-width:1399px){main{padding-left:calc(13*var(--vw1))!important;padding-right:calc(13*var(--vw1))!important}}
 @media (min-width:769px) and (max-width:1399px){
   #projects .project{grid-template-columns:minmax(0,1fr) max-content;column-gap:48px}
   #projects .project .text{margin-left:0!important}
@@ -1113,9 +1131,9 @@ document.addEventListener('click',function(e){if(hd.classList.contains('open')&&
 /* mobile-v2 – phone-only refinements (max-width:768px). Desktop untouched. */
 @media (max-width:768px){
   /* intro: the size, tracking of the About text; a little less air between the two lines; ends at the period, starts near the comma */
-  html body .hero-row .lead{margin-left:0!important;width:calc((88vw - 32px) * .9891)!important;line-height:1.5!important;text-align:left!important}
+  html body .hero-row .lead{margin-left:0!important;width:calc((calc(88*var(--vw1)) - 32px) * .9891)!important;line-height:1.5!important;text-align:left!important}
   html body .hero-row .lead .lead-short{display:block!important;width:max-content;margin-left:auto}
-  html body .lead-short .ld1,html body .lead-short .ld2{font-size:clamp(16px,calc((88vw - 32px) / 16.6),18px)!important;letter-spacing:.04em!important;font-weight:400!important;margin-top:0!important}
+  html body .lead-short .ld1,html body .lead-short .ld2{font-size:clamp(16px,calc((calc(88*var(--vw1)) - 32px) / 16.6),18px)!important;letter-spacing:.04em!important;font-weight:400!important;margin-top:0!important}
   /* View case study: the arrow is a ring that follows the circle exactly, set in from its edge */
   html body #projects .project .case.cs .cs-a{display:none!important}
   html body #projects .project .case.cs .cs-a2{transform-origin:50% 50%!important;-webkit-animation:m2-turn 2.2s ease-in-out infinite!important;animation:m2-turn 2.2s ease-in-out infinite!important}
@@ -1150,15 +1168,15 @@ document.addEventListener('click',function(e){if(hd.classList.contains('open')&&
   html body header.open .burger::before{opacity:0}
 }
 
-@media (min-width:1280px) and (max-width:1399px){html body .hero{--hpt:calc(clamp(72px,7vw,120px) + 30px)}}
-@media (min-width:1400px){html body .hero{--hpt:calc(clamp(40px,3.4vw,64px) + 30px)}}
+@media (min-width:1280px) and (max-width:1399px){html body .hero{--hpt:calc(clamp(72px,calc(7*var(--vw1)),120px) + 30px)}}
+@media (min-width:1400px){html body .hero{--hpt:calc(clamp(40px,calc(3.4*var(--vw1)),64px) + 30px)}}
 /* wide screens: more air around the headline, circles on the pink card line, Scroll beside "Designer" */
 @media (min-width:761px){
 
-html body .hero h1{font-size:4.7vw}
-html body .hero .stickers{right:184px;top:calc(var(--stt) + 38px);width:min(112px,8.7vw);height:190px}
-html body .hero .stickers .stk.big{width:min(112px,8.7vw);height:min(112px,8.7vw)}html body .hero .stickers .stk.big svg{width:min(48px,3.75vw);height:min(48px,3.75vw)}
-html body .hero h1 .stk.small{right:180px;width:min(76px,5.9vw);height:min(76px,5.9vw);top:calc(var(--stt) + 144px - var(--hpt))}html body .hero h1 .stk.small svg{width:min(33px,2.6vw);height:min(33px,2.6vw)}
+html body .hero h1{font-size:calc(4.7*var(--vw1))}
+html body .hero .stickers{right:184px;top:calc(var(--stt) + 38px);width:min(112px,calc(8.7*var(--vw1)));height:190px}
+html body .hero .stickers .stk.big{width:min(112px,calc(8.7*var(--vw1)));height:min(112px,calc(8.7*var(--vw1)))}html body .hero .stickers .stk.big svg{width:min(48px,calc(3.75*var(--vw1)));height:min(48px,calc(3.75*var(--vw1)))}
+html body .hero h1 .stk.small{right:180px;width:min(76px,calc(5.9*var(--vw1)));height:min(76px,calc(5.9*var(--vw1)));top:calc(var(--stt) + 144px - var(--hpt))}html body .hero h1 .stk.small svg{width:min(33px,calc(2.6*var(--vw1)));height:min(33px,calc(2.6*var(--vw1)))}
 html body .hero .hero-row .scroll{transform-origin:0 0}
 html body #projects .project .text .sub{font-size:24px;line-height:1.3}
 html body #projects .sub .sb-l{display:none}html body #projects .sub .sb-w{display:inline}
@@ -1167,22 +1185,22 @@ html body #projects #giveit .case.cs .cs-n{transform:scaleX(-1)!important}
 html body #projects .project .case.cs .cs-t{justify-content:center}
 html body #projects #giveit .case.cs .cs-a{scale:-1 1}
 @media (min-width:1280px){html body .hero .hero-row .lead2{position:relative;left:6px}}
-@media (min-width:1280px) and (max-width:1799px){html body .hero .hero-row .lead2{font-size:calc(clamp(19px,1.9vw,32px) * .92);margin-top:.65vw!important}}
+@media (min-width:1280px) and (max-width:99999px){html body .hero .hero-row .lead2{font-size:calc(clamp(19px,calc(1.9*var(--vw1)),32px) * .92);margin-top:calc(.65*var(--vw1))!important}}
 html body #projects .project:first-child{padding-top:67px}
 }
-@media (min-width:1800px){html body #gistk{transform:translate(-15px,10px) scale(-1.35,1.35)!important;transform-origin:50% 50%!important}}
+@media (min-width:99999px){html body #gistk{transform:translate(-15px,10px) scale(-1.35,1.35)!important;transform-origin:50% 50%!important}}
 
 /* narrow laptop (761-1399): the mirrored project layout */
 @media (min-width:761px) and (max-width:1399px){
-html body .hero .hero-row .lead2{font-size:max(20px,1.95vw)!important}
+html body .hero .hero-row .lead2{font-size:max(20px,calc(1.95*var(--vw1)))!important}
 html body #projects .project .text .sub{margin-bottom:45px}
 html body #projects .project .text h2{font-size:40px}
 html body #projects .project .case.cs{font-size:20px!important}
 html body #projects .project .case.cs .cs-t{height:54px}
 html body #projects .project .case.cs .cs-c{width:54px;height:54px}
 html body #projects .project .case.cs .cs-n{height:54px}
-html body .hero{padding-bottom:calc(clamp(56px,5vw,84px) * 1.333)!important}
-html body #about{padding-top:clamp(150px,14.5vw,200px)!important}
+html body .hero{padding-bottom:calc(clamp(56px,calc(5*var(--vw1)),84px) * 1.333)!important}
+html body #about{padding-top:clamp(150px,calc(14.5*var(--vw1)),200px)!important}
 html body #projects .project:not(#giveit) .text{align-self:center}
 html body #projects .project:not(#giveit) .case.cs{flex-direction:row-reverse}
 html body #projects .project:not(#giveit) .case.cs .cs-n{transform:scaleX(-1)!important}
@@ -1190,7 +1208,7 @@ html body #projects .project:not(#giveit) .case.cs .cs-a{scale:-1 1}
 html body #projects #giveit .case.cs{flex-direction:row}
 html body #projects #giveit .case.cs .cs-n{transform:none!important}
 html body #projects #giveit .case.cs .cs-a{scale:none}
-html body .ab-body,html body .ab-em{font-size:calc(max(17px,1.42vw) + 2px)!important}
+html body .ab-body,html body .ab-em{font-size:calc(max(17px,calc(1.42*var(--vw1))) + 2px)!important}
 }
 </style>
 <script>/* mobile-v3 (max-width:768px only): the intro runs from the I of "I'm" to the period of "Yehudit."; lines that must stay on one line are tightened on narrow phones */
@@ -1255,7 +1273,7 @@ addEventListener('load',fit);addEventListener('resize',fit);if(document.fonts)do
   html body #projects .project.arr-up .case.cs .cs-c .cs-a.cs-a.cs-a{transform:rotate(-45deg)!important}
   html body #projects #giveit .case.cs .cs-c .cs-a.cs-a{scale:-1 1!important}
   /* the headline is already at its final size on the first paint (no jump while the page opens) */
-  html body .hero h1{font-size:calc((100vw - 78px) / 8.82)!important}
+  html body .hero h1{font-size:calc((calc(100*var(--vw1)) - 78px) / 8.82)!important}
 }
 @keyframes m9-up{0%,18%{transform:rotate(0deg)}45%,72%{transform:rotate(-45deg)}100%{transform:rotate(0deg)}}
 </style>
@@ -1300,7 +1318,7 @@ var t;function sch(){clearTimeout(t);t=setTimeout(pd,60);}addEventListener('resi
   /* intro: the spacing the old script settled on, plus half a pixel more between letters */
   html:root body .hero-row .lead .lead-short{margin-left:1px!important}
   html:root body .hero-row .lead .lead-short .ld-amp{margin:0!important}
-  html:root body .hero-row .lead .lead-short .ld1,html:root body .hero-row .lead .lead-short .ld2{letter-spacing:calc(clamp(0px,max(calc((88vw - 32px) * .001004 - .04px),calc((88vw - 32px) * .032352 - 9.408px)),2.52px) + .5px)!important}
+  html:root body .hero-row .lead .lead-short .ld1,html:root body .hero-row .lead .lead-short .ld2{letter-spacing:calc(clamp(0px,max(calc((calc(88*var(--vw1)) - 32px) * .001004 - .04px),calc((calc(88*var(--vw1)) - 32px) * .032352 - 9.408px)),2.52px) + .5px)!important}
   /* show the intro once the font is ready, so it never reflows in front of the reader */
   html:root body .hero-row .lead .lead-short{opacity:0;transition:opacity .25s ease}
   html.m30-fok body .hero-row .lead .lead-short{opacity:1}
@@ -1331,7 +1349,7 @@ var t;function sch(){clearTimeout(t);t=setTimeout(pd,60);}addEventListener('resi
   html:root body .hero + .marquee{margin-top:24px}
   html:root body #about{padding-top:130px!important}
 }
-@media (min-width:769px) and (max-width:1399px){html:root body #about{padding-top:clamp(186px,calc(14.5vw + 36px),236px)!important}}
+@media (min-width:769px) and (max-width:1399px){html:root body #about{padding-top:clamp(186px,calc(calc(14.5*var(--vw1)) + 36px),236px)!important}}
 </style>
 <script id="d40-ring">(function(){try{var mq=matchMedia('(min-width:769px)');
 function fit(){var s=document.querySelector('.hero .scroll'),l=document.querySelector('.hero .lead2');if(!s||!l)return;s.style.removeProperty('translate');if(!mq.matches||!l.offsetParent)return;
@@ -1354,7 +1372,7 @@ addEventListener('resize',sch);addEventListener('load',function(){fit();setTimeo
 }
 @media (min-width:769px) and (max-width:1399px){
   /* half the room between the marquee and About's floating circles */
-  html:root body #about{--abpt:calc(clamp(186px,calc(14.5vw + 36px),236px) / 2 + 21px);padding-top:var(--abpt)!important}
+  html:root body #about{--abpt:calc(clamp(186px,calc(calc(14.5*var(--vw1)) + 36px),236px) / 2 + 21px);padding-top:var(--abpt)!important}
 }
 </style>
 <script id="d50-align">/* desktop / laptop:
@@ -1569,7 +1587,7 @@ addEventListener('resize',function(){sch();});addEventListener('load',function()
 <style id="r2-home">
 @media (max-width:768px){
   /* intro text under "Product Designer": airier letters */
-  html:root body .hero-row .lead .lead-short .ld1,html:root body .hero-row .lead .lead-short .ld2{letter-spacing:calc(clamp(0px,max(calc((88vw - 32px) * .001004 - .04px),calc((88vw - 32px) * .032352 - 9.408px)),2.52px) + .85px)!important}
+  html:root body .hero-row .lead .lead-short .ld1,html:root body .hero-row .lead .lead-short .ld2{letter-spacing:calc(clamp(0px,max(calc((calc(88*var(--vw1)) - 32px) * .001004 - .04px),calc((calc(88*var(--vw1)) - 32px) * .032352 - 9.408px)),2.52px) + .85px)!important}
   /* View case study: stays in its upper place, no rising while scrolling */
   html:root body #projects .project .case.cs,html:root body #projects .project:not(.inview) .case.cs{transform:none!important;translate:none!important;transition:none!important}
   /* About: airier letters; the first line softly bold, the three under it regular */
@@ -1582,11 +1600,11 @@ addEventListener('resize',function(){sch();});addEventListener('load',function()
 </style>
 <style id="r2-home-desk">
 /* laptop (16" screen width, up to 1799px) */
-@media (min-width:1600px) and (max-width:1799px){
+@media (min-width:1600px) and (max-width:99999px){
   /* the gift and star circles a little further in, towards Give It */
   html:root body #gistk{translate:-48px 0}
 }
-@media (min-width:769px) and (max-width:1799px){
+@media (min-width:769px) and (max-width:99999px){
   /* About: airier letters */
   html:root body .about .ab-body,html:root body .about .ab-em{letter-spacing:.05em!important}
 }
