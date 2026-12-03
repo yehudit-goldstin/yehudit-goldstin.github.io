@@ -1721,7 +1721,7 @@ __r2a.add(function(A){var w=innerWidth;if(w<=768||w>=1600)return;
 <script id="r4-lib">
 /* round 4: choose a wording and its exact line breaks so every line ends where it should – no line ends on "and"/"the"…,
    no lone word on the last line, a new sentence always starts on a new line – then set those lines as they are */
-(function(){var WEAK=/^(and|or|the|a|an|to|of|for|with|in|on|at|by|as|&|so|but|is|are|from|into|than|their|your|its|our|my)$/i;
+(function(){var WEAK=/^(and|or|the|a|an|to|of|for|with|in|on|at|by|as|&|so|but|is|are|from|into|than|their|your|its|our|my|we|all|every|each)$/i,WEAK_I=/^I$/;
 function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;');}
 function measurer(el){var p=document.createElement('span');p.style.cssText='position:absolute;visibility:hidden;white-space:pre;left:0;top:0;font:inherit;letter-spacing:inherit;word-spacing:inherit;text-transform:inherit;font-feature-settings:inherit';
  el.appendChild(p);var c={};function m(s){if(c[s]==null){p.textContent=s;c[s]=p.getBoundingClientRect().width;}return c[s];}
@@ -1729,7 +1729,7 @@ function measurer(el){var p=document.createElement('span');p.style.cssText='posi
 /* every way to cut the words of t into n lines that follows the rules */
 function splits(words,n){var out=[];(function rec(i,k,acc){if(k===1){out.push(acc.concat([[i,words.length]]));return;}for(var j=i+1;j<=words.length-(k-1);j++)rec(j,k-1,acc.concat([[i,j]]));})(0,n,[]);return out;}
 function okLines(words,cut){for(var i=0;i<cut.length;i++){var a=cut[i][0],b=cut[i][1];
-  if(i<cut.length-1&&WEAK.test(words[b-1].replace(/[.,;:!?”"’]+$/,'')))return false;
+  if(i<cut.length-1&&(WEAK.test(words[b-1].replace(/[.,;:!?”"’]+$/,''))||WEAK_I.test(words[b-1])))return false;
   for(var j=a;j<b-1;j++)if(/[.!?][”"’]?$/.test(words[j])&&!/^(e\.g\.|i\.e\.)$/i.test(words[j]))return false;}
  var L=cut[cut.length-1];return cut.length<2||L[1]-L[0]>=2;}
 /* el: the element to fill; C: wordings; o.n: lines (number or list); o.score(widths) → number, lower is better, Infinity to refuse */
@@ -1770,8 +1770,11 @@ window.__r4tw=function(el){var r=document.createRange();r.selectNodeContents(el)
   html body .tl > li:nth-child(3){left:0!important}
   html body .tl > li:nth-child(2)::after{right:0!important}
   /* the dashed arrows between the phones keep clear of both phones */
-  html body .fts .ft-arrow{margin-top:10px!important;margin-bottom:10px!important}
+  html body .fts .ft-arrow{margin-top:-8px!important;margin-bottom:-8px!important}
+  html.r3gi body .pcs .pc .pc-q:not(.mo2){display:none!important}
+  html.r3gi body .pcs .pc .r4pq{display:block}
 }
+.r4pq{display:none;margin:0}
 </style>
 <script id="r3-gi-js">
 (function(){try{
@@ -1815,7 +1818,7 @@ var SB=[["Mid-way, a competitor launched a group gift option, so I added unique 
  ["Three personas who give gifts as a group, and their pain points.","Three group-gift personas and their pain points.","Three personas who buy gifts as a group.","Three group-gift personas."],
  ["I analyzed two leading gift apps: what to keep, and what to fix.","Two leading gift apps: what to keep, and what to fix.","Two gift apps: what to keep and what to fix.","Two gift apps: keep or fix?"]];
 var SV=[];qa('#story .sec h2 + p.body').forEach(function(p,i){if(!SB[i])return;var d=cloneAfter(p,'r3sb','div');SV.push({el:d,src:p,C:SB[i],N:i===0?2:1});});
-function subs(){var on=WIDE()&&innerWidth<1600;document.documentElement.classList.toggle('r3sbon',on);if(!on||!SV.length)return;var F=window.__r4fit;
+function subs(){if(SV[2])SV[2].C=["Two gift apps: what to keep and what to fix.","Two gift apps: keep or fix?"];var on=WIDE()&&innerWidth<1600;document.documentElement.classList.toggle('r3sbon',on);if(!on||!SV.length)return;var F=window.__r4fit;
  SV.forEach(function(x,i){var c=getComputedStyle(x.src);x.el.style.fontSize='27.5px';x.el.style.lineHeight='1.6';x.el.style.color=c.color;x.el.style.letterSpacing='.045em';x.el.style.whiteSpace='';x.el.style.marginTop='8px';
   var A=x.el.parentElement.getBoundingClientRect().width-4,N=x.N;
   var r=F&&F(x.el,x.C,{n:N,score:function(W){for(var k=0;k<W.length;k++)if(W[k]>A)return Infinity;if(N===1)return A-W[0];return (A-W[0])+Math.max(0,.8*A-W[1])*2+(A-W[1])*.3;}});
@@ -1828,7 +1831,7 @@ var TL=[["No app let a whole group choose and pay for one gift together.","No ap
 var TV=[];qa('.tl li p').forEach(function(p,i){if(!TL[i])return;var d=cloneAfter(p,'r3tl','div');TV.push({el:d,src:p,C:TL[i]});});
 function timeline(){var on=WIDE()&&innerWidth<1600;document.documentElement.classList.toggle('r3tlon',on);if(!on||!TV.length)return;var card=q('.tl').parentElement,F=window.__r4fit,li=qa('.tl > li');
  var cr=card.getBoundingClientRect(),cc=getComputedStyle(card),rad=Math.max(parseFloat(cc.borderTopRightRadius)||0,parseFloat(cc.paddingRight)||0,24);
- TV.forEach(function(x,i){var c=getComputedStyle(x.src);x.el.style.fontSize='19.5px';x.el.style.lineHeight=c.lineHeight;x.el.style.color=c.color;x.el.style.letterSpacing='.02em';x.el.style.whiteSpace='';
+ TV.forEach(function(x,i){var c=getComputedStyle(x.src);x.el.style.fontSize='19.5px';x.el.style.lineHeight=c.lineHeight;x.el.style.color=c.color;x.el.style.letterSpacing='.035em';x.el.style.whiteSpace='';
   var L=x.el.getBoundingClientRect().left,last=i===TV.length-1,A=last?cr.right-rad-L:(li[i+1]?li[i+1].getBoundingClientRect().left-28-L:x.el.parentElement.getBoundingClientRect().width-28);
   var r=F&&F(x.el,x.C,{n:2,score:function(W){if(W[0]>A||W[1]>A)return Infinity;return (A-W[0])+Math.max(0,.8*A-W[1])*2+(A-W[1])*.4;}});if(!r)x.el.innerHTML=nb(x.C[x.C.length-1]);});}
 
@@ -1850,13 +1853,15 @@ FT[3]=U(FT[3],X(["If the recipient isn’t active on social networks","If the re
 FT[4]=U(FT[4],X(["The purchase is light and enjoyable","Buying is light and enjoyable","The purchase feels light and enjoyable"],[", from choosing the gift",", right from choosing the gift"],[" to shipping details and payment."," to the shipping details and the payment."," through the shipping details to payment."," to entering shipping details and paying."]));
 SB[2]=["Two gift apps: what to keep and what to fix.","Two gift apps: keep or fix?"];
 var FV=[];qa('.fts .ft .ft-txt p:not(.mo2)').forEach(function(p,i){if(!FT[i])return;var d=cloneAfter(p,'r3ft','div');FV.push({el:d,src:p,C:FT[i]});});
-function featsFit(){if(!WIDE()||!FV.length)return;var F=window.__r4fit,A=1e9;
- FV.forEach(function(x){x.el.style.maxWidth='none';x.el.style.whiteSpace='';x.el.innerHTML='';A=Math.min(A,x.el.clientWidth-2);});A=Math.min(A,470);
+function featsFit(){if(!WIDE()||!FV.length)return;var F=window.__r4fit,A=1e9,narrow=innerWidth<1600,inset=narrow?48:0;
+ FV.forEach(function(x){var t=x.el.parentElement;unlock(t);x.el.style.maxWidth='none';x.el.style.whiteSpace='';x.el.innerHTML='';x.right=t.getBoundingClientRect().left>t.parentElement.getBoundingClientRect().left+20;
+  A=Math.min(A,narrow?t.getBoundingClientRect().width-inset-10:x.el.clientWidth-2);});A=Math.min(A,470);
  function sc(W){if(W[0]>A||W[1]>A||W[2]>A)return Infinity;return (A-W[0])+(A-W[1])*.8+Math.max(0,W[2]-W[0])*4+Math.max(0,.86*W[0]-W[2])*1.6+Math.max(0,W[1]-W[2])*.5;}
- FV.forEach(function(x){var c=getComputedStyle(x.src);x.el.style.fontSize='23px';x.el.style.lineHeight=c.lineHeight;x.el.style.color=c.color;
-  /* three long lines; the last one longer than the middle one, never longer than the first */
-  var best=null;[.04,.035,.045].forEach(function(ls){x.el.style.letterSpacing=ls+'em';var r=F&&F(x.el,x.C,{n:3,score:sc});if(r&&(!best||r.sc<best.sc-4))best={ls:ls,sc:r.sc};});
-  if(best){x.el.style.letterSpacing=best.ls+'em';F(x.el,x.C,{n:3,score:sc});}else{x.el.style.letterSpacing='.04em';x.el.style.maxWidth=A+'px';x.el.innerHTML=nb(x.C[0]);}});}
+ FV.forEach(function(x){var c=getComputedStyle(x.src);x.el.style.fontSize='23px';x.el.style.lineHeight=c.lineHeight;x.el.style.color=c.color;x.el.style.letterSpacing='.035em';
+  /* three long lines at the wide screen's spacing; the last one longer than the middle one, never longer than the first */
+  var r=F&&F(x.el,x.C,{n:3,score:sc});if(!r){x.el.style.maxWidth=A+'px';x.el.innerHTML=nb(x.C[0]);}
+  /* laptops: every text the same line length, set in from the page edge by the same amount on both sides */
+  if(narrow){var t=x.el.parentElement,tw=t.getBoundingClientRect().width;lock(t,{'padding-left':(x.right?Math.max(0,tw-inset-A):inset).toFixed(1)+'px','padding-right':'0px'});}});}
 
 /* ---------- hero: the two rows of tags as close as on Eventy ---------- */
 function tags(){var t=q('.hero .tags');if(!t)return;unlock(t);[].forEach.call(t.children,unlock);if(!WIDE())return;
@@ -1894,7 +1899,7 @@ var PS=[U(["Good gifts are guesswork; group gifts are hard.","Gifts are guesswor
  U(["Group buying, plus ideas from their social media.","Joint buying, plus ideas from social media.","Group buying with ideas from social media.","Joint buying, plus ideas from their social media.","Joint buying, plus gift ideas from social media."],X(["A joint group purchase","Joint group buying","A joint purchase","Group buying"],[", plus gift ideas from"," with gift ideas from"],[" social networks."," their social media."," their social networks."," the recipient’s social networks."])),
  U(["Less organizing, faster choices and a fitting gift.","Less hassle, faster choices, a gift that fits.","Less hassle, quicker choices, better gifts.","Less hassle, faster decisions, and a gift that fits.","Less organizing, faster choices, and a gift that fits."],X(["Givers organize less, decide faster,","Less organizing, faster choices,","Less organizing, faster decisions,"],[" and give a gift that fits."," and a gift that truly fits."," and give a gift that truly fits."," and a gift that really fits the recipient."]))];
 PS[1]=U(PS[1],["Group buying, plus social media ideas.","Joint buying, plus social media gift ideas.","Group buying with social media gift ideas.","Group buying, plus ideas from social media.","Joint buying with ideas from social media.","Buying together, with ideas from social media.","Group buying, with gift ideas from social media."]);
-DF[0]=U(DF[0],["Group buying, a shared experience for all.","Group buying becomes shared and joyful.","Buying together is shared and joyful.","Buying together is a shared experience.","Group buying becomes a shared experience.","Buying together, shared by everyone.","Everyone takes part in one group gift."]);
+DF[0]=U(DF[0],["Everyone takes part in one group gift.","Group buying feels shared and joyful.","Friends buy together as one shared gift.","Everyone joins in on one shared gift.","Group buying, a shared experience for all.","Group buying becomes shared and joyful.","Buying together is shared and joyful.","Buying together is a shared experience.","Group buying becomes a shared experience.","Buying together, shared by everyone.","Everyone takes part in one group gift."]);
 DF[1]=U(DF[1],["Gift ideas from social media or a quiz.","Ideas from social media or a short quiz.","Ideas come from social media or a quiz."]);
 DF[2]=U(DF[2],["Animated greetings are sent with the gift.","Animated greetings come with every gift."]);
 var pv=[];qa('#story > .summary:not(.diffc) .sc').forEach(function(sc,i){var p=q(':scope > p:not(.mo2)',sc);if(!p||!PS[i])return;var t=document.createElement('div');t.className='r3psv';var o=(p.querySelector('.text-desktop')||p).textContent.trim();t.innerHTML=nb(o);p.parentNode.insertBefore(t,p.nextSibling);pv.push({el:t,C:[o].concat(PS[i].filter(function(x){return x!==o;}))});});
@@ -1904,7 +1909,7 @@ function two(list){var LS=[.06,.055,.05,.045,.04,.035];for(var j=0;j<LS.length;j
   for(var i=0;i<x.C.length;i++){el.innerHTML=nb(x.C[i]);var L=lineBoxes(el),sc;if(L.length===2){var mn=1e9;L.forEach(function(r){mn=Math.min(mn,r.r-r.l);});sc=mn/W+x.C[i].length*.0005;}else sc=-1-L.length;if(!bt||sc>bt.sc)bt={t:x.C[i],sc:sc};}
   pick.push(bt);if(!(bt.sc>.72))all=false;});
  if(all||j===LS.length-1){list.forEach(function(x,i){x.el.innerHTML=nb(pick[i].t);});return;}}}
-function two(list){var F=window.__r4fit,LS=[.07,.065,.06,.055,.05];if(!F)return;list.forEach(function(x){var el=x.el;el.style.fontSize='20px';el.style.lineHeight='1.6';el.style.whiteSpace='';el.innerHTML='';var A=el.clientWidth-2,best=null;
+function two(list){var F=window.__r4fit,LS=[.06,.055,.05];if(!F)return;list.forEach(function(x){var el=x.el;el.style.fontSize='20px';el.style.lineHeight='1.6';el.style.whiteSpace='';el.innerHTML='';var A=el.clientWidth-2,best=null;
  /* the airiest spacing at which both lines are nearly full */
  for(var j=0;j<LS.length;j++){el.style.letterSpacing=LS[j]+'em';var r=F(el,x.C,{n:2,score:function(W){if(W[0]>A||W[1]>A)return Infinity;return (A-W[0])+Math.max(0,.8*A-W[1])*2+(A-W[1])*.3;}});
   if(r){var mn=Math.min(r.W[0],r.W[1]);if(!best||mn>best.mn+6)best={j:j,mn:mn};if(mn>=.86*A)break;}}
@@ -1940,7 +1945,19 @@ function nextp(){var a=q('a.nextp');if(!a)return;var sm=q('small',a),h=q('h3',a)
  for(var k=0;k<3;k++){var g1=R(h).top-R(sm).bottom,g2=R(p).top-R(h).bottom;mt+=46-g1;mb+=10-g2;lock(h,{'margin-top':mt.toFixed(1)+'px','margin-bottom':mb.toFixed(1)+'px'});}
  lock(sv,{'translate':'0px 0px'});var b=R(h),s=sv.getBoundingClientRect(),dy=(b.top+b.bottom)/2-(s.top+s.bottom)/2;lock(sv,{'translate':(innerWidth>=1681?-14:0)+'px '+dy.toFixed(1)+'px'});}
 
-window.__r4gi=function(){run();};function run(){try{tags();}catch(e){}try{ovFit();}catch(e){}try{dfFit();}catch(e){}try{psFit();}catch(e){}try{featsFit();}catch(e){}try{subs();}catch(e){}try{timeline();}catch(e){}try{heroGap();}catch(e){}}
+window.__r4gi=function(){run();};/* personas: three long lines each, the last one long too */
+var GQ=[["Is the money we give for the teachers’ gift really being spent well?","I want to know the money for the teachers’ gift is really spent well.","Is the money for the teachers’ gift really spent on something they love?","Is the teachers’ gift money really being spent well?","Is the money for the teachers’ gift really well spent?","I want to know the teachers’ gift money is spent wisely.","Is the money I give for the teachers’ gift spent well?","I want to know the class gift money is really well spent.","Is the teachers’ gift money really well spent?","I want the teachers’ gift money spent wisely."],
+ ["The hardest part is always deciding what to buy for each of my friends.","Deciding what to buy for each friend is always the hardest part for me.","The hardest part is deciding what to buy for each one of my friends.","The hardest part is deciding what to buy for each friend.","The hardest part is always deciding what to buy for each friend.","Deciding what to buy for each friend is the hardest part.","The hard part is knowing what to buy for each of my friends.","Choosing a gift for each friend is the hardest part."],
+ ["I have no time to chase every parent in the class for every single payment.","I don’t have the time to chase every parent in the class for each payment.","I have no time to chase each parent in the class for every payment.","I have no time to chase every parent in the class for each payment.","I don’t have the time to chase all the parents for every payment.","I have no time to chase each parent in the class for their payment.","I have no time to chase parents for each payment.","I have no time to chase every parent for each payment.","I don’t have time to chase parents for every single payment.","I have no time to chase all the parents for each payment.","I have no time to chase parents for payments."]];
+var GV=[];qa('.pcs .pc').forEach(function(pc,i){var p=q('.pc-q:not(.mo2)',pc);if(!p||!GQ[i])return;var d=document.createElement('div');d.className='r4pq';d.innerHTML='<span class="r4q" aria-hidden="true"></span><div class="r4pqt"></div>';p.parentNode.insertBefore(d,p.nextSibling);GV.push({box:d,el:d.lastChild,mk:d.firstChild,src:p,C:GQ[i]});});
+function gPersonas(){if(!WIDE()||!GV.length)return;var F=window.__r4fit;if(!F)return;
+ GV.forEach(function(x){var c=getComputedStyle(x.src),b=getComputedStyle(x.src,'::before');
+  ['padding-top','padding-right','padding-bottom','padding-left','margin-top','margin-bottom','position'].forEach(function(k){x.box.style.setProperty(k,c.getPropertyValue(k));});
+  ['font-family','font-weight','font-size','line-height','color'].forEach(function(k){x.el.style.setProperty(k,c.getPropertyValue(k));});
+  x.mk.textContent=(b.content||'').replace(/^["']|["']$/g,'');['position','top','left','right','bottom','font-family','font-weight','font-size','line-height','color','transform','opacity','height','width','letter-spacing'].forEach(function(k){x.mk.style.setProperty(k,b.getPropertyValue(k));});
+  x.el.style.letterSpacing='.03em';x.el.style.whiteSpace='';x.el.innerHTML='';});
+ GV.forEach(function(x){var A=x.el.clientWidth-2;F(x.el,x.C,{n:3,score:function(W){if(W[0]>A||W[1]>A||W[2]>A)return Infinity;var mx=Math.max(W[0],W[1],W[2]),mn=Math.min(W[0],W[1],W[2]);return (A-W[0])+(A-W[1])+(A-W[2])*1.2+(mx-mn)*.6;}})||(x.el.textContent=x.C[0]);});}
+function run(){try{gPersonas();}catch(e){}try{tags();}catch(e){}try{ovFit();}catch(e){}try{dfFit();}catch(e){}try{psFit();}catch(e){}try{featsFit();}catch(e){}try{subs();}catch(e){}try{timeline();}catch(e){}try{heroGap();}catch(e){}}
 run();
 var lw=innerWidth,tm,tn;
 addEventListener('resize',function(){if(innerWidth===lw)return;lw=innerWidth;clearTimeout(tm);tm=setTimeout(run,120);clearTimeout(tn);tn=setTimeout(nextp,1600);});

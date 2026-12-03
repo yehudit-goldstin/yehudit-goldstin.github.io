@@ -1711,7 +1711,7 @@ function glyphX(i){var m=getComputedStyle(i).getPropertyValue('--m')||i.style.ge
 function tasks(){var lis=document.querySelectorAll('.sec.ctx .tasks li');[].forEach.call(lis,function(li){var c=li.querySelector('.tk-c');if(!c)return;c.style.removeProperty('translate');if(innerWidth<1600)return;var i=c.querySelector('i'),l=li.querySelector('.tk-l');var ir=i.getBoundingClientRect(),gx=ir.left+ir.width*glyphX(i)/24;var lr=l.getBoundingClientRect();var z=parseFloat(getComputedStyle(c).zoom)||1;c.style.setProperty('translate',((lr.left-gx+4)/z).toFixed(2)+'px 0');});}
 function capTop(el){var c=getComputedStyle(el),fs=parseFloat(c.fontSize),lh=parseFloat(c.lineHeight)||fs*1.2;var cv=capTop.cv||(capTop.cv=document.createElement('canvas').getContext('2d'));cv.font=c.fontWeight+' '+fs+'px '+c.fontFamily;var m=cv.measureText('H'),asc=m.fontBoundingBoxAscent,des=m.fontBoundingBoxDescent,cap=m.actualBoundingBoxAscent;var r=el.getClientRects()[0]||el.getBoundingClientRect();return r.top+(lh-(asc+des))/2+(asc-cap);}
 function labs(){[].forEach.call(document.querySelectorAll('.lab'),function(l){l.style.removeProperty('translate');});if(innerWidth<1600)return;[].forEach.call(document.querySelectorAll('.lab'),function(l){var sc=l.closest('section,.idea');if(!sc)return;var h=sc.querySelector('h2');if(!h||h.offsetParent===null)return;var d=capTop(h)-capTop(l);if(Math.abs(d)<40)l.style.setProperty('translate','0 '+d.toFixed(2)+'px');});}
-var D7=[["Invites and reminders","are sent automatically,","always exactly on time."],["Guests choose their meal","and reserve a shuttle seat,","all in one quick, easy step."],["Upload the entire guest","list at once, or add each","guest manually instead."],["Event details are entered","in an experiential, guided","flow, one step at a time."],["All the gifts and blessings","appear in one clear view,","ready for a kind response."]],H7={2:"Bulk guest import"};
+var D7=[["Invites and reminders","are sent automatically,","always exactly on time."],["Guests choose their meal","and reserve a shuttle seat,","all in one quick, easy step."],["Upload the entire guest","list at once, or add each","guest manually instead."],["Event details are entered","in an experiential, guided","flow, one step at a time."],["All the gifts and blessings","appear in one clear view,","ready for a kind response."]],H7={2:"Adding guests"};
 function rw(el){var r=document.createRange();r.selectNodeContents(el);return r.getBoundingClientRect().width;}
 function decs(){[].forEach.call(document.querySelectorAll('.dc'),function(dc,k){var h=dc.querySelector('h3'),td=dc.querySelector('p .text-desktop');if(!h||!td)return;if(h._o==null)h._o=h.textContent;if(td._o==null)td._o=td.innerHTML;
  if(innerWidth<1600||!D7[k]){if(h.textContent!==h._o)h.textContent=h._o;if(td.innerHTML!==td._o)td.innerHTML=td._o;return;}
@@ -2258,7 +2258,7 @@ __r2a.add(function(A){var w=innerWidth;if(w<=768||w>=1800)return;
 <script id="r4-lib">
 /* round 4: choose a wording and its exact line breaks so every line ends where it should – no line ends on "and"/"the"…,
    no lone word on the last line, a new sentence always starts on a new line – then set those lines as they are */
-(function(){var WEAK=/^(and|or|the|a|an|to|of|for|with|in|on|at|by|as|&|so|but|is|are|from|into|than|their|your|its|our|my)$/i;
+(function(){var WEAK=/^(and|or|the|a|an|to|of|for|with|in|on|at|by|as|&|so|but|is|are|from|into|than|their|your|its|our|my|we|all|every|each)$/i,WEAK_I=/^I$/;
 function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;');}
 function measurer(el){var p=document.createElement('span');p.style.cssText='position:absolute;visibility:hidden;white-space:pre;left:0;top:0;font:inherit;letter-spacing:inherit;word-spacing:inherit;text-transform:inherit;font-feature-settings:inherit';
  el.appendChild(p);var c={};function m(s){if(c[s]==null){p.textContent=s;c[s]=p.getBoundingClientRect().width;}return c[s];}
@@ -2266,7 +2266,7 @@ function measurer(el){var p=document.createElement('span');p.style.cssText='posi
 /* every way to cut the words of t into n lines that follows the rules */
 function splits(words,n){var out=[];(function rec(i,k,acc){if(k===1){out.push(acc.concat([[i,words.length]]));return;}for(var j=i+1;j<=words.length-(k-1);j++)rec(j,k-1,acc.concat([[i,j]]));})(0,n,[]);return out;}
 function okLines(words,cut){for(var i=0;i<cut.length;i++){var a=cut[i][0],b=cut[i][1];
-  if(i<cut.length-1&&WEAK.test(words[b-1].replace(/[.,;:!?”"’]+$/,'')))return false;
+  if(i<cut.length-1&&(WEAK.test(words[b-1].replace(/[.,;:!?”"’]+$/,''))||WEAK_I.test(words[b-1])))return false;
   for(var j=a;j<b-1;j++)if(/[.!?][”"’]?$/.test(words[j])&&!/^(e\.g\.|i\.e\.)$/i.test(words[j]))return false;}
  var L=cut[cut.length-1];return cut.length<2||L[1]-L[0]>=2;}
 /* el: the element to fill; C: wordings; o.n: lines (number or list); o.score(widths) → number, lower is better, Infinity to refuse */
@@ -2407,8 +2407,9 @@ function lastBase(el){var L=lrects(el),m=met(el),x=L[L.length-1];return x.top+(x
 function firstCap(el){var L=lrects(el),m=met(el),x=L[0];return x.top+(x.height-(m.asc+m.des))/2+(m.asc-m.cap);}
 function capBase(el){var L=lrects(el),m=met(el),x=L[L.length-1];return x.top+(x.height-(m.asc+m.des))/2+m.asc;}
 window.__r4pc=function(){personas();};function personas(){if(!PV.length)return;var F=window.__r4fit;PV.forEach(function(x){unlock(x.el);unlock(x.el.parentElement);});if(!WIDE())return;
- PV.forEach(function(x){var fs=innerWidth>=1600?31:(innerWidth>=1400?25:24);x.el.style.fontSize=fs+'px';x.el.style.lineHeight='1.35';x.el.style.letterSpacing='.03em';x.el.style.whiteSpace='';x.el.innerHTML='';
-  var A=x.el.clientWidth-2,r=F&&F(x.el,x.C,{n:3,score:function(W){if(W[0]>A||W[1]>A||W[2]>A)return Infinity;return (A-W[0])+(A-W[1])+Math.max(0,.72*A-W[2])*2+(A-W[2])*.15;}});
+ var RW=0;PV.forEach(function(x){var r=q('.pc-role',x.el.parentElement);if(r){var g=document.createRange();g.selectNodeContents(r);RW=Math.max(RW,g.getBoundingClientRect().width);}});
+ PV.forEach(function(x){var fs=innerWidth>=1600?31:27;x.el.style.fontSize=fs+'px';x.el.style.lineHeight='1.35';x.el.style.letterSpacing='.03em';x.el.style.whiteSpace='';x.el.innerHTML='';
+  var A=x.el.clientWidth-2,M=Math.min(RW,A)-2,r=F&&F(x.el,x.C,{n:3,score:function(W){if(W[0]>A||W[1]>A||W[2]>A)return Infinity;return (A-W[0])+(A-W[1])+Math.max(0,M-W[0])*4+Math.max(0,M-W[1])*4+Math.max(0,.75*A-W[2])*2+(A-W[2])*.15;}});
   if(!r){x.el.style.whiteSpace='';fitSet([x],3,[.03,.025,.02],.8);}});
  /* the quote starts twice as far below the name as before, and ends the same distance above the card's bottom */
  var g0=0,T;PV.forEach(function(x){var nm=q('.pc-top',x.el.parentElement);if(nm)g0=Math.max(g0,firstCap(x.el)-capBase(nm));});T=Math.round(2*g0);
@@ -2509,6 +2510,10 @@ function flowsFit(){if(!FL.length)return;var w=innerWidth,F=window.__r4fit,X4=wi
  if(!WIDE()||!F)return;
  /* the same calm spacing in every flow; the wording, not the spacing, makes each line end where its title ends */
  FL.forEach(function(x){x.d.style.letterSpacing='.06em';x.d.style.textWrap='nowrap';var hr=document.createRange();hr.selectNodeContents(x.h);var T=hr.getBoundingClientRect().width;x.T=T;
+  x.T0=T;});
+ /* every flow's text runs to the end of the longest title, so all five match */
+ var TM=0;FL.forEach(function(x){TM=Math.max(TM,x.T0);});
+ FL.forEach(function(x){var T=TM;x.T=T;
   F(x.d,x.C,{n:2,score:function(W){var a=W[0],b=W[1],s=Math.abs(a-T)*1.2+Math.max(0,T-b)*.55+Math.max(0,b-T)*.8;
    if(a>T+10)s+=(a-T-10)*6;if(b>T+10)s+=(b-T-10)*6;if(a<T-12)s+=(T-12-a)*3;if(b<.84*T)s+=(.84*T-b)*3;return s;}});});
  /* the button: four title-to-text gaps below the text */
@@ -2520,7 +2525,7 @@ function flowsFit(){if(!FL.length)return;var w=innerWidth,F=window.__r4fit,X4=wi
  var bL=0,bR=0;FL.forEach(function(x){if(x.side)bR=Math.max(bR,x.blk);else bL=Math.max(bL,x.blk);});
  var FW=1e9;FL.forEach(function(x){var fl0=x.fr.left,fw0=x.fr.width;
   if(x.side){x.fR=Math.min(fl0+fw0,cR-bR-G);FW=Math.min(FW,x.fR-Math.max(cL-.5*m,x.fR-fw0));}
-  else{x.nl=cL+bL+G;FW=Math.min(FW,fw0,cR+.5*m-x.nl);}});
+  else{x.nl=cL+bL+G;FW=Math.min(FW,fw0,cR+(w>=1600?0:.5*m)-x.nl);}});
  FL.forEach(function(x){var gs=x.fr.left-(parseFloat(getComputedStyle(x.f).marginLeft)||0),nl=x.side?x.fR-FW:x.nl;
   lock(x.f,{'margin-left':(nl-gs).toFixed(1)+'px','width':FW.toFixed(1)+'px','max-width':'none'});
   if(x.side){var tml=parseFloat(getComputedStyle(x.t).marginLeft)||0,cl0=x.tr.left-tml;lock(x.t,{'margin-left':(x.fR+G-cl0).toFixed(1)+'px','padding-left':'0px'});}});}
@@ -2544,10 +2549,15 @@ function nextp(){var a=q('a.nextp');if(!a)return;var sm=q('small',a),h=q('h3',a)
  lock(sv,{'translate':'0px 0px'});var b=R(h),s=sv.getBoundingClientRect(),dy=(b.top+b.bottom)/2-(s.top+s.bottom)/2;lock(sv,{'translate':(innerWidth>=1681?-14:0)+'px '+dy.toFixed(1)+'px'});}
 
 /* ---------- laptops (1001-1680px): the pink box a little closer under the tags ---------- */
-function tagsGap(){var c=q('.hero .cover-wrap'),t=q('.hero .tags');if(!c||!t)return;unlock(c);if(innerWidth<1001||innerWidth>=1681)return;
- var lb=-1e9;[].forEach.call(t.children,function(x){if(x.getClientRects().length&&x.offsetHeight)lb=Math.max(lb,x.getBoundingClientRect().bottom);});var g=c.getBoundingClientRect().top-lb;if(!(g>10&&g<200))return;
- var mt=parseFloat(getComputedStyle(c).marginTop)||0;lock(c,{'margin-top':(mt+44-g).toFixed(1)+'px'});}
-function run(){try{flowsFit();}catch(e){}try{principles();}catch(e){}try{tagsGap();}catch(e){}try{ovFit();}catch(e){}try{psvFit();}catch(e){}try{dfFit();}catch(e){}try{personas();}catch(e){}try{competitors();}catch(e){}if(!window.__r2a){try{ctx();}catch(e){}try{flows();}catch(e){}}}
+window.__r4tg=function(){return tagsGap();};function tagsGap(){var c=q('.hero .cover-wrap'),t=q('.hero .tags');if(!c||!t)return;unlock(c);if(innerWidth<1001||innerWidth>=1681)return;
+ var lb=-1e9;[].forEach.call(t.children,function(x){if(x.getClientRects().length&&x.offsetHeight)lb=Math.max(lb,x.getBoundingClientRect().bottom);});var g=c.getBoundingClientRect().top-lb;if(!(g>-300&&g<300)||lb<-1e8)return;
+ var mt=parseFloat(getComputedStyle(c).marginTop)||0;for(var k=0;k<4;k++){mt+=132-g;lock(c,{'margin-top':mt.toFixed(1)+'px'});g=c.getBoundingClientRect().top-lb;if(Math.abs(g-132)<1)break;}}
+/* round 5: competitor names twice as far below their logos; 08 airier; laptops: more room above the pink box and above the white services card */
+function r5(){var w=innerWidth;var cc=qa('.comp .cc');cc.forEach(function(c){var h=q('h3',c);if(h)unlock(h);});
+ if(WIDE()&&cc.length){var b=q('.cc-badge',cc[0]),h=q('h3',cc[0]);if(b&&h){var v=firstCap(h)-b.getBoundingClientRect().bottom;if(v>0&&v<80)cc.forEach(function(c){var hh=q('h3',c),mt=parseFloat(getComputedStyle(hh).marginTop)||0;lock(hh,{'margin-top':(mt+v).toFixed(1)+'px'});});}}
+ qa('ul.checks li').forEach(function(li){if(WIDE())lock(li,{'letter-spacing':'.055em'});else unlock(li);});
+ var t=q('#story .sec.ctx ul.tasks');if(t){unlock(t);if(w>=1001&&w<1681){var u=q('#story .sec.ctx .uniq');if(u){var g=t.getBoundingClientRect().top-lastBase(u),mt=parseFloat(getComputedStyle(t).marginTop)||0;if(g>0&&g<300)lock(t,{'margin-top':(mt+g/2).toFixed(1)+'px'});}}}}
+function run(){try{r5();}catch(e){}try{flowsFit();}catch(e){}try{principles();}catch(e){}try{tagsGap();}catch(e){}try{ovFit();}catch(e){}try{psvFit();}catch(e){}try{dfFit();}catch(e){}try{personas();}catch(e){}try{competitors();}catch(e){}if(!window.__r2a){try{ctx();}catch(e){}try{flows();}catch(e){}}}
 if(window.__r2a)window.__r2a.add(function(A){S=function(el,c){A.css(el,c);};try{ctx();}catch(e){}try{flows();}catch(e){}S=lock;});
 run();
 var lw=innerWidth,tm,tn;
