@@ -1,4 +1,8 @@
-<!doctype html><html><head><script id="r2-noresize">/* phones: scrolling makes the browser bar slide in and out, which reports a "resize" with the same width; ignore those so no text is re-fitted mid-scroll */
+<!doctype html><html><head><script id="r3-quick-resize">/* laptops and desktops: while the window is being resized, every re-fit waits at most 60ms (not up to 3s), so texts follow the drag instead of jumping afterwards */
+(function(){try{var inR=false,oT=window.setTimeout;
+addEventListener('resize',function(){if(innerWidth<=768)return;inR=true;oT.call(window,function(){inR=false;},0);},true);
+window.setTimeout=function(fn,ms){if(inR&&typeof ms==='number'&&ms>60){arguments[1]=60;}return oT.apply(window,arguments);};
+}catch(e){}})();</script><script id="r2-noresize">/* phones: scrolling makes the browser bar slide in and out, which reports a "resize" with the same width; ignore those so no text is re-fitted mid-scroll */
 (function(){try{var w=innerWidth,mq=matchMedia('(max-width:768px)');addEventListener('resize',function(e){var nw=innerWidth;if(e.isTrusted&&nw===w&&mq.matches){e.stopImmediatePropagation();return;}w=nw;},true);}catch(e){}})();</script>
 
 <style id="d93-pre">html.d93w body{opacity:0!important}html.d93g body{transition:opacity .28s ease}</style>
@@ -1698,14 +1702,17 @@ __r2a.add(function(A){var w=innerWidth;if(w<=768||w>=1600)return;
 </script>
 <style id="r3-gi">
 /* Give It, round 3 – laptop and wider (1001px and up) */
-.r3ov,.r3df{display:none}
-.r3df{margin:0;font-size:20px;line-height:1.6;letter-spacing:.05em;font-weight:430;color:#1a2a5e}
+.r3ov,.r3df,.r3psv{display:none}
+.r3psv{margin:0;letter-spacing:.06em;font-weight:430;color:#1a2a5e}
+.r3df{margin:0;font-size:20px;line-height:1.6;letter-spacing:.06em;font-weight:430;color:#1a2a5e}
 @media (min-width:1001px){
   /* overview and 04: one fixed wording each, set once before the page shows */
   html.r3gi body .idea .grid > div > p[data-lines]{display:none!important}
   html.r3gi body .idea .grid > div > .r3ov{display:block}
   html.r3gi body .diffc .sc > p:not(.mo2){display:none!important}
   html.r3gi body .diffc .sc > .r3df{display:block}
+  html.r3gi body #story > .summary:not(.diffc) .sc > p:not(.mo2){display:none!important}
+  html.r3gi body #story > .summary:not(.diffc) .sc > .r3psv{display:block}
 }
 </style>
 <script id="r3-gi-js">
@@ -1726,7 +1733,7 @@ var WIDE=function(){return innerWidth>=1001;};
 /* ---------- hero: the two rows of tags as close as on Eventy ---------- */
 function tags(){var t=q('.hero .tags');if(!t)return;unlock(t);[].forEach.call(t.children,unlock);if(!WIDE())return;
  function rows(){var m={};[].forEach.call(t.children,function(s){var r=s.getBoundingClientRect();if(r.width&&r.height){var k=Math.round(r.top);m[k]=m[k]||[r.top,r.bottom];}});return Object.keys(m).map(function(k){return m[k];}).sort(function(a,b){return a[0]-b[0];});}
- var R=rows();if(R.length<2)return;var g=R[1][0]-R[0][1],rg=parseFloat(getComputedStyle(t).rowGap)||0;lock(t,{'row-gap':Math.max(0,rg+13-g).toFixed(1)+'px'});}
+ var R=rows();if(R.length<2)return;var g=R[1][0]-R[0][1],rg=parseFloat(getComputedStyle(t).rowGap)||0;lock(t,{'row-gap':Math.max(0,rg+17-g).toFixed(1)+'px'});}
 
 /* ---------- overview: four lines, each about as long as "…for the recipient by connecting" ---------- */
 var OV=["Give It finds a personalized gift for the recipient by connecting to the social networks they use and suggesting gifts that suit them. It also makes buying a gift in large groups, like a class or a team at work, simple and accessible, all in one place.",
@@ -1753,8 +1760,24 @@ var DF=[U(["Everyone shares in one group gift.","Group buying is a shared, colla
  U(X(["Ideas come from","Gift ideas come from","Ideas from"],[" their social networks"," their social media"," social media"],[" or a quiz."," or a friendly quiz."," or a get-to-know-you quiz."," or a friendly get-to-know-you quiz."])),
  U(["Animated greetings go with every gift."],X(["Animated videos","Animated greetings"],[", made solo or as a group,",", made solo or together,",""],[" are sent with the gift."," go with the gift."," go with every gift."," are sent with every gift."]),X(["Fun animated greetings","Animated video greetings","Personal animated greetings"],[" are sent with"," go with"," come with"],[" the gift."," every gift."," each gift."]))];
 var dv=[];qa('.diffc .sc').forEach(function(sc,i){var p=q(':scope > p:not(.mo2)',sc);if(!p||!DF[i])return;var t=document.createElement('div');t.className='r3df';var o=(p.querySelector('.text-desktop')||p).textContent.trim();t.innerHTML=nb(o);p.parentNode.insertBefore(t,p.nextSibling);dv.push({el:t,C:[o].concat(DF[i].filter(function(x){return x!==o;}))});});
+/* ---------- Problem / Solution / Value: airier letters, two full lines, set once ---------- */
+var PS=[U(["Good gifts are guesswork; group gifts are hard.","Gifts are a guess, and group gifts are harder still.","A fitting gift is guesswork; group gifts are hard to run."],X(["Choosing a gift is a guess","A fitting gift is guesswork","Finding a fitting gift is guesswork","Choosing the right gift is pure guesswork"],[", and a group gift is even harder.",", and group gifts are hard to run.",", and group gifts are even harder to run.",", and organizing a big group gift is hard.",", and running a group gift is even harder."])),
+ U(["Group buying, plus ideas from their social media.","Joint buying, plus ideas from their social media.","Joint buying, plus gift ideas from social media."],X(["A joint group purchase","Joint group buying","A joint purchase","Group buying"],[", plus gift ideas from"," with gift ideas from"],[" social networks."," their social media."," their social networks."," the recipient’s social networks."])),
+ U(["Less organizing, faster choices and a fitting gift.","Less hassle, faster decisions, and a gift that fits.","Less organizing, faster choices, and a gift that fits."],X(["Givers organize less, decide faster,","Less organizing, faster choices,","Less organizing, faster decisions,"],[" and give a gift that fits."," and a gift that truly fits."," and give a gift that truly fits."," and a gift that really fits the recipient."]))];
+var pv=[];qa('#story > .summary:not(.diffc) .sc').forEach(function(sc,i){var p=q(':scope > p:not(.mo2)',sc);if(!p||!PS[i])return;var t=document.createElement('div');t.className='r3psv';var o=(p.querySelector('.text-desktop')||p).textContent.trim();t.innerHTML=nb(o);p.parentNode.insertBefore(t,p.nextSibling);pv.push({el:t,C:[o].concat(PS[i].filter(function(x){return x!==o;}))});});
+/* two full lines in every card, at the airiest spacing (from .06em down) that allows it */
+function two(list){var LS=[.06,.055,.05,.045,.04,.035];for(var j=0;j<LS.length;j++){var all=true,pick=[];
+ list.forEach(function(x){var el=x.el;el.style.letterSpacing=LS[j]+'em';var W=el.clientWidth,bt=null;
+  for(var i=0;i<x.C.length;i++){el.innerHTML=nb(x.C[i]);var L=lineBoxes(el),sc;if(L.length===2){var mn=1e9;L.forEach(function(r){mn=Math.min(mn,r.r-r.l);});sc=mn/W+x.C[i].length*.0005;}else sc=-1-L.length;if(!bt||sc>bt.sc)bt={t:x.C[i],sc:sc};}
+  pick.push(bt);if(!(bt.sc>.72))all=false;});
+ if(all||j===LS.length-1){list.forEach(function(x,i){x.el.innerHTML=nb(pick[i].t);});return;}}}
+function psFit(){if(!WIDE())return;pv.forEach(function(x){var o=x.el.previousElementSibling,oc=o?getComputedStyle(o):null;if(oc){x.el.style.fontSize=oc.fontSize;x.el.style.lineHeight=oc.lineHeight;}});two(pv);
+ /* 04: its text as far below the title as in Problem / Solution / Value */
+ var pb=q('#story > .summary:not(.diffc) .sc b'),G=pb?parseFloat(getComputedStyle(pb).marginBottom)||8:8;
+ dv.forEach(function(x){var b=x.el.parentElement.querySelector('b');if(!b)return;var mb=parseFloat(getComputedStyle(b).marginBottom)||0;x.el.style.marginTop=Math.max(0,G-1).toFixed(1)+'px';});}
 function dfFit(){if(!WIDE())return;dv.forEach(function(x){var el=x.el,o=el.previousElementSibling,oc=o?getComputedStyle(o):null;
- /* the size the 04 text has now at this width */if(oc){el.style.fontSize=oc.fontSize;el.style.lineHeight=oc.lineHeight;}var W=el.clientWidth,bt=null;
+ /* the size the 04 text has now at this width */if(oc){el.style.fontSize=oc.fontSize;el.style.lineHeight=oc.lineHeight;}});two(dv);}
+function dfOld(){dv.forEach(function(x){var el=x.el,W=el.clientWidth,bt=null;
  for(var i=0;i<x.C.length;i++){el.innerHTML=nb(x.C[i]);var L=lineBoxes(el),sc;if(L.length===2){var mn=1e9;L.forEach(function(r){mn=Math.min(mn,r.r-r.l);});sc=mn/W+x.C[i].length*.0005;}else sc=-1-L.length;if(!bt||sc>bt.sc)bt={t:x.C[i],sc:sc};}
  el.innerHTML=nb(bt.t);});}
 
@@ -1776,7 +1799,7 @@ function nextp(){var a=q('a.nextp');if(!a)return;var sm=q('small',a),h=q('h3',a)
  for(var k=0;k<3;k++){var g1=R(h).top-R(sm).bottom,g2=R(p).top-R(h).bottom;mt+=46-g1;mb+=10-g2;lock(h,{'margin-top':mt.toFixed(1)+'px','margin-bottom':mb.toFixed(1)+'px'});}
  lock(sv,{'translate':'0px 0px'});var b=R(h),s=sv.getBoundingClientRect(),dy=(b.top+b.bottom)/2-(s.top+s.bottom)/2;lock(sv,{'translate':(innerWidth>=1681?-14:0)+'px '+dy.toFixed(1)+'px'});}
 
-function run(){try{tags();}catch(e){}try{ovFit();}catch(e){}try{dfFit();}catch(e){}try{feats();}catch(e){}}
+function run(){try{tags();}catch(e){}try{ovFit();}catch(e){}try{dfFit();}catch(e){}try{psFit();}catch(e){}try{feats();}catch(e){}}
 run();
 var lw=innerWidth,tm,tn;
 addEventListener('resize',function(){if(innerWidth===lw)return;lw=innerWidth;clearTimeout(tm);tm=setTimeout(run,120);clearTimeout(tn);tn=setTimeout(nextp,1600);});

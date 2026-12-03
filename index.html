@@ -1,4 +1,8 @@
-<!doctype html><html><head><script id="r2-noresize">/* phones: scrolling makes the browser bar slide in and out, which reports a "resize" with the same width; ignore those so no text is re-fitted mid-scroll */
+<!doctype html><html><head><script id="r3-quick-resize">/* laptops and desktops: while the window is being resized, every re-fit waits at most 60ms (not up to 3s), so texts follow the drag instead of jumping afterwards */
+(function(){try{var inR=false,oT=window.setTimeout;
+addEventListener('resize',function(){if(innerWidth<=768)return;inR=true;oT.call(window,function(){inR=false;},0);},true);
+window.setTimeout=function(fn,ms){if(inR&&typeof ms==='number'&&ms>60){arguments[1]=60;}return oT.apply(window,arguments);};
+}catch(e){}})();</script><script id="r2-noresize">/* phones: scrolling makes the browser bar slide in and out, which reports a "resize" with the same width; ignore those so no text is re-fitted mid-scroll */
 (function(){try{var w=innerWidth,mq=matchMedia('(max-width:768px)');addEventListener('resize',function(e){var nw=innerWidth;if(e.isTrusted&&nw===w&&mq.matches){e.stopImmediatePropagation();return;}w=nw;},true);}catch(e){}})();</script>
 
 <style id="d93-pre">html.d93w body{opacity:0!important}html.d93g body{transition:opacity .28s ease}</style>

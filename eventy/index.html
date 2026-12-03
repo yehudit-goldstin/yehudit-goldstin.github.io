@@ -1,4 +1,8 @@
-<!doctype html><html><head><script id="r2-noresize">/* phones: scrolling makes the browser bar slide in and out, which reports a "resize" with the same width; ignore those so no text is re-fitted mid-scroll */
+<!doctype html><html><head><script id="r3-quick-resize">/* laptops and desktops: while the window is being resized, every re-fit waits at most 60ms (not up to 3s), so texts follow the drag instead of jumping afterwards */
+(function(){try{var inR=false,oT=window.setTimeout;
+addEventListener('resize',function(){if(innerWidth<=768)return;inR=true;oT.call(window,function(){inR=false;},0);},true);
+window.setTimeout=function(fn,ms){if(inR&&typeof ms==='number'&&ms>60){arguments[1]=60;}return oT.apply(window,arguments);};
+}catch(e){}})();</script><script id="r2-noresize">/* phones: scrolling makes the browser bar slide in and out, which reports a "resize" with the same width; ignore those so no text is re-fitted mid-scroll */
 (function(){try{var w=innerWidth,mq=matchMedia('(max-width:768px)');addEventListener('resize',function(e){var nw=innerWidth;if(e.isTrusted&&nw===w&&mq.matches){e.stopImmediatePropagation();return;}w=nw;},true);}catch(e){}})();</script>
 
 <style id="d93-pre">html.d93w body{opacity:0!important}html.d93g body{transition:opacity .28s ease}</style>
@@ -2252,11 +2256,11 @@ __r2a.add(function(A){var w=innerWidth;if(w<=768||w>=1800)return;
   /* 07: a "Try it yourself" button under each flow, twice the title-to-text distance below the text */
   html:root body .decs .dc .r3try{display:inline-flex}
 }
-.r3try{align-items:center;margin-top:28px;height:56px;text-decoration:none;color:#1a2a5e;font-size:20px;font-weight:600;letter-spacing:.03em;cursor:pointer;-webkit-tap-highlight-color:transparent;--c:#b5cbfa}
-.r3try .r3t-t{display:flex;align-items:center;height:56px;padding:0 26px;border-radius:999px;background:var(--c);white-space:nowrap}
-.r3try .r3t-n{width:30px;height:56px;flex:none;display:block;margin:0 -1px}
+.r3try{align-items:center;margin-top:28px;height:56px;text-decoration:none;color:#1a2a5e;font-size:20px;font-weight:600;letter-spacing:.1px;line-height:20px;cursor:pointer;-webkit-tap-highlight-color:transparent;--c:#b5cbfa}
+.r3try .r3t-t{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;height:56px;padding:0 26px;border-radius:999px;background:var(--c);white-space:nowrap}
+.r3try .r3t-n{width:30px;height:56px;flex:none;display:block;margin:0 -12px;overflow:hidden}
 .r3try .r3t-n path{fill:var(--c)}
-.r3try .r3t-c{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--c);flex:none}
+.r3try .r3t-c{position:relative;z-index:1;display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--c);flex:none}
 .r3try .r3t-c svg{width:24px;height:24px;transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
 .r3try.r3l{flex-direction:row-reverse}
 .r3try.r3l .r3t-c svg{transform:scaleX(-1)}
@@ -2337,32 +2341,42 @@ function dfFit(){if(!WIDE())return;dv.forEach(function(x){var el=x.el,W=el.clien
 /* ---------- 01: "One suite, many services." and its bold line – airier, a touch lighter ---------- */
 /* these and the flow texts are already held by the page's own style keeper (__r2a), so they are set through it */
 var S=lock;
-function ctx(){if(!WIDE())return;var h=q('#story .sec.ctx h2'),u=q('#story .sec.ctx .uniq');
- if(h)S(h,{'font-weight':'600','letter-spacing':'.045em'});if(u)S(u,{'font-weight':'600','letter-spacing':'.05em','white-space':'nowrap'});}
+function ctx(){if(!WIDE())return;var h=q('#story .sec.ctx h2'),u=q('#story .sec.ctx .uniq'),oh=q('.idea .grid h2');
+ /* "One suite, many services." in exactly the type of "One system for many event operations." */
+ if(h&&oh){var c=getComputedStyle(oh);S(h,{'font-family':c.fontFamily,'font-size':c.fontSize,'font-weight':c.fontWeight,'letter-spacing':c.letterSpacing,'line-height':c.lineHeight,'word-spacing':c.wordSpacing,'white-space':'nowrap'});}if(u)S(u,{'font-weight':'600','letter-spacing':'.05em','white-space':'nowrap'});}
 
 /* ---------- 07: airier letters, and a "Try it yourself" button under each flow, its arrow toward the screen ---------- */
 var ARW='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>';
 var NOTCH='<svg class="r3t-n" viewBox="0 0 30 56" preserveAspectRatio="none" aria-hidden="true"><path d="M0 5.2C6 9.4 10 19 15 19S24 9.4 30 5.2V50.8C24 46.6 20 37 15 37S6 46.6 0 50.8Z"/></svg>';
+var WORDS=['Try it yourself','Now you try','Give it a go','Try it now','Your turn'];
 qa('.decs .dc').forEach(function(dc,i){var t=q(':scope > div:not(.frame)',dc),f=q(':scope > .frame',dc);if(!t||!f||q('.r3try',t))return;
- var a=document.createElement('a');a.className='r3try k'+(i+1);a.setAttribute('role','link');a.setAttribute('aria-disabled','true');a.setAttribute('aria-label','Try it yourself');
- a.innerHTML='<span class="r3t-t">Try it yourself</span>'+NOTCH+'<span class="r3t-c">'+ARW+'</span>';t.appendChild(a);});
+ var a=document.createElement('a'),wd=WORDS[i%WORDS.length];a.className='r3try k'+(i+1);a.setAttribute('role','link');a.setAttribute('aria-disabled','true');a.setAttribute('aria-label',wd);
+ a.innerHTML='<span class="r3t-t">'+wd+'</span>'+NOTCH+'<span class="r3t-c">'+ARW+'</span>';t.appendChild(a);});
 function flows(){if(!WIDE())return;var P=[];qa('.decs .dc').forEach(function(dc){var t=q(':scope > div:not(.frame)',dc);if(!t)return;var sm=q('small',t),h=q('h3',t),p=q('p',t),sp=p?qa('span',p):[];
  var em=function(e){var c=getComputedStyle(e);return (parseFloat(c.letterSpacing)||0)/parseFloat(c.fontSize);};
  if(sm)S(sm,{'letter-spacing':(em(sm)+.02).toFixed(3)+'em'});if(h&&innerWidth>=1600){var e0=em(h);S(h,{'letter-spacing':(e0+.015).toFixed(4)+'em'});
   /* never past the column's edge */
   var rg=document.createRange();rg.selectNodeContents(h);var over=rg.getBoundingClientRect().right-t.getBoundingClientRect().right,nc=Math.max(1,h.textContent.trim().length);
   if(over>0){var fsh=parseFloat(getComputedStyle(h).fontSize);S(h,{'letter-spacing':Math.max(e0,e0+.015-(over+1)/nc/fsh).toFixed(4)+'em'});}}
- if(p&&innerWidth<1600){var bt1=q('.r3try',t);if(bt1&&h){var g1=p.getBoundingClientRect().top-h.getBoundingClientRect().bottom;lock(bt1,{'margin-top':Math.round(2*Math.max(8,g1))+'px'});}}
+ if(p&&innerWidth<1600){var bt1=q('.r3try',t);if(bt1&&h){var g1=p.getBoundingClientRect().top-h.getBoundingClientRect().bottom;lock(bt1,{'margin-top':Math.round(4*Math.max(8,g1))+'px'});}}
  else if(p){var td=p.querySelector('.text-desktop'),src=(td&&td.offsetParent)?td:p,n=lineBoxes(p).length,mw=parseFloat(getComputedStyle(p).maxWidth);if(!isFinite(mw))mw=p.getBoundingClientRect().width;
   p._r3g={ls0:em(p),mw:mw,ch:Math.ceil((src.innerText||'').trim().length/Math.max(1,n))+2,fs:parseFloat(getComputedStyle(p).fontSize),cw:t.getBoundingClientRect().width};P.push([p].concat(sp));
-  var bt0=q('.r3try',t);if(bt0&&h){var g=p.getBoundingClientRect().top-h.getBoundingClientRect().bottom;lock(bt0,{'margin-top':Math.round(2*Math.max(8,g))+'px'});}}
+  var bt0=q('.r3try',t);if(bt0&&h){var g=p.getBoundingClientRect().top-h.getBoundingClientRect().bottom;lock(bt0,{'margin-top':Math.round(4*Math.max(8,g))+'px'});}}
  /* the button's arrow points toward the screen beside it */
  var f=q(':scope > .frame',dc),bt=q('.r3try',t);if(f&&bt)bt.classList.toggle('r3l',t.getBoundingClientRect().left>f.getBoundingClientRect().left);});
  /* the same airier spacing in every flow text, as much as keeps each one on two lines */
  function set(d){P.forEach(function(g){var G=g[0]._r3g;g.forEach(function(e){S(e,{'letter-spacing':(G.ls0+d).toFixed(4)+'em'});});
   S(g[0],{'max-width':Math.floor(d>0?G.cw:G.mw)+'px','text-wrap':d>0?'balance':'wrap'});});}
  function ok(){return P.every(function(g){return lineBoxes(g[0]).length<=2;});}
- if(!P.length)return;for(var d=.03;d>0;d-=.0025){set(d);if(ok())return;}set(0);}
+ if(!P.length)return;
+ /* wide screens: .065em in every flow text; a text that would need a third line takes a shorter wording of its own */
+ var FC=[["Every invitation and reminder is sent automatically, on time.","Invites and reminders are sent automatically, on time.","Invites and reminders go out automatically, on time.","Invites and reminders go out automatically."],
+  ["Guests choose their dish and book a shuttle seat in one go.","Guests choose their dish and book a shuttle seat.","Guests pick a dish and book a shuttle seat in one go.","Guests pick a dish and book a shuttle seat."],
+  ["Upload the entire guest list at once, or add guests by hand.","Upload the whole guest list, or add guests by hand.","Upload the guest list or add any guest by hand.","Upload the guest list or add guests by hand."],
+  ["Event details are entered in an experiential, guided flow.","Event details are entered in a guided, playful flow.","Event details, entered in a guided, playful flow.","Event details, entered in a guided, fun flow."],
+  ["Every gift and blessing in one view, ready for a quick reply.","Every gift and blessing in one view, reply fast.","All gifts and blessings in one view, reply fast.","All gifts and blessings in one view."]];
+ P.forEach(function(g,i){var p=g[0],G=p._r3g,td=p.querySelector('.text-desktop');g.forEach(function(e){S(e,{'letter-spacing':'.065em'});});S(p,{'max-width':Math.floor(G.cw)+'px','text-wrap':'balance'});
+  if(!td||!FC[i])return;if(td._r3o==null)td._r3o=td.textContent;var C=[td._r3o].concat(FC[i]);for(var k=0;k<C.length;k++){td.textContent=C[k];if(lineBoxes(p).length<=2)break;}});}
 
 /* ---------- next project: Give It closer under "Next project", its line right under it, the arrow on its middle ---------- */
 function nextp(){var a=q('a.nextp');if(!a)return;var sm=q('small',a),h=q('h3',a),p=q('p',a),sv=q(':scope > svg',a);if(!sm||!h||!p||!sv)return;
@@ -2871,7 +2885,7 @@ put('.dc small',{sel:'.dc small',css:{'font-size':'17px','letter-spacing':'.07em
 put('.dc h3',{sel:'.dc h3',mode:'lines',n:1,css:{'font-size':'26px','letter-spacing':'.035em','color':'rgb(77,114,214)','white-space':'nowrap'},
  c:[["Smart Scheduler"],["Dishes and shuttles"],["Adding guests"],["Setup at your pace"],["Gifts & blessings"]]});
 put('.dc p',{sel:'.dc p',mode:'lines',n:2,exact:true,lastMin:.72,
- css:function(el){var h=el.parentElement.querySelector('h3');var w=Math.max(232,textW(h)),col=el.parentElement.getBoundingClientRect().width;/* round 3: airier letters, the box a little wider to make room for them */return {'font-size':'21px','line-height':'1.7','letter-spacing':'.06em','max-width':Math.ceil(Math.min(col,(w+3)*1.12))+'px','white-space':'normal'};},
+ css:function(el){var h=el.parentElement.querySelector('h3');var w=Math.max(232,textW(h)),col=el.parentElement.getBoundingClientRect().width;/* round 3: the size of the wide layout (23px), airier letters, the whole column to fill two long lines */return {'font-size':'23px','line-height':'1.55','letter-spacing':'.05em','max-width':Math.floor(col)+'px','white-space':'normal','text-wrap':'balance'};},
  c:[["Every invitation and reminder is sent automatically, on time.","Invites and reminders are sent automatically, on time.","Invites and reminders go out automatically, on time.","Invites and reminders go out automatically.","Invites and reminders go out on time.","Reminders go out on time."],
     ["Guests choose their dish and book a shuttle seat.","Guests pick a dish and reserve a shuttle seat.","Guests pick a dish and book a shuttle seat in one go.","Guests pick a dish and book a shuttle seat.","Guests pick a dish and a shuttle seat.","Guests pick dishes and rides."],
     ["Upload the list or add every guest by hand.","Upload the guest list, or add them by hand.","Upload the guest list or add any guest by hand.","Upload the guest list or add guests by hand.","Upload the list or add guests by hand.","Upload a list, or add by hand.","Upload or add by hand."],
@@ -3438,7 +3452,9 @@ function gap(){var c=document.querySelector('.hero .cover-wrap');var t=document.
  var g=c.getBoundingClientRect().top-lb;if(!(g>10&&g<200))return;c._d98=c.style.getPropertyValue('margin-top')?[c.style.getPropertyValue('margin-top'),c.style.getPropertyPriority('margin-top')]:'';
  var T=1.5*g;for(var k=0;k<4;k++){var now=c.getBoundingClientRect().top-lb;if(Math.abs(now-T)<1)break;c.style.setProperty('margin-top',((parseFloat(getComputedStyle(c).marginTop)||0)+T-now).toFixed(1)+'px','important');}}
 function run(){tags();gap();}
-var tm;addEventListener('resize',function(){clearTimeout(tm);tm=setTimeout(run,1500);});
-addEventListener('load',function(){setTimeout(run,1600);setTimeout(run,4600);});
+var tm;addEventListener('resize',function(){clearTimeout(tm);tm=setTimeout(run,120);});
+/* round 3: laid out before the page shows (fonts in), so the pink box does not drop on entry */
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(run);run();
+addEventListener('load',function(){run();setTimeout(run,1600);setTimeout(run,4600);});
 }catch(e){}})();
 </script>
