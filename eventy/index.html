@@ -2448,7 +2448,7 @@ function flowsFit(){if(!WIDE()||!FL.length)return;var w=innerWidth;
  FL.forEach(function(x){x.t.style.paddingLeft='';x.t.style.paddingRight='';x.d.style.maxWidth='';});
  var T=0;FL.forEach(function(x){var r=document.createRange();r.selectNodeContents(x.h);T=Math.max(T,r.getBoundingClientRect().width);});
  FL.forEach(function(x){var tr=x.t.getBoundingClientRect(),fr=x.f.getBoundingClientRect(),right=tr.left>fr.left;x.side=right;if(x.bt)x.bt.classList.toggle('r3l',right);
-  if(right){var pad=Math.max(0,fr.right+G-tr.left);x.t.style.paddingLeft=pad.toFixed(0)+'px';}
+  if(right){var hr=document.createRange();hr.selectNodeContents(x.h);var need=Math.max(hr.getBoundingClientRect().width,x.bt?x.bt.getBoundingClientRect().width:0)+4;var pad=Math.max(0,Math.min(fr.right+G-tr.left,tr.width-need));x.t.style.paddingLeft=pad.toFixed(0)+'px';}
   var avail=(right?tr.right:fr.left-G)-(right?tr.left+(parseFloat(x.t.style.paddingLeft)||0):tr.left);x.avail=avail;});
  var Tw=Math.min(T,Math.min.apply(null,FL.map(function(x){return x.avail;})));
  FL.forEach(function(x){x.d.style.maxWidth=Math.ceil(Tw+4)+'px';});
