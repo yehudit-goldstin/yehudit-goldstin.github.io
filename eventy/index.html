@@ -2234,16 +2234,19 @@ __r2a.add(function(A){var w=innerWidth;if(w<=768||w>=1800)return;
 });})();
 </script>
 <style id="r3-ev">
-/* Eventy, round 3 – wide screens (1600px and up) */
-.r3ov,.r3psv{display:none}
+/* Eventy, round 3 – laptop and wider (1001px and up) */
+.r3ov,.r3psv,.r3df{display:none}
+.r3df{margin:0;font-size:21px;line-height:1.6;letter-spacing:.03em;font-weight:400;color:#1a2a5e}
 .r3psv{margin:0;font-size:21px;line-height:1.6;letter-spacing:.06em;font-weight:400;color:#1a2a5e}
 .r3try{display:none}
-@media (min-width:1600px){
+@media (min-width:1001px){
   /* overview and Problem / Solution / Value: one fixed wording each, set once, so nothing jumps on entry */
   html.r3ev body .idea .grid > div > p[data-ln]{display:none!important}
   html.r3ev body .idea .grid > div > .r3ov{display:block}
   html.r3ev body #story > .summary:not(.diffc) .sc > p{display:none!important}
   html.r3ev body #story > .summary:not(.diffc) .sc > .r3psv{display:block}
+  html.r3ev body .diffc .sc > p{display:none!important}
+  html.r3ev body .diffc .sc > .r3df{display:block}
   /* 04: the text in the same lighter weight as Problem / Solution / Value */
   html:root body .diffc .sc p,html:root body .diffc .sc p span{color:#1a2a5e!important}
   /* 07: a "Try it yourself" button under each flow, twice the title-to-text distance below the text */
@@ -2277,7 +2280,7 @@ function textW(el){var r=document.createRange();r.selectNodeContents(el);return 
 function X(){var out=[''];[].forEach.call(arguments,function(p){var al=Array.isArray(p)?p:[p],n=[];out.forEach(function(o){al.forEach(function(x){n.push(o+x);});});out=n;});return out;}
 function U(){var a=[],seen={};[].forEach.call(arguments,function(l){(Array.isArray(l)?l:[l]).forEach(function(x){if(!seen[x]){seen[x]=1;a.push(x);}});});return a;}
 function nb(s){return s.replace(/(\S*[A-Za-z]-[A-Za-z]\S*)/g,'<span style="white-space:nowrap">$1</span>');}
-var WIDE=function(){return innerWidth>=1600;};
+var WIDE=function(){return innerWidth>=1001;};
 
 /* ---------- overview: four lines, each about as long as the heading above ---------- */
 var OV=["I created technological solutions for complex human operations, turning them into a simple, effortless experience with a clear solution for every operation. All of them live together in one clearly defined system that is simple to use.",
@@ -2289,14 +2292,21 @@ var OV=["I created technological solutions for complex human operations, turning
  "I created tech solutions for complex human operations, turning them into a simple, effortless experience with a clear solution for each one, all in one clearly defined, smooth system.",
  "I created tech solutions for complex human operations, turning them into a simple, effortless experience with a clear solution for each one, all in one clear and smooth system.",
  "I turned complex human operations into a simple, effortless experience, with a clear solution for each one, all in one clear and smooth system."];
+OV=["I created tech solutions for complex operations, turning them into a simple, effortless experience with a clear solution for each one, all living in one clearly defined system that is simple and smooth to use.",
+ "I created tech solutions for complex operations, turning them into a simple, effortless experience with a clear solution for each one, all in one clearly defined system that is smooth to use.",
+ "I created tech solutions for complex operations, turning them into a simple, effortless experience with a clear solution for each one, all in one clearly defined, smooth system.",
+ "I created solutions for complex human operations, turning them into a simple, effortless experience with a clear solution for each one, all in one clearly defined system that is smooth to use.",
+ "I turned complex human operations into a simple, effortless experience with a clear solution for each one, all living in one clearly defined system that is simple and smooth to use.",
+ "I turned complex human operations into a simple, effortless experience with a clear solution for each one. All of them live in one clearly defined system that is simple and smooth to use."].concat(OV);
 var op=q('.idea .grid > div > p[data-ln]'),oh=op&&op.parentElement.querySelector('h2'),ov=null;
 if(op&&oh){ov=document.createElement('div');ov.className='r3ov';ov.innerHTML=OV[2];op.parentNode.insertBefore(ov,op.nextSibling);}
-function ovFit(){if(!ov||!WIDE())return;var cs=getComputedStyle(op);
+function ovFit(){if(!ov||!WIDE())return;var cs=getComputedStyle(op),w=innerWidth;
  ['font-size','line-height','font-weight','color','margin-top','margin-bottom'].forEach(function(k){ov.style.setProperty(k,cs.getPropertyValue(k));});
- ov.style.letterSpacing=innerWidth<=1680?'.05em':(innerWidth>=1681?cs.letterSpacing:'');ov.style.wordSpacing='0px';
+ /* the type each width already had: laptops 23/24px, line height 1.7, .045em; 16-inch .05em; wide screens as set in the page */
+ if(w<1600){ov.style.fontSize=(w>=1360?24:23)+'px';ov.style.lineHeight='1.7';ov.style.letterSpacing='.045em';}else ov.style.letterSpacing=w<=1680?'.05em':cs.letterSpacing;ov.style.wordSpacing='0px';
  var H=textW(oh),fs=parseFloat(cs.fontSize);ov.style.maxWidth=Math.round(H+.55*fs)+'px';
  var best=null,bs=-1;for(var i=0;i<OV.length;i++){ov.innerHTML=OV[i];var L=lineBoxes(ov);if(L.length!==4)continue;var mx=0,mn=1e9;L.forEach(function(x){mx=Math.max(mx,x.r-x.l);});L.slice(0,3).forEach(function(x){mn=Math.min(mn,x.r-x.l);});
-  var last=(L[3].r-L[3].l)/mx,full=mn/H;if(last>=.85&&full>=.9){best=i;break;}var sc=Math.min(last,full);if(sc>bs){bs=sc;best=i;}}
+  var last=(L[3].r-L[3].l)/mx,full=mn/H,sc=Math.min(last,full)+OV[i].length*.0002;if(sc>bs){bs=sc;best=i;}}
  ov.innerHTML=OV[best==null?OV.length-1:best];}
 
 /* ---------- Problem / Solution / Value: two full lines, lighter, airier, padded like the 04 boxes ---------- */
@@ -2308,13 +2318,27 @@ cards.forEach(function(sc,i){var p=q(':scope > p',sc);if(!p||!PSV[i])return;var 
 function psvFit(){var df=q('.diffc .sc');
  cards.forEach(function(sc){if(!WIDE()){unlock(sc);return;}if(df){var c=getComputedStyle(df);lock(sc,{'padding-top':c.paddingTop,'padding-right':c.paddingRight,'padding-bottom':c.paddingBottom,'padding-left':c.paddingLeft});}});
  if(!WIDE())return;
- pv.forEach(function(x){var el=x.el,cs=getComputedStyle(el),W=el.clientWidth,bt=null;
-  for(var i=0;i<x.C.length;i++){el.innerHTML=nb(x.C[i]);var L=lineBoxes(el),sc;if(L.length===2){var mn=1e9;L.forEach(function(r){mn=Math.min(mn,r.r-r.l);});sc=mn/W+x.C[i].length*.0005;}else sc=-1-L.length;if(!bt||sc>bt.sc)bt={t:x.C[i],sc:sc};}
-  el.innerHTML=nb(bt.t);});}
+ /* the airiest letter spacing (from .06em down) at which every card still has a two-line wording that fills its lines */
+ var LS=[.06,.055,.05,.045,.04];for(var j=0;j<LS.length;j++){var all=true,pick=[];
+  pv.forEach(function(x){var el=x.el;el.style.letterSpacing=LS[j]+'em';var W=el.clientWidth,bt=null;
+   for(var i=0;i<x.C.length;i++){el.innerHTML=nb(x.C[i]);var L=lineBoxes(el),sc;if(L.length===2){var mn=1e9;L.forEach(function(r){mn=Math.min(mn,r.r-r.l);});sc=mn/W+x.C[i].length*.0005;}else sc=-1-L.length;if(!bt||sc>bt.sc)bt={t:x.C[i],sc:sc};}
+   pick.push(bt);if(!(bt.sc>.72))all=false;});
+  if(all||j===LS.length-1){pv.forEach(function(x,i){x.el.innerHTML=nb(pick[i].t);});break;}}}
+
+ /* ---------- 04: the same type as now, one two-line wording each, set once ---------- */
+var DF=[U(["Info syncs live with every supplier.","Info is synced live with every supplier.","Relevant info syncs live with all suppliers.","Relevant info syncs live with every supplier.","All relevant info syncs live with every supplier."],X(["Relevant info","All relevant info","Every piece of info","Info"]," is synced with",[" every supplier"," all suppliers"," all the suppliers"],[".", " and updated live."," and kept up to date."," in real time."]),X(["Relevant info","All relevant info","Info"]," syncs with",[" every supplier"," all suppliers"," all the suppliers"],[".", " in real time."," live."," and stays up to date."])),
+ U(["Eventy adds every extra service.","Eventy also adds every extra service.","Eventy adds every extra service the event needs."],X(["Eventy adds","Eventy also adds"],[" every extra service"," each extra service"],[""," needed"," it needs"," you need"," the event needs"," your event needs"," the event may need"],[""," in one place"],".")),
+ U(["Every detail in order, ready to edit.","Each detail in order, easy to view or edit."],X(["Every detail","Each detail"],[" in order, easy"," in order, ready"," is organized and ready"," stays organized and ready"," is organized, easy"],[" to edit"," to view or edit"," to view and edit"],[".", " anytime."," whenever needed."]))];
+var dv=[];qa('.diffc .sc').forEach(function(sc,i){var p=q(':scope > p',sc);if(!p||!DF[i])return;var t=document.createElement('div');t.className='r3df';var o=(p.querySelector('.text-desktop')||p).textContent.trim();t.innerHTML=nb(o);p.parentNode.insertBefore(t,p.nextSibling);dv.push({el:t,C:[o].concat(DF[i].filter(function(x){return x!==o;}))});});
+function dfFit(){if(!WIDE())return;dv.forEach(function(x){var el=x.el,W=el.clientWidth,bt=null;
+ for(var i=0;i<x.C.length;i++){el.innerHTML=nb(x.C[i]);var L=lineBoxes(el),sc;if(L.length===2){var mn=1e9;L.forEach(function(r){mn=Math.min(mn,r.r-r.l);});sc=mn/W+x.C[i].length*.0005;}else sc=-1-L.length;if(!bt||sc>bt.sc)bt={t:x.C[i],sc:sc};}
+ el.innerHTML=nb(bt.t);});}
 
 /* ---------- 01: "One suite, many services." and its bold line – airier, a touch lighter ---------- */
-function ctx(){var h=q('#story .sec.ctx h2'),u=q('#story .sec.ctx .uniq');[h,u].forEach(function(e){if(!e)return;if(!WIDE()){unlock(e);return;}});if(!WIDE())return;
- if(h)lock(h,{'font-weight':'600','letter-spacing':'.045em'});if(u)lock(u,{'font-weight':'600','letter-spacing':'.05em'});}
+/* these and the flow texts are already held by the page's own style keeper (__r2a), so they are set through it */
+var S=lock;
+function ctx(){if(!WIDE())return;var h=q('#story .sec.ctx h2'),u=q('#story .sec.ctx .uniq');
+ if(h)S(h,{'font-weight':'600','letter-spacing':'.045em'});if(u)S(u,{'font-weight':'600','letter-spacing':'.05em','white-space':'nowrap'});}
 
 /* ---------- 07: airier letters, and a "Try it yourself" button under each flow, its arrow toward the screen ---------- */
 var ARW='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>';
@@ -2322,15 +2346,23 @@ var NOTCH='<svg class="r3t-n" viewBox="0 0 30 56" preserveAspectRatio="none" ari
 qa('.decs .dc').forEach(function(dc,i){var t=q(':scope > div:not(.frame)',dc),f=q(':scope > .frame',dc);if(!t||!f||q('.r3try',t))return;
  var a=document.createElement('a');a.className='r3try k'+(i+1);a.setAttribute('role','link');a.setAttribute('aria-disabled','true');a.setAttribute('aria-label','Try it yourself');
  a.innerHTML='<span class="r3t-t">Try it yourself</span>'+NOTCH+'<span class="r3t-c">'+ARW+'</span>';t.appendChild(a);});
-function flows(){var P=[];qa('.decs .dc').forEach(function(dc){var t=q(':scope > div:not(.frame)',dc);if(!t)return;var sm=q('small',t),h=q('h3',t),p=q('p',t),sp=p?qa('span',p):[];
- var all=[sm,h,p].concat(sp);if(!WIDE()){all.forEach(unlock);return;}
- lock(sm,{'letter-spacing':'.09em'});lock(h,{'letter-spacing':'.045em'});if(p)P.push([p].concat(sp));
+function flows(){if(!WIDE())return;var P=[];qa('.decs .dc').forEach(function(dc){var t=q(':scope > div:not(.frame)',dc);if(!t)return;var sm=q('small',t),h=q('h3',t),p=q('p',t),sp=p?qa('span',p):[];
+ var em=function(e){var c=getComputedStyle(e);return (parseFloat(c.letterSpacing)||0)/parseFloat(c.fontSize);};
+ if(sm)S(sm,{'letter-spacing':(em(sm)+.02).toFixed(3)+'em'});if(h&&innerWidth>=1600){var e0=em(h);S(h,{'letter-spacing':(e0+.015).toFixed(4)+'em'});
+  /* never past the column's edge */
+  var rg=document.createRange();rg.selectNodeContents(h);var over=rg.getBoundingClientRect().right-t.getBoundingClientRect().right,nc=Math.max(1,h.textContent.trim().length);
+  if(over>0){var fsh=parseFloat(getComputedStyle(h).fontSize);S(h,{'letter-spacing':Math.max(e0,e0+.015-(over+1)/nc/fsh).toFixed(4)+'em'});}}
+ if(p&&innerWidth<1600){var bt1=q('.r3try',t);if(bt1&&h){var g1=p.getBoundingClientRect().top-h.getBoundingClientRect().bottom;lock(bt1,{'margin-top':Math.round(2*Math.max(8,g1))+'px'});}}
+ else if(p){var td=p.querySelector('.text-desktop'),src=(td&&td.offsetParent)?td:p,n=lineBoxes(p).length,mw=parseFloat(getComputedStyle(p).maxWidth);if(!isFinite(mw))mw=p.getBoundingClientRect().width;
+  p._r3g={ls0:em(p),mw:mw,ch:Math.ceil((src.innerText||'').trim().length/Math.max(1,n))+2,fs:parseFloat(getComputedStyle(p).fontSize),cw:t.getBoundingClientRect().width};P.push([p].concat(sp));
+  var bt0=q('.r3try',t);if(bt0&&h){var g=p.getBoundingClientRect().top-h.getBoundingClientRect().bottom;lock(bt0,{'margin-top':Math.round(2*Math.max(8,g))+'px'});}}
  /* the button's arrow points toward the screen beside it */
  var f=q(':scope > .frame',dc),bt=q('.r3try',t);if(f&&bt)bt.classList.toggle('r3l',t.getBoundingClientRect().left>f.getBoundingClientRect().left);});
  /* the same airier spacing in every flow text, as much as keeps each one on two lines */
- function set(ls){P.forEach(function(g){g.forEach(function(e){lock(e,{'letter-spacing':ls.toFixed(3)+'em'});});});}
+ function set(d){P.forEach(function(g){var G=g[0]._r3g;g.forEach(function(e){S(e,{'letter-spacing':(G.ls0+d).toFixed(4)+'em'});});
+  S(g[0],{'max-width':Math.floor(d>0?G.cw:G.mw)+'px','text-wrap':d>0?'balance':'wrap'});});}
  function ok(){return P.every(function(g){return lineBoxes(g[0]).length<=2;});}
- if(!P.length)return;for(var ls=.06;ls>.03;ls-=.0025){set(ls);if(ok())return;}set(.03);}
+ if(!P.length)return;for(var d=.03;d>0;d-=.0025){set(d);if(ok())return;}set(0);}
 
 /* ---------- next project: Give It closer under "Next project", its line right under it, the arrow on its middle ---------- */
 function nextp(){var a=q('a.nextp');if(!a)return;var sm=q('small',a),h=q('h3',a),p=q('p',a),sv=q(':scope > svg',a);if(!sm||!h||!p||!sv)return;
@@ -2341,7 +2373,12 @@ function nextp(){var a=q('a.nextp');if(!a)return;var sm=q('small',a),h=q('h3',a)
  for(var k=0;k<3;k++){var g1=R(h).top-R(sm).bottom,g2=R(p).top-R(h).bottom;mt+=46-g1;mb+=10-g2;lock(h,{'margin-top':mt.toFixed(1)+'px','margin-bottom':mb.toFixed(1)+'px'});}
  lock(sv,{'translate':'0px 0px'});var b=R(h),s=sv.getBoundingClientRect(),dy=(b.top+b.bottom)/2-(s.top+s.bottom)/2;lock(sv,{'translate':(innerWidth>=1681?-14:0)+'px '+dy.toFixed(1)+'px'});}
 
-function run(){try{ovFit();}catch(e){}try{psvFit();}catch(e){}try{ctx();}catch(e){}try{flows();}catch(e){}}
+/* ---------- laptops (1001-1680px): the pink box a little closer under the tags ---------- */
+function tagsGap(){var c=q('.hero .cover-wrap'),t=q('.hero .tags');if(!c||!t)return;unlock(c);if(innerWidth<1001||innerWidth>=1681)return;
+ var lb=-1e9;[].forEach.call(t.children,function(x){if(x.getClientRects().length&&x.offsetHeight)lb=Math.max(lb,x.getBoundingClientRect().bottom);});var g=c.getBoundingClientRect().top-lb;if(!(g>10&&g<200))return;
+ var mt=parseFloat(getComputedStyle(c).marginTop)||0;lock(c,{'margin-top':(mt+44-g).toFixed(1)+'px'});}
+function run(){try{tagsGap();}catch(e){}try{ovFit();}catch(e){}try{psvFit();}catch(e){}try{dfFit();}catch(e){}if(!window.__r2a){try{ctx();}catch(e){}try{flows();}catch(e){}}}
+if(window.__r2a)window.__r2a.add(function(A){S=function(el,c){A.css(el,c);};try{ctx();}catch(e){}try{flows();}catch(e){}S=lock;});
 run();
 var lw=innerWidth,tm,tn;
 addEventListener('resize',function(){if(innerWidth===lw)return;lw=innerWidth;clearTimeout(tm);tm=setTimeout(run,120);clearTimeout(tn);tn=setTimeout(nextp,1600);});
@@ -2834,7 +2871,7 @@ put('.dc small',{sel:'.dc small',css:{'font-size':'17px','letter-spacing':'.07em
 put('.dc h3',{sel:'.dc h3',mode:'lines',n:1,css:{'font-size':'26px','letter-spacing':'.035em','color':'rgb(77,114,214)','white-space':'nowrap'},
  c:[["Smart Scheduler"],["Dishes and shuttles"],["Adding guests"],["Setup at your pace"],["Gifts & blessings"]]});
 put('.dc p',{sel:'.dc p',mode:'lines',n:2,exact:true,lastMin:.72,
- css:function(el){var h=el.parentElement.querySelector('h3');var w=Math.max(232,textW(h));return {'font-size':'21px','line-height':'1.7','letter-spacing':'.035em','max-width':Math.ceil(w+3)+'px','white-space':'normal'};},
+ css:function(el){var h=el.parentElement.querySelector('h3');var w=Math.max(232,textW(h)),col=el.parentElement.getBoundingClientRect().width;/* round 3: airier letters, the box a little wider to make room for them */return {'font-size':'21px','line-height':'1.7','letter-spacing':'.06em','max-width':Math.ceil(Math.min(col,(w+3)*1.12))+'px','white-space':'normal'};},
  c:[["Every invitation and reminder is sent automatically, on time.","Invites and reminders are sent automatically, on time.","Invites and reminders go out automatically, on time.","Invites and reminders go out automatically.","Invites and reminders go out on time.","Reminders go out on time."],
     ["Guests choose their dish and book a shuttle seat.","Guests pick a dish and reserve a shuttle seat.","Guests pick a dish and book a shuttle seat in one go.","Guests pick a dish and book a shuttle seat.","Guests pick a dish and a shuttle seat.","Guests pick dishes and rides."],
     ["Upload the list or add every guest by hand.","Upload the guest list, or add them by hand.","Upload the guest list or add any guest by hand.","Upload the guest list or add guests by hand.","Upload the list or add guests by hand.","Upload a list, or add by hand.","Upload or add by hand."],
