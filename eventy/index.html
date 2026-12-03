@@ -1746,7 +1746,7 @@ var mq=matchMedia('(min-width:1001px)'),SEQ=['fl','fm','fr'];
  function base(){return SEQ.map(function(n){return f.querySelector('.frame.'+n+':not(.dkc):not(.fc)')});}
  var on=false,t;
  function kw(){var k=Math.round(Math.min(innerWidth*.52,800));if((innerWidth-k)%2)k-=1;return k;}
- var spread=true,prog=0;/* tablets: already spread out, so nothing jumps when the strip is first moved */function scales(){if(!on)return;var cr=c.getBoundingClientRect(),mid=cr.left+cr.width/2,W=kw(),S1=W*.285;[].forEach.call(f.querySelectorAll('.frame'),function(x){if(x.offsetParent===null)return;var tx=parseFloat(x.style.getPropertyValue('--tx'))||0;var r=x.getBoundingClientRect(),cx=r.left+r.width/2-tx,dd=(cx-mid)/(W-24),d=Math.min(1,Math.abs(dd));if(d<.035)d=0;x.style.setProperty('--ks',(1-.14*d).toFixed(3));var k=Math.round(dd);var ak=Math.abs(k);x.style.setProperty('--tx',spread||ak!==1?'0px':(-Math.sign(k)*S1).toFixed(1)+'px');x.style.opacity=(!spread&&ak>=2)?'0':'';x.style.zIndex=String(5-Math.min(Math.abs(k),3));});}
+ var spread=false,prog=0;/* round 3: tablets tucked in on arrival; they spread out once the strip is moved */function scales(){if(!on)return;var cr=c.getBoundingClientRect(),mid=cr.left+cr.width/2,W=kw(),S1=W*.285;[].forEach.call(f.querySelectorAll('.frame'),function(x){if(x.offsetParent===null)return;var tx=parseFloat(x.style.getPropertyValue('--tx'))||0;var r=x.getBoundingClientRect(),cx=r.left+r.width/2-tx,dd=(cx-mid)/(W-24),d=Math.min(1,Math.abs(dd));if(d<.035)d=0;x.style.setProperty('--ks',(1-.14*d).toFixed(3));var k=Math.round(dd);var ak=Math.abs(k);x.style.setProperty('--tx',spread||ak!==1?'0px':(-Math.sign(k)*S1).toFixed(1)+'px');x.style.opacity=(!spread&&ak>=2)?'0':'';x.style.zIndex=String(5-Math.min(Math.abs(k),3));});}
  function goSpread(){if(spread||!on)return;spread=true;w.classList.add('spreading');scales();setTimeout(function(){w.classList.remove('spreading');},760);}
  function center(el){var cr=c.getBoundingClientRect(),r=el.getBoundingClientRect(),s=parseFloat(el.style.getPropertyValue('--ks'))||1;return c.scrollLeft+(r.left+r.width/2)-(cr.left+cr.width/2);}
  function S(){var W=kw();return 3*(W-24);}
@@ -2261,6 +2261,17 @@ __r2a.add(function(A){var w=innerWidth;if(w<=768||w>=1800)return;
 .r3df{margin:0;font-size:21px;line-height:1.6;letter-spacing:.03em;font-weight:400;color:#1a2a5e}
 .r3psv{margin:0;font-size:21px;line-height:1.6;letter-spacing:.06em;font-weight:400;color:#1a2a5e}
 .r3try{display:none}
+.r3pq,.r3lt{display:none}
+.r3pq{margin:0;color:inherit}
+.r3fp{display:none;margin:0;font-size:23px;line-height:1.55;color:inherit;text-wrap:balance}
+@media (min-width:1001px){
+  html.r3ev body .decs .dc p{display:none!important}
+  html.r3ev body .decs .dc .r3fp{display:block;color:var(--r3fpc,#41496b)}
+  html.r3ev body .pcs .pc .pc-q{display:none!important}
+  html.r3ev body .pcs .pc .r3pq{display:block}
+  html.r3ev body .comp .cc .lt{display:none!important}
+  html.r3ev body .comp .cc .r3lt{display:block}
+}
 @media (min-width:1001px){
   /* overview and Problem / Solution / Value: one fixed wording each, set once, so nothing jumps on entry */
   html.r3ev body .idea .grid > div > p[data-ln]{display:none!important}
@@ -2284,7 +2295,8 @@ __r2a.add(function(A){var w=innerWidth;if(w<=768||w>=1800)return;
 .r3try.r3l .r3t-c svg{transform:scaleX(-1)}
 .r3try:hover .r3t-c svg{transform:translateX(5px)}
 .r3try.r3l:hover .r3t-c svg{transform:scaleX(-1) translateX(5px)}
-.r3try.k1{--c:#b5cbfa}.r3try.k2{--c:#ffe3e8}.r3try.k3{--c:#e4ecfe}.r3try.k4{--c:#ffe8ad}.r3try.k5{--c:#b5cbfa}
+.r3try.k1,.r3try.k3,.r3try.k5{--c:#e4ecfe}.r3try.k2,.r3try.k4{--c:#ffe3e8}
+.r3try .r3t-t{width:191px;box-sizing:border-box;padding:0 12px!important}
 </style>
 <script id="r3-ev-js">
 (function(){try{
@@ -2339,22 +2351,69 @@ var cards=qa('#story > .summary:not(.diffc) .sc'),pv=[];
 cards.forEach(function(sc,i){var p=q(':scope > p',sc);if(!p||!PSV[i])return;var t=document.createElement('div');t.className='r3psv';var o=(p.querySelector('.text-desktop')||p).textContent.trim();t.innerHTML=nb(o);p.parentNode.insertBefore(t,p.nextSibling);pv.push({sc:sc,el:t,C:[o].concat(PSV[i].filter(function(x){return x!==o;}))});});
 function psvFit(){var df=q('.diffc .sc');
  cards.forEach(function(sc){if(!WIDE()){unlock(sc);return;}if(df){var c=getComputedStyle(df);lock(sc,{'padding-top':c.paddingTop,'padding-right':c.paddingRight,'padding-bottom':c.paddingBottom,'padding-left':c.paddingLeft});}});
- if(!WIDE())return;
- /* the airiest letter spacing (from .06em down) at which every card still has a two-line wording that fills its lines */
- var LS=[.06,.055,.05,.045,.04];for(var j=0;j<LS.length;j++){var all=true,pick=[];
-  pv.forEach(function(x){var el=x.el;el.style.letterSpacing=LS[j]+'em';var W=el.clientWidth,bt=null;
-   for(var i=0;i<x.C.length;i++){el.innerHTML=nb(x.C[i]);var L=lineBoxes(el),sc;if(L.length===2){var mn=1e9;L.forEach(function(r){mn=Math.min(mn,r.r-r.l);});sc=mn/W+x.C[i].length*.0005;}else sc=-1-L.length;if(!bt||sc>bt.sc)bt={t:x.C[i],sc:sc};}
-   pick.push(bt);if(!(bt.sc>.72))all=false;});
-  if(all||j===LS.length-1){pv.forEach(function(x,i){x.el.innerHTML=nb(pick[i].t);});break;}}}
+ if(!WIDE())return;fitSet(pv,2,[.06,.055,.05,.045,.04,.035,.03],.88);}
 
  /* ---------- 04: the same type as now, one two-line wording each, set once ---------- */
 var DF=[U(["Info syncs live with every supplier.","Info is synced live with every supplier.","Relevant info syncs live with all suppliers.","Relevant info syncs live with every supplier.","All relevant info syncs live with every supplier."],X(["Relevant info","All relevant info","Every piece of info","Info"]," is synced with",[" every supplier"," all suppliers"," all the suppliers"],[".", " and updated live."," and kept up to date."," in real time."]),X(["Relevant info","All relevant info","Info"]," syncs with",[" every supplier"," all suppliers"," all the suppliers"],[".", " in real time."," live."," and stays up to date."])),
  U(["Eventy adds every extra service.","Eventy also adds every extra service.","Eventy adds every extra service the event needs."],X(["Eventy adds","Eventy also adds"],[" every extra service"," each extra service"],[""," needed"," it needs"," you need"," the event needs"," your event needs"," the event may need"],[""," in one place"],".")),
  U(["Every detail in order, ready to edit.","Each detail in order, easy to view or edit."],X(["Every detail","Each detail"],[" in order, easy"," in order, ready"," is organized and ready"," stays organized and ready"," is organized, easy"],[" to edit"," to view or edit"," to view and edit"],[".", " anytime."," whenever needed."]))];
 var dv=[];qa('.diffc .sc').forEach(function(sc,i){var p=q(':scope > p',sc);if(!p||!DF[i])return;var t=document.createElement('div');t.className='r3df';var o=(p.querySelector('.text-desktop')||p).textContent.trim();t.innerHTML=nb(o);p.parentNode.insertBefore(t,p.nextSibling);dv.push({el:t,C:[o].concat(DF[i].filter(function(x){return x!==o;}))});});
-function dfFit(){if(!WIDE())return;dv.forEach(function(x){var el=x.el,W=el.clientWidth,bt=null;
- for(var i=0;i<x.C.length;i++){el.innerHTML=nb(x.C[i]);var L=lineBoxes(el),sc;if(L.length===2){var mn=1e9;L.forEach(function(r){mn=Math.min(mn,r.r-r.l);});sc=mn/W+x.C[i].length*.0005;}else sc=-1-L.length;if(!bt||sc>bt.sc)bt={t:x.C[i],sc:sc};}
- el.innerHTML=nb(bt.t);});}
+function dfFit(){if(!WIDE())return;fitSet(dv,2,[.06,.055,.05,.045,.04,.035,.03],.85);}
+
+
+/* ---------- a shared fitter: N lines, every line nearly as long as the box allows, clean breaks, the airiest spacing that works for the whole row ---------- */
+function fitSet(items,N,LS,minFill){if(!items.length)return;var best=null;
+ for(var j=0;j<LS.length;j++){var pick=[],all=true;
+  items.forEach(function(x){var el=x.el;el.style.letterSpacing=LS[j]+'em';var A=x.avail?x.avail():el.clientWidth,bt=null;
+   var alt=null;x.C.forEach(function(c){el.innerHTML=nb(c);var L=wordLines(el);var mn=1e9,mx=0;L.forEach(function(l){mn=Math.min(mn,l.r-l.l);mx=Math.max(mx,l.r-l.l);});
+    if(L.length===N&&cleanBreaks(L)&&mx<=A+1){var sc=mn/A+c.length*.0003;if(!bt||sc>bt.sc)bt={c:c,sc:sc};}
+    else{var pen=Math.abs(L.length-N)*2+(L.length>N?1:0)+(cleanBreaks(L)?0:1);if(!alt||pen<alt.pen)alt={c:c,pen:pen,sc:-1-pen};}});
+   if(!bt)bt=alt;pick.push(bt);if(!bt||bt.sc<minFill)all=false;});
+  var tot=pick.reduce(function(a,b){return a+(b?b.sc:-5);},0);if(!best||tot>best.tot)best={tot:tot,j:j,pick:pick};if(all)break;}
+ items.forEach(function(x,i){x.el.style.letterSpacing=LS[best.j]+'em';var b=best.pick[i];x.el.innerHTML=nb(b?b.c:x.C[0]);});}
+function cloneAfter(src,cls,tag){var d=document.createElement(tag||'div');d.className=cls;d.innerHTML=nb((src.querySelector('.text-desktop')||src).textContent.trim());src.parentNode.insertBefore(d,src.nextSibling);return d;}
+
+/* ---------- 02 personas: larger quotes in three long lines ---------- */
+var PQ=[["“I want one place to see who’s coming and what every single guest eats.”","“I want one place to see who’s coming and what every guest eats.”","“One place to see who’s coming and what every guest eats.”","“One place for who’s coming and what each guest eats.”","“One place to see who’s coming and what they eat.”","“One place for who’s coming and what they eat.”","“One place for all guests and what they eat.”","“I want one place for who’s coming and what they eat.”","“One place to track who’s coming and what each one eats.”"],
+ ["“If it takes more than a few taps, I’ll simply ask my grandkids to do it for me.”","“If it takes more than a few taps, I’ll just ask one of my grandkids to do it.”","“If it takes more than a few taps, I’ll ask my grandkids to do it.”","“More than a few taps, and I’ll ask my grandkids to do it.”","“More than a few taps, and I ask my grandkids.”","“Too many taps, and I’ll ask my grandkids.”","“More than a few taps, and I’ll ask my grandkids.”","“A few taps too many, and I ask my grandkids.”"],
+ ["“Last-minute changes to the guest list cost me time, money and a lot of stress.”","“Last-minute changes to the guest list cost me time, money and stress.”","“Late changes to the guest list cost me time, money and stress.”","“Late guest changes cost me time, money and a lot of stress.”","“Late guest changes cost me time, money and stress.”","“Late changes cost me time, money and stress.”","“Last-minute guest changes cost me time, money and stress.”","“Late changes to the list cost me time, money and stress.”"]];
+var PV=[];qa('.pcs .pc').forEach(function(pc,i){var p=q('.pc-q',pc);if(!p||!PQ[i])return;var d=cloneAfter(p,'r3pq');PV.push({el:d,src:p,C:PQ[i]});});
+function personas(){if(!WIDE()||!PV.length)return;PV.forEach(function(x){var c=getComputedStyle(x.src);var fs=innerWidth>=1600?31:(innerWidth>=1400?25:24);x.el.style.fontSize=fs+'px';x.el.style.lineHeight='1.35';});fitSet(PV,3,[.04,.035,.03,.025,.02],.85);}
+
+/* ---------- 03 competitors: three long lines for every plus and minus ---------- */
+var CL=[["Imports guests quickly from Excel sheets or phone contacts.","Imports guests from Excel sheets or phone contacts.","Quick guest import from Excel or phone contacts.","Fast guest import from Excel or the phone.","Imports guests from Excel or phone.","Fast import from Excel or phone.","Excel and phone guest import.","Fast guest import from Excel or phone.","Quick import of guests from Excel."],
+ ["An overloaded interface buries the most important information.","An overloaded interface buries the key information.","Busy, crowded screens hide the most important info.","Cluttered screens bury the key information.","Cluttered screens bury the key info.","Clutter buries the key info."],
+ ["A live event page that stays up to date for every single guest.","A live event page that stays updated for every guest.","A live event page that is always kept current.","A live event page, always kept up to date.","A live event page, always up to date.","An always up-to-date event page.","A live, current event page."],
+ ["Adding guests who are not on the original list is slow and frustrating.","Adding guests who are not on the list is slow and frustrating.","Adding unlisted guests is slow and frustrating.","It is slow to add guests who are not on the list.","Adding unlisted guests is slow.","Unlisted guests are slow to add.","Guests not on the list are slow to add."],
+ ["Guests RSVP and send a money gift together, in a single step.","Guests RSVP and send a money gift in a single step.","Guests RSVP and send a money gift in one step.","RSVP plus a money gift, together in one step.","RSVP and a money gift in a single step.","RSVP and money gift in one step.","RSVP and gift in one step."],
+ ["Rigid imports make guest details hard to edit after the upload.","Rigid imports make guest details hard to edit after upload.","Imported guest details are hard to edit after upload.","Imported guest details are hard to edit later.","Guest details from imports are hard to edit.","Imported guest info is hard to edit.","Guest details are hard to edit.","Imported guest details are hard to edit."]];
+var CV=[];qa('.comp .cc .lt').forEach(function(l,i){if(!CL[i])return;var d=cloneAfter(l,'r3lt','span');CV.push({el:d,src:l,C:CL[i]});});
+function competitors(){qa('.comp .cc .li').forEach(function(li){if(WIDE())lock(li,{'translate':'none'});else unlock(li);});if(!WIDE()||!CV.length)return;CV.forEach(function(x){var c=getComputedStyle(x.src);x.el.style.fontSize=c.fontSize;x.el.style.lineHeight=c.lineHeight;});
+ fitSet(CV,3,[.05,.045,.04,.035,.03,.025],.82);}
+
+
+/* ---------- 06 design system: H1 starts on the top line of the dark swatch and the icons; Caption ends on the bottom line of the yellow swatch and the icons ---------- */
+var CV2=document.createElement('canvas').getContext('2d');
+function met(el){var c=getComputedStyle(el);CV2.font=c.fontWeight+' '+c.fontSize+' '+c.fontFamily;var m=CV2.measureText('H');return {asc:m.fontBoundingBoxAscent,des:m.fontBoundingBoxDescent,cap:m.actualBoundingBoxAscent};}
+function rr(el){var r=document.createRange();r.selectNodeContents(el);return r.getBoundingClientRect();}
+function capTop(el){var r=rr(el),m=met(el);return r.top+(r.height-(m.asc+m.des))/2+(m.asc-m.cap);}
+function baseLine(el){var r=rr(el),m=met(el);return r.top+(r.height-(m.asc+m.des))/2+m.asc;}
+function dsAlign(){var d=q('.ds1');if(!d)return;var ics=q('.ics',d),ty=q('.ty-scale',d),rows=qa('.ty-scale .ty-r',d),sw=qa('.sw-c',d);
+ [ics,ty].concat(rows).forEach(unlock);if(!WIDE()||!ics||!ty||rows.length<2||sw.length<2)return;
+ var A=sw[0].getBoundingClientRect().top,B=sw[sw.length-1].getBoundingClientRect().bottom,H=B-A;if(!(H>100))return;
+ /* icons: four rows of tiles exactly from A to B */
+ var n=qa('.ic-t',ics).length,cols=5,rws=Math.ceil(n/cols),s=H/(rws+(rws-1)*.2),g=s*.2;
+ lock(ics,{'grid-template-columns':'repeat('+cols+','+s.toFixed(2)+'px)','grid-auto-rows':s.toFixed(2)+'px','gap':g.toFixed(2)+'px','padding':'0px','height':'auto','align-content':'start'});
+ var t0=q('.ic-t',ics);if(t0){var mt=parseFloat(getComputedStyle(ics).marginTop)||0;lock(ics,{'margin-top':(mt+A-t0.getBoundingClientRect().top).toFixed(2)+'px'});}
+ /* type scale: H1 cap top on A, Caption baseline on B, even steps between */
+ rows.forEach(function(r){lock(r,{'padding-top':'0px','padding-bottom':'0px'});});
+ var h1=q('b',rows[0])||rows[0],cp=q('b',rows[rows.length-1])||rows[rows.length-1];
+ var span=baseLine(cp)-capTop(h1),extra=(H-span)/(rows.length-1);
+ if(extra>0)rows.forEach(function(r,i){if(i)lock(r,{'padding-top':(extra/2).toFixed(2)+'px'});if(i<rows.length-1)lock(r,{'padding-bottom':(extra/2).toFixed(2)+'px'});});
+ var mt2=parseFloat(getComputedStyle(ty).marginTop)||0;lock(ty,{'margin-top':(mt2+A-capTop(h1)).toFixed(2)+'px'});}
+/* the design system fills in every time it comes into view */
+(function(){var d=q('.ds1');if(!d||!('IntersectionObserver' in window))return;var seen=false;
+ new IntersectionObserver(function(es){es.forEach(function(e){if(innerWidth<1001)return;if(e.isIntersecting&&e.intersectionRatio>.15){if(!seen){seen=true;d.classList.remove('in');void d.offsetWidth;d.classList.add('in');}}else if(!e.isIntersecting){seen=false;}});},{threshold:[0,.15]}).observe(d);})();
 
 /* ---------- 01: "One suite, many services." and its bold line – airier, a touch lighter ---------- */
 /* these and the flow texts are already held by the page's own style keeper (__r2a), so they are set through it */
@@ -2366,35 +2425,52 @@ function ctx(){if(!WIDE())return;var h=q('#story .sec.ctx h2'),u=q('#story .sec.
 /* ---------- 07: airier letters, and a "Try it yourself" button under each flow, its arrow toward the screen ---------- */
 var ARW='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>';
 var NOTCH='<svg class="r3t-n" viewBox="0 0 30 56" preserveAspectRatio="none" aria-hidden="true"><path d="M0 5.2C6 9.4 10 19 15 19S24 9.4 30 5.2V50.8C24 46.6 20 37 15 37S6 46.6 0 50.8Z"/></svg>';
-var WORDS=['Try it yourself','Now you try','Give it a go','Try it now','Your turn'];
+var WORDS=['Try it yourself','Give it a try','See it in action','Try it for real','Take a test run'];
 qa('.decs .dc').forEach(function(dc,i){var t=q(':scope > div:not(.frame)',dc),f=q(':scope > .frame',dc);if(!t||!f||q('.r3try',t))return;
  var a=document.createElement('a'),wd=WORDS[i%WORDS.length];a.className='r3try k'+(i+1);a.setAttribute('role','link');a.setAttribute('aria-disabled','true');a.setAttribute('aria-label',wd);
  a.innerHTML='<span class="r3t-t">'+wd+'</span>'+NOTCH+'<span class="r3t-c">'+ARW+'</span>';t.appendChild(a);});
-function flows(){if(!WIDE())return;var P=[];qa('.decs .dc').forEach(function(dc){var t=q(':scope > div:not(.frame)',dc);if(!t)return;var sm=q('small',t),h=q('h3',t),p=q('p',t),sp=p?qa('span',p):[];
- var em=function(e){var c=getComputedStyle(e);return (parseFloat(c.letterSpacing)||0)/parseFloat(c.fontSize);};
- if(sm)S(sm,{'letter-spacing':(em(sm)+.02).toFixed(3)+'em'});if(h&&innerWidth>=1600){var e0=em(h);S(h,{'letter-spacing':(e0+.015).toFixed(4)+'em'});
-  /* never past the column's edge */
-  var rg=document.createRange();rg.selectNodeContents(h);var over=rg.getBoundingClientRect().right-t.getBoundingClientRect().right,nc=Math.max(1,h.textContent.trim().length);
-  if(over>0){var fsh=parseFloat(getComputedStyle(h).fontSize);S(h,{'letter-spacing':Math.max(e0,e0+.015-(over+1)/nc/fsh).toFixed(4)+'em'});}}
- if(p&&innerWidth<1600){var bt1=q('.r3try',t);if(bt1&&h){var g1=p.getBoundingClientRect().top-h.getBoundingClientRect().bottom;lock(bt1,{'margin-top':Math.round(4*Math.max(8,g1))+'px'});}}
- else if(p){var td=p.querySelector('.text-desktop'),src=(td&&td.offsetParent)?td:p,n=lineBoxes(p).length,mw=parseFloat(getComputedStyle(p).maxWidth);if(!isFinite(mw))mw=p.getBoundingClientRect().width;
-  p._r3g={ls0:em(p),mw:mw,ch:Math.ceil((src.innerText||'').trim().length/Math.max(1,n))+2,fs:parseFloat(getComputedStyle(p).fontSize),cw:t.getBoundingClientRect().width};P.push([p].concat(sp));
-  var bt0=q('.r3try',t);if(bt0&&h){var g=p.getBoundingClientRect().top-h.getBoundingClientRect().bottom;lock(bt0,{'margin-top':Math.round(4*Math.max(8,g))+'px'});}}
- /* the button's arrow points toward the screen beside it */
- var f=q(':scope > .frame',dc),bt=q('.r3try',t);if(f&&bt)bt.classList.toggle('r3l',t.getBoundingClientRect().left>f.getBoundingClientRect().left);});
- /* the same airier spacing in every flow text, as much as keeps each one on two lines */
- function set(d){P.forEach(function(g){var G=g[0]._r3g;g.forEach(function(e){S(e,{'letter-spacing':(G.ls0+d).toFixed(4)+'em'});});
-  S(g[0],{'max-width':Math.floor(d>0?G.cw:G.mw)+'px','text-wrap':d>0?'balance':'wrap'});});}
- function ok(){return P.every(function(g){return lineBoxes(g[0]).length<=2;});}
- if(!P.length)return;
- /* wide screens: .065em in every flow text; a text that would need a third line takes a shorter wording of its own */
- var FC=[["Every invitation and reminder is sent automatically, on time.","Invites and reminders are sent automatically, on time.","Invites and reminders go out automatically, on time.","Invites and reminders go out automatically."],
-  ["Guests choose their dish and book a shuttle seat in one go.","Guests choose their dish and book a shuttle seat.","Guests pick a dish and book a shuttle seat in one go.","Guests pick a dish and book a shuttle seat."],
-  ["Upload the entire guest list at once, or add guests by hand.","Upload the whole guest list, or add guests by hand.","Upload the guest list or add any guest by hand.","Upload the guest list or add guests by hand."],
-  ["Event details are entered in an experiential, guided flow.","Event details are entered in a guided, playful flow.","Event details, entered in a guided, playful flow.","Event details, entered in a guided, fun flow."],
-  ["Every gift and blessing in one view, ready for a quick reply.","Every gift and blessing in one view, reply fast.","All gifts and blessings in one view, reply fast.","All gifts and blessings in one view."]];
- P.forEach(function(g,i){var p=g[0],G=p._r3g,td=p.querySelector('.text-desktop');g.forEach(function(e){S(e,{'letter-spacing':'.065em'});});S(p,{'max-width':Math.floor(G.cw)+'px','text-wrap':'balance'});
-  if(!td||!FC[i])return;if(td._r3o==null)td._r3o=td.textContent;var C=[td._r3o].concat(FC[i]);for(var k=0;k<C.length;k++){td.textContent=C[k];if(lineBoxes(p).length<=2)break;}});}
+/* line helpers: words per line, so no line ends on "and", "or", "the"... and no lone word on the last line */
+var WEAK=/^(and|or|the|a|an|to|of|for|with|in|on|at|by|&)$/i;
+function wordLines(el){var L=[],w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),n;while(n=w.nextNode()){if(!n.parentElement.getClientRects().length)continue;var re=/\S+/g,m;while(m=re.exec(n.data)){var r=document.createRange();r.setStart(n,m.index);r.setEnd(n,m.index+m[0].length);var b=r.getBoundingClientRect();if(!b.width)continue;var f=L[L.length-1];if(f&&Math.abs(f.t-b.top)<6){f.r=Math.max(f.r,b.right);f.w.push(m[0]);}else L.push({t:b.top,l:b.left,r:b.right,w:[m[0]]});}}return L;}
+function cleanBreaks(L){for(var i=0;i<L.length-1;i++){if(WEAK.test(L[i].w[L[i].w.length-1].replace(/[.,;:]$/,'')))return false;}return !(L.length>1&&L[L.length-1].w.length<2);}
+window.__r3wl=wordLines;window.__r3cb=cleanBreaks;
+
+/* ---------- 07: the flow texts – one wording each, two even lines as long as the longest flow title, the same airy type in every flow ---------- */
+var FC=[["Every invitation and reminder is sent automatically, on time.","Invites and reminders are sent automatically, on time.","Invites and reminders go out automatically, on time.","Every invite and reminder goes out on its own, on time.","Invites and reminders go out automatically.","Invites and reminders go out on time.","Reminders go out on their own, on time.","Invites and reminders send themselves.","Reminders go out by themselves."],
+ ["Guests choose their dish and book a shuttle seat in one go.","Guests choose their dish and book a shuttle seat.","Guests pick a dish and book a shuttle seat in one go.","Guests pick a dish and book a shuttle seat.","Guests pick a dish and reserve a shuttle seat.","Guests choose a dish and a shuttle seat.","Guests pick a dish and a shuttle seat.","Guests choose meals and shuttle seats.","Guests pick meals and shuttle seats."],
+ ["Upload the entire guest list at once, or add guests by hand.","Upload the whole guest list, or add guests by hand.","Upload the guest list or add any guest by hand.","Upload the guest list, or add guests by hand.","Upload a list, or add each guest by hand.","Upload a list or add guests by hand.","Upload a list, or add guests one by one.","Upload a list or add each guest."],
+ ["Event details are entered in an experiential, guided flow.","Event details are entered in a guided, playful flow.","Event details, entered in a guided, playful flow.","Event details, entered in a guided, fun flow.","Details are entered in a guided, fun flow.","Details entered in a guided, fun flow.","Details go in step by step, playfully.","Event details, step by step, with fun."],
+ ["Every gift and blessing in one view, ready for a quick reply.","Every gift and blessing in one view, reply fast.","All gifts and blessings in one view, reply fast.","Every gift and blessing, in one clear view.","All gifts and blessings in one clear view.","All gifts and blessings in one view.","Gifts and blessings, all in one view.","Every gift and blessing, in one view.","Gifts and blessings in a single view."]];
+var FL=[];qa('.decs .dc').forEach(function(dc,i){var t=q(':scope > div:not(.frame)',dc),f=q(':scope > .frame',dc),p=t&&q('p',t);if(!p||!f)return;var d=document.createElement('div');d.className='r3fp';d.textContent=FC[i]?FC[i][0]:p.textContent;p.parentNode.insertBefore(d,p.nextSibling);FL.push({dc:dc,t:t,f:f,p:p,d:d,h:q('h3',t),sm:q('small',t),bt:q('.r3try',t),C:FC[i]||[p.textContent]});});
+function flowsFit(){if(!WIDE()||!FL.length)return;var w=innerWidth;
+ /* room between the text and its tablet: about twice what it was */
+ var G=w>=1600?60:56;
+ FL.forEach(function(x){x.t.style.paddingLeft='';x.t.style.paddingRight='';x.d.style.maxWidth='';});
+ var T=0;FL.forEach(function(x){var r=document.createRange();r.selectNodeContents(x.h);T=Math.max(T,r.getBoundingClientRect().width);});
+ FL.forEach(function(x){var tr=x.t.getBoundingClientRect(),fr=x.f.getBoundingClientRect(),right=tr.left>fr.left;x.side=right;if(x.bt)x.bt.classList.toggle('r3l',right);
+  if(right){var pad=Math.max(0,fr.right+G-tr.left);x.t.style.paddingLeft=pad.toFixed(0)+'px';}
+  var avail=(right?tr.right:fr.left-G)-(right?tr.left+(parseFloat(x.t.style.paddingLeft)||0):tr.left);x.avail=avail;});
+ var Tw=Math.min(T,Math.min.apply(null,FL.map(function(x){return x.avail;})));
+ FL.forEach(function(x){x.d.style.maxWidth=Math.ceil(Tw+4)+'px';});
+ /* the airiest spacing at which every flow has a two-line wording of even, full lines with clean breaks */
+ var LS=[.075,.07,.065,.06,.055,.05,.045],best=null;for(var j=0;j<LS.length;j++){var all=true,pick=[];
+  FL.forEach(function(x){x.d.style.letterSpacing=LS[j]+'em';var bt=null;
+   x.C.forEach(function(c){x.d.textContent=c;var L=wordLines(x.d);if(L.length!==2||!cleanBreaks(L))return;var a=L[0].r-L[0].l,b=L[1].r-L[1].l,mx=Math.max(a,b),mn=Math.min(a,b),sc=mn/Tw*.6+mn/mx*.4+c.length*.0004;if(!bt||sc>bt.sc)bt={c:c,sc:sc};});
+   pick.push(bt);if(!bt||bt.sc<.82)all=false;});
+  var tot=pick.reduce(function(a,b){return a+(b?b.sc:-5);},0);if(!best||tot>best.tot)best={tot:tot,j:j,pick:pick};
+  if(all){break;}}
+ if(best){FL.forEach(function(x,i){x.d.style.letterSpacing=LS[best.j]+'em';x.d.textContent=best.pick[i]?best.pick[i].c:x.C[x.C.length-1];});}
+ /* the button: four title-to-text gaps below the text */
+ FL.forEach(function(x){if(!x.bt||!x.h)return;var g=x.d.getBoundingClientRect().top-x.h.getBoundingClientRect().bottom;x.bt.style.marginTop=Math.round(4*Math.max(8,g))+'px';});}
+
+/* 07 labels and titles: a touch airier (through the page's style keeper) */
+function flows(){if(!WIDE())return;FL.forEach(function(x){var em=function(e){var c=getComputedStyle(e);return (parseFloat(c.letterSpacing)||0)/parseFloat(c.fontSize);};
+ if(x.sm)S(x.sm,{'letter-spacing':(em(x.sm)+.02).toFixed(3)+'em'});});}
+
+/* ---------- 08: the heading and principles start just inside the last tablet, as on the 16-inch screen ---------- */
+function principles(){var sec=qa('#story > section.sec').filter(function(s){return s.querySelector('ul.checks');})[0];if(!sec)return;unlock(sec);if(!WIDE()||!FL.length)return;
+ var h=q(':scope > div:not(.lab) h2',sec);if(!h)return;var r=document.createRange();r.selectNodeContents(h);var hl=r.getBoundingClientRect().left,fl=FL[FL.length-1].f.getBoundingClientRect().left;
+ var pl=parseFloat(getComputedStyle(sec).paddingLeft)||0;lock(sec,{'padding-left':Math.max(0,pl+(fl+36)-hl).toFixed(1)+'px'});}
 
 /* ---------- next project: Give It closer under "Next project", its line right under it, the arrow on its middle ---------- */
 function nextp(){var a=q('a.nextp');if(!a)return;var sm=q('small',a),h=q('h3',a),p=q('p',a),sv=q(':scope > svg',a);if(!sm||!h||!p||!sv)return;
@@ -2409,13 +2485,13 @@ function nextp(){var a=q('a.nextp');if(!a)return;var sm=q('small',a),h=q('h3',a)
 function tagsGap(){var c=q('.hero .cover-wrap'),t=q('.hero .tags');if(!c||!t)return;unlock(c);if(innerWidth<1001||innerWidth>=1681)return;
  var lb=-1e9;[].forEach.call(t.children,function(x){if(x.getClientRects().length&&x.offsetHeight)lb=Math.max(lb,x.getBoundingClientRect().bottom);});var g=c.getBoundingClientRect().top-lb;if(!(g>10&&g<200))return;
  var mt=parseFloat(getComputedStyle(c).marginTop)||0;lock(c,{'margin-top':(mt+44-g).toFixed(1)+'px'});}
-function run(){try{tagsGap();}catch(e){}try{ovFit();}catch(e){}try{psvFit();}catch(e){}try{dfFit();}catch(e){}if(!window.__r2a){try{ctx();}catch(e){}try{flows();}catch(e){}}}
+function run(){try{flowsFit();}catch(e){}try{principles();}catch(e){}try{tagsGap();}catch(e){}try{ovFit();}catch(e){}try{psvFit();}catch(e){}try{dfFit();}catch(e){}try{personas();}catch(e){}try{competitors();}catch(e){}if(!window.__r2a){try{ctx();}catch(e){}try{flows();}catch(e){}}}
 if(window.__r2a)window.__r2a.add(function(A){S=function(el,c){A.css(el,c);};try{ctx();}catch(e){}try{flows();}catch(e){}S=lock;});
 run();
 var lw=innerWidth,tm,tn;
-addEventListener('resize',function(){if(innerWidth===lw)return;lw=innerWidth;clearTimeout(tm);tm=setTimeout(run,120);clearTimeout(tn);tn=setTimeout(nextp,1600);});
+addEventListener('resize',function(){if(innerWidth===lw)return;lw=innerWidth;clearTimeout(tm);tm=setTimeout(run,120);clearTimeout(tn);tn=setTimeout(function(){nextp();dsAlign();},300);});
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){run();setTimeout(nextp,1200);});
-addEventListener('load',function(){run();setTimeout(nextp,1200);setTimeout(nextp,4000);});
+addEventListener('load',function(){run();setTimeout(nextp,1200);setTimeout(nextp,4000);setTimeout(dsAlign,1500);setTimeout(dsAlign,3600);});
 }catch(e){}})();
 </script>
 </body></html>
