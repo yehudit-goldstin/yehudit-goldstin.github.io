@@ -2233,6 +2233,122 @@ __r2a.add(function(A){var w=innerWidth;if(w<=768||w>=1800)return;
  qa('.comp .cc .lt').forEach(function(e){if(!e.getClientRects().length)return;A.css(e,{'letter-spacing':'.045em'});var C=alts(e).sort(function(a,b){return b.length-a.length;});for(var k=0;k<C.length;k++){A.html(e,A.esc(C[k]));if(nl(e)<=2)break;}});
 });})();
 </script>
+<style id="r3-ev">
+/* Eventy, round 3 – wide screens (1600px and up) */
+.r3ov,.r3psv{display:none}
+.r3psv{margin:0;font-size:21px;line-height:1.6;letter-spacing:.06em;font-weight:400;color:#1a2a5e}
+.r3try{display:none}
+@media (min-width:1600px){
+  /* overview and Problem / Solution / Value: one fixed wording each, set once, so nothing jumps on entry */
+  html.r3ev body .idea .grid > div > p[data-ln]{display:none!important}
+  html.r3ev body .idea .grid > div > .r3ov{display:block}
+  html.r3ev body #story > .summary:not(.diffc) .sc > p{display:none!important}
+  html.r3ev body #story > .summary:not(.diffc) .sc > .r3psv{display:block}
+  /* 04: the text in the same lighter weight as Problem / Solution / Value */
+  html:root body .diffc .sc p,html:root body .diffc .sc p span{color:#1a2a5e!important}
+  /* 07: a "Try it yourself" button under each flow, twice the title-to-text distance below the text */
+  html:root body .decs .dc .r3try{display:inline-flex}
+}
+.r3try{align-items:center;margin-top:28px;height:56px;text-decoration:none;color:#1a2a5e;font-size:20px;font-weight:600;letter-spacing:.03em;cursor:pointer;-webkit-tap-highlight-color:transparent;--c:#b5cbfa}
+.r3try .r3t-t{display:flex;align-items:center;height:56px;padding:0 26px;border-radius:999px;background:var(--c);white-space:nowrap}
+.r3try .r3t-n{width:30px;height:56px;flex:none;display:block;margin:0 -1px}
+.r3try .r3t-n path{fill:var(--c)}
+.r3try .r3t-c{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--c);flex:none}
+.r3try .r3t-c svg{width:24px;height:24px;transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
+.r3try.r3l{flex-direction:row-reverse}
+.r3try.r3l .r3t-c svg{transform:scaleX(-1)}
+.r3try:hover .r3t-c svg{transform:translateX(5px)}
+.r3try.r3l:hover .r3t-c svg{transform:scaleX(-1) translateX(5px)}
+.r3try.k1{--c:#b5cbfa}.r3try.k2{--c:#ffe3e8}.r3try.k3{--c:#e4ecfe}.r3try.k4{--c:#ffe8ad}.r3try.k5{--c:#b5cbfa}
+</style>
+<script id="r3-ev-js">
+(function(){try{
+var d=document.documentElement;d.classList.add('r3ev');
+var q=function(s,r){return (r||document).querySelector(s);},qa=function(s,r){return [].slice.call((r||document).querySelectorAll(s));};
+/* keep a few inline values on an element, whatever other scripts set later */
+function apply(el){var P=el._r3;if(!P)return;for(var k in P){if(el.style.getPropertyValue(k)!==P[k]||el.style.getPropertyPriority(k)!=='important'){el.style.setProperty(k,P[k],'important');P[k]=el.style.getPropertyValue(k);}}}
+function lock(el,props){if(!el)return;el._r3=el._r3||{};for(var k in props)el._r3[k]=props[k];apply(el);
+ if(!el._r3mo){el._r3mo=new MutationObserver(function(){apply(el);});el._r3mo.observe(el,{attributes:true,attributeFilter:['style']});}}
+function unlock(el){if(!el||!el._r3)return;var P=el._r3;el._r3=null;for(var k in P)el.style.removeProperty(k);}
+window.__r3lock=lock;window.__r3unlock=unlock;
+function lineBoxes(el){var a=[],w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),n;while(n=w.nextNode()){if(!n.textContent.trim())continue;var r=document.createRange();r.selectNodeContents(n);[].forEach.call(r.getClientRects(),function(x){if(x.width>.5)a.push(x);});}
+ var m=[];a.sort(function(x,y){return x.top-y.top;}).forEach(function(x){var f=m[m.length-1];if(f&&Math.abs(f.t-x.top)<6){f.l=Math.min(f.l,x.left);f.r=Math.max(f.r,x.right);}else m.push({l:x.left,r:x.right,t:x.top});});return m;}
+function textW(el){var r=document.createRange();r.selectNodeContents(el);return r.getBoundingClientRect().width;}
+function X(){var out=[''];[].forEach.call(arguments,function(p){var al=Array.isArray(p)?p:[p],n=[];out.forEach(function(o){al.forEach(function(x){n.push(o+x);});});out=n;});return out;}
+function U(){var a=[],seen={};[].forEach.call(arguments,function(l){(Array.isArray(l)?l:[l]).forEach(function(x){if(!seen[x]){seen[x]=1;a.push(x);}});});return a;}
+function nb(s){return s.replace(/(\S*[A-Za-z]-[A-Za-z]\S*)/g,'<span style="white-space:nowrap">$1</span>');}
+var WIDE=function(){return innerWidth>=1600;};
+
+/* ---------- overview: four lines, each about as long as the heading above ---------- */
+var OV=["I created technological solutions for complex human operations, turning them into a simple, effortless experience with a clear solution for every operation. All of them live together in one clearly defined system that is simple to use.",
+ "I created tech solutions for complex human operations, turning them into a simple, effortless experience with a clear solution for every operation. All of them live in one clearly defined system that is simple and smooth to use.",
+ "I created tech solutions for complex human operations, turning them into a simple, effortless experience with a clear solution for each one. All of them live in one clearly defined system, simple to use and smooth to move through.",
+ "I created tech solutions for complex human operations, turning them into a simple, effortless experience with a clear solution for each one, all living in one clearly defined system that is simple and smooth to use.",
+ "I created tech solutions for complex human operations, turning them into a simple, effortless experience with a clear solution for each one, all in one clearly defined system that is smooth to use.",
+ "I created tech solutions for complex human operations, turning them into a simple, effortless experience with a clear solution for each one, all gathered in one clearly defined and smooth system.",
+ "I created tech solutions for complex human operations, turning them into a simple, effortless experience with a clear solution for each one, all in one clearly defined, smooth system.",
+ "I created tech solutions for complex human operations, turning them into a simple, effortless experience with a clear solution for each one, all in one clear and smooth system.",
+ "I turned complex human operations into a simple, effortless experience, with a clear solution for each one, all in one clear and smooth system."];
+var op=q('.idea .grid > div > p[data-ln]'),oh=op&&op.parentElement.querySelector('h2'),ov=null;
+if(op&&oh){ov=document.createElement('div');ov.className='r3ov';ov.innerHTML=OV[2];op.parentNode.insertBefore(ov,op.nextSibling);}
+function ovFit(){if(!ov||!WIDE())return;var cs=getComputedStyle(op);
+ ['font-size','line-height','font-weight','color','margin-top','margin-bottom'].forEach(function(k){ov.style.setProperty(k,cs.getPropertyValue(k));});
+ ov.style.letterSpacing=innerWidth<=1680?'.05em':(innerWidth>=1681?cs.letterSpacing:'');ov.style.wordSpacing='0px';
+ var H=textW(oh),fs=parseFloat(cs.fontSize);ov.style.maxWidth=Math.round(H+.55*fs)+'px';
+ var best=null,bs=-1;for(var i=0;i<OV.length;i++){ov.innerHTML=OV[i];var L=lineBoxes(ov);if(L.length!==4)continue;var mx=0,mn=1e9;L.forEach(function(x){mx=Math.max(mx,x.r-x.l);});L.slice(0,3).forEach(function(x){mn=Math.min(mn,x.r-x.l);});
+  var last=(L[3].r-L[3].l)/mx,full=mn/H;if(last>=.85&&full>=.9){best=i;break;}var sc=Math.min(last,full);if(sc>bs){bs=sc;best=i;}}
+ ov.innerHTML=OV[best==null?OV.length-1:best];}
+
+/* ---------- Problem / Solution / Value: two full lines, lighter, airier, padded like the 04 boxes ---------- */
+var PSV=[U(["Guests, food, seats and rides at once.","Guests, food, seats and rides, all at once.","Juggling guests, food, seats and rides."],X(["Events juggle guests, food, seats and rides","Events juggle guests, food, seating and transport","Events mean juggling guests, food, seating and transport","Every event means juggling guests, food, seating and transport"],[".", " at once.",", all at once."," by hand."," across many calls."])),
+ U(["A fast, automated flow.","A fast, automated flow, step by step.","A fast, step-by-step automated flow.","A fast, automated flow that guides each step.","A fast, tech-driven flow, step by step.","A fast, automated flow that guides you step by step.","A fast, tech-driven flow, step by step, fully automated.","A fast, tech-driven flow: step by step, with full automation."],X("A fast, tech-driven flow",[" that guides each step"," that runs step by step"," that guides you step by step"],[", with full automation",", fully automated"],".")),
+ U(["All in one place, synced.","Every task in one synced place.","Every task in one place, synced live.","All tasks in one place, synced live.","All event tasks in one synced place."],X(["All event tasks","Every event task"]," in one ",["","shared "],"place",[", synced live",", live and synced",", synced with providers",", synced with every provider",", synced with all the providers",", synced live with all the providers"],"."))];
+var cards=qa('#story > .summary:not(.diffc) .sc'),pv=[];
+cards.forEach(function(sc,i){var p=q(':scope > p',sc);if(!p||!PSV[i])return;var t=document.createElement('div');t.className='r3psv';var o=(p.querySelector('.text-desktop')||p).textContent.trim();t.innerHTML=nb(o);p.parentNode.insertBefore(t,p.nextSibling);pv.push({sc:sc,el:t,C:[o].concat(PSV[i].filter(function(x){return x!==o;}))});});
+function psvFit(){var df=q('.diffc .sc');
+ cards.forEach(function(sc){if(!WIDE()){unlock(sc);return;}if(df){var c=getComputedStyle(df);lock(sc,{'padding-top':c.paddingTop,'padding-right':c.paddingRight,'padding-bottom':c.paddingBottom,'padding-left':c.paddingLeft});}});
+ if(!WIDE())return;
+ pv.forEach(function(x){var el=x.el,cs=getComputedStyle(el),W=el.clientWidth,bt=null;
+  for(var i=0;i<x.C.length;i++){el.innerHTML=nb(x.C[i]);var L=lineBoxes(el),sc;if(L.length===2){var mn=1e9;L.forEach(function(r){mn=Math.min(mn,r.r-r.l);});sc=mn/W+x.C[i].length*.0005;}else sc=-1-L.length;if(!bt||sc>bt.sc)bt={t:x.C[i],sc:sc};}
+  el.innerHTML=nb(bt.t);});}
+
+/* ---------- 01: "One suite, many services." and its bold line – airier, a touch lighter ---------- */
+function ctx(){var h=q('#story .sec.ctx h2'),u=q('#story .sec.ctx .uniq');[h,u].forEach(function(e){if(!e)return;if(!WIDE()){unlock(e);return;}});if(!WIDE())return;
+ if(h)lock(h,{'font-weight':'600','letter-spacing':'.045em'});if(u)lock(u,{'font-weight':'600','letter-spacing':'.05em'});}
+
+/* ---------- 07: airier letters, and a "Try it yourself" button under each flow, its arrow toward the screen ---------- */
+var ARW='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>';
+var NOTCH='<svg class="r3t-n" viewBox="0 0 30 56" preserveAspectRatio="none" aria-hidden="true"><path d="M0 5.2C6 9.4 10 19 15 19S24 9.4 30 5.2V50.8C24 46.6 20 37 15 37S6 46.6 0 50.8Z"/></svg>';
+qa('.decs .dc').forEach(function(dc,i){var t=q(':scope > div:not(.frame)',dc),f=q(':scope > .frame',dc);if(!t||!f||q('.r3try',t))return;
+ var a=document.createElement('a');a.className='r3try k'+(i+1);a.setAttribute('role','link');a.setAttribute('aria-disabled','true');a.setAttribute('aria-label','Try it yourself');
+ a.innerHTML='<span class="r3t-t">Try it yourself</span>'+NOTCH+'<span class="r3t-c">'+ARW+'</span>';t.appendChild(a);});
+function flows(){var P=[];qa('.decs .dc').forEach(function(dc){var t=q(':scope > div:not(.frame)',dc);if(!t)return;var sm=q('small',t),h=q('h3',t),p=q('p',t),sp=p?qa('span',p):[];
+ var all=[sm,h,p].concat(sp);if(!WIDE()){all.forEach(unlock);return;}
+ lock(sm,{'letter-spacing':'.09em'});lock(h,{'letter-spacing':'.045em'});if(p)P.push([p].concat(sp));
+ /* the button's arrow points toward the screen beside it */
+ var f=q(':scope > .frame',dc),bt=q('.r3try',t);if(f&&bt)bt.classList.toggle('r3l',t.getBoundingClientRect().left>f.getBoundingClientRect().left);});
+ /* the same airier spacing in every flow text, as much as keeps each one on two lines */
+ function set(ls){P.forEach(function(g){g.forEach(function(e){lock(e,{'letter-spacing':ls.toFixed(3)+'em'});});});}
+ function ok(){return P.every(function(g){return lineBoxes(g[0]).length<=2;});}
+ if(!P.length)return;for(var ls=.06;ls>.03;ls-=.0025){set(ls);if(ok())return;}set(.03);}
+
+/* ---------- next project: Give It closer under "Next project", its line right under it, the arrow on its middle ---------- */
+function nextp(){var a=q('a.nextp');if(!a)return;var sm=q('small',a),h=q('h3',a),p=q('p',a),sv=q(':scope > svg',a);if(!sm||!h||!p||!sv)return;
+ if(!WIDE()){[h,p,sv].forEach(unlock);return;}
+ lock(h,{'transform':'none','translate':'none','top':'0px'});lock(p,{'transform':'none','translate':'none','top':'0px','margin-top':'0px'});
+ function R(e){var r=document.createRange();r.selectNodeContents(e);return r.getBoundingClientRect();}
+ var cs=getComputedStyle(h),mt=parseFloat(cs.marginTop)||0,mb=parseFloat(cs.marginBottom)||0;
+ for(var k=0;k<3;k++){var g1=R(h).top-R(sm).bottom,g2=R(p).top-R(h).bottom;mt+=46-g1;mb+=10-g2;lock(h,{'margin-top':mt.toFixed(1)+'px','margin-bottom':mb.toFixed(1)+'px'});}
+ lock(sv,{'translate':'0px 0px'});var b=R(h),s=sv.getBoundingClientRect(),dy=(b.top+b.bottom)/2-(s.top+s.bottom)/2;lock(sv,{'translate':(innerWidth>=1681?-14:0)+'px '+dy.toFixed(1)+'px'});}
+
+function run(){try{ovFit();}catch(e){}try{psvFit();}catch(e){}try{ctx();}catch(e){}try{flows();}catch(e){}}
+run();
+var lw=innerWidth,tm,tn;
+addEventListener('resize',function(){if(innerWidth===lw)return;lw=innerWidth;clearTimeout(tm);tm=setTimeout(run,120);clearTimeout(tn);tn=setTimeout(nextp,1600);});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){run();setTimeout(nextp,1200);});
+addEventListener('load',function(){run();setTimeout(nextp,1200);setTimeout(nextp,4000);});
+}catch(e){}})();
+</script>
 </body></html>
 
 <style id="m50-ev">
@@ -3267,7 +3383,7 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){set
 }catch(e){}})();
 </script>
 <script id="d98-ev-wide">
-/* wide screens (1681px and up): the 01 box keeps even room above the icons and below the labels; the hero tags break after Wireframes, so User Flows opens the second row */
+/* wide screens (1681px and up): the 01 box keeps even room above the icons and below the labels; the hero tags break after Wireframes, so User Flows opens the second row; the pink box one and a half times its old distance below the tags */
 (function(){try{
 function tasks(){var u=document.querySelector('.sec.ctx .tasks');if(!u)return;if(u._d98){u.style.setProperty('padding-top',u._d98[0],'important');u.style.setProperty('padding-bottom',u._d98[1],'important');u._d98=null;}
  if(innerWidth<1681)return;var R=u.getBoundingClientRect(),cs=getComputedStyle(u),pt=parseFloat(cs.paddingTop),pb=parseFloat(cs.paddingBottom),it=1e9,lb=-1e9;
@@ -3283,7 +3399,7 @@ function gap(){var c=document.querySelector('.hero .cover-wrap');var t=document.
  if(c._d98!=null){if(c._d98)c.style.setProperty('margin-top',c._d98[0],c._d98[1]);else c.style.removeProperty('margin-top');c._d98=null;}
  if(innerWidth<1681)return;var lb=-1e9;[].forEach.call(t.children,function(s){if(s.getClientRects().length&&s.offsetHeight)lb=Math.max(lb,s.getBoundingClientRect().bottom);});
  var g=c.getBoundingClientRect().top-lb;if(!(g>10&&g<200))return;c._d98=c.style.getPropertyValue('margin-top')?[c.style.getPropertyValue('margin-top'),c.style.getPropertyPriority('margin-top')]:'';
- var T=2*g;for(var k=0;k<4;k++){var now=c.getBoundingClientRect().top-lb;if(Math.abs(now-T)<1)break;c.style.setProperty('margin-top',((parseFloat(getComputedStyle(c).marginTop)||0)+T-now).toFixed(1)+'px','important');}}
+ var T=1.5*g;for(var k=0;k<4;k++){var now=c.getBoundingClientRect().top-lb;if(Math.abs(now-T)<1)break;c.style.setProperty('margin-top',((parseFloat(getComputedStyle(c).marginTop)||0)+T-now).toFixed(1)+'px','important');}}
 function run(){tags();gap();}
 var tm;addEventListener('resize',function(){clearTimeout(tm);tm=setTimeout(run,1500);});
 addEventListener('load',function(){setTimeout(run,1600);setTimeout(run,4600);});
