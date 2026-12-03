@@ -1635,6 +1635,12 @@ addEventListener('resize',function(){if(!busy)setTimeout(sync,0);});addEventList
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){setTimeout(sync,0);});
 }catch(e){}})();
 </script>
+<style id="r4-margins">
+/* below 1400px: the side margins shrink smoothly, from 17.8% at 1400px to 9% at 1236px and narrower – the same on every page */
+@media (min-width:1001px) and (max-width:1399.98px){
+  html body main{padding-left:max(9vw,calc(84.12vw - 928.5px))!important;padding-right:max(9vw,calc(84.12vw - 928.5px))!important}
+}
+</style>
 </body></html>
 
 <style id="d97-home">

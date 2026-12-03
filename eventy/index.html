@@ -2255,6 +2255,30 @@ __r2a.add(function(A){var w=innerWidth;if(w<=768||w>=1800)return;
  qa('.comp .cc .lt').forEach(function(e){if(!e.getClientRects().length)return;A.css(e,{'letter-spacing':'.045em'});var C=alts(e).sort(function(a,b){return b.length-a.length;});for(var k=0;k<C.length;k++){A.html(e,A.esc(C[k]));if(nl(e)<=2)break;}});
 });})();
 </script>
+<script id="r4-lib">
+/* round 4: choose a wording and its exact line breaks so every line ends where it should – no line ends on "and"/"the"…,
+   no lone word on the last line, a new sentence always starts on a new line – then set those lines as they are */
+(function(){var WEAK=/^(and|or|the|a|an|to|of|for|with|in|on|at|by|as|&|so|but|is|are|from|into|than|their|your|its|our|my)$/i;
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+function measurer(el){var p=document.createElement('span');p.style.cssText='position:absolute;visibility:hidden;white-space:pre;left:0;top:0;font:inherit;letter-spacing:inherit;word-spacing:inherit;text-transform:inherit;font-feature-settings:inherit';
+ el.appendChild(p);var c={};function m(s){if(c[s]==null){p.textContent=s;c[s]=p.getBoundingClientRect().width;}return c[s];}
+ var sp=m('x x')-2*m('x');return {w:m,sp:sp,done:function(){p.remove();}};}
+/* every way to cut the words of t into n lines that follows the rules */
+function splits(words,n){var out=[];(function rec(i,k,acc){if(k===1){out.push(acc.concat([[i,words.length]]));return;}for(var j=i+1;j<=words.length-(k-1);j++)rec(j,k-1,acc.concat([[i,j]]));})(0,n,[]);return out;}
+function okLines(words,cut){for(var i=0;i<cut.length;i++){var a=cut[i][0],b=cut[i][1];
+  if(i<cut.length-1&&WEAK.test(words[b-1].replace(/[.,;:!?”"’]+$/,'')))return false;
+  for(var j=a;j<b-1;j++)if(/[.!?][”"’]?$/.test(words[j])&&!/^(e\.g\.|i\.e\.)$/i.test(words[j]))return false;}
+ var L=cut[cut.length-1];return cut.length<2||L[1]-L[0]>=2;}
+/* el: the element to fill; C: wordings; o.n: lines (number or list); o.score(widths) → number, lower is better, Infinity to refuse */
+function fit(el,C,o){el._r4=null;var M=measurer(el),best=null,ns=[].concat(o.n);
+ C.forEach(function(t){var words=t.split(/\s+/),ww=words.map(M.w);ns.forEach(function(n){if(words.length<n)return;splits(words,n).forEach(function(cut){if(!okLines(words,cut))return;
+  var W=cut.map(function(c){var s=0;for(var i=c[0];i<c[1];i++)s+=ww[i];return s+(c[1]-c[0]-1)*M.sp;});var sc=o.score(W,n,t);if(!(sc<Infinity))return;if(!best||sc<best.sc)best={sc:sc,lines:cut.map(function(c){return words.slice(c[0],c[1]).join(' ');}),W:W};});});});
+ M.done();if(!best)return null;el.style.whiteSpace='nowrap';el.innerHTML=best.lines.map(esc).join('<br>');el._r4=best;return best;}
+window.__r4fit=fit;window.__r4weak=WEAK;
+window.__r4X=function(){var out=[''];[].forEach.call(arguments,function(p){var al=Array.isArray(p)?p:[p],n=[];out.forEach(function(o){al.forEach(function(x){n.push(o+x);});});out=n;});return out;};
+window.__r4tw=function(el){var r=document.createRange();r.selectNodeContents(el);return r.getBoundingClientRect().width;};
+})();
+</script>
 <style id="r3-ev">
 /* Eventy, round 3 – laptop and wider (1001px and up) */
 .r3ov,.r3psv,.r3df{display:none}
@@ -2378,7 +2402,19 @@ var PQ=[["“I want one place to see who’s coming and what every single guest 
  ["“If it takes more than a few taps, I’ll simply ask my grandkids to do it for me.”","“If it takes more than a few taps, I’ll just ask one of my grandkids to do it.”","“If it takes more than a few taps, I’ll ask my grandkids to do it.”","“More than a few taps, and I’ll ask my grandkids to do it.”","“More than a few taps, and I ask my grandkids.”","“Too many taps, and I’ll ask my grandkids.”","“More than a few taps, and I’ll ask my grandkids.”","“A few taps too many, and I ask my grandkids.”"],
  ["“Last-minute changes to the guest list cost me time, money and a lot of stress.”","“Last-minute changes to the guest list cost me time, money and stress.”","“Late changes to the guest list cost me time, money and stress.”","“Late guest changes cost me time, money and a lot of stress.”","“Late guest changes cost me time, money and stress.”","“Late changes cost me time, money and stress.”","“Last-minute guest changes cost me time, money and stress.”","“Late changes to the list cost me time, money and stress.”"]];
 var PV=[];qa('.pcs .pc').forEach(function(pc,i){var p=q('.pc-q',pc);if(!p||!PQ[i])return;var d=cloneAfter(p,'r3pq');PV.push({el:d,src:p,C:PQ[i]});});
-function personas(){if(!WIDE()||!PV.length)return;PV.forEach(function(x){var c=getComputedStyle(x.src);var fs=innerWidth>=1600?31:(innerWidth>=1400?25:24);x.el.style.fontSize=fs+'px';x.el.style.lineHeight='1.35';});fitSet(PV,3,[.04,.035,.03,.025,.02],.85);}
+function lrects(el){var a=[],w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),n;while(n=w.nextNode()){if(!n.data.trim())continue;var r=document.createRange();r.selectNodeContents(n);[].forEach.call(r.getClientRects(),function(x){if(x.width>1)a.push(x);});}return a.sort(function(x,y){return x.top-y.top;});}
+function lastBase(el){var L=lrects(el),m=met(el),x=L[L.length-1];return x.top+(x.height-(m.asc+m.des))/2+m.asc;}
+function firstCap(el){var L=lrects(el),m=met(el),x=L[0];return x.top+(x.height-(m.asc+m.des))/2+(m.asc-m.cap);}
+function capBase(el){var L=lrects(el),m=met(el),x=L[L.length-1];return x.top+(x.height-(m.asc+m.des))/2+m.asc;}
+window.__r4pc=function(){personas();};function personas(){if(!PV.length)return;var F=window.__r4fit;PV.forEach(function(x){unlock(x.el);unlock(x.el.parentElement);});if(!WIDE())return;
+ PV.forEach(function(x){var fs=innerWidth>=1600?31:(innerWidth>=1400?25:24);x.el.style.fontSize=fs+'px';x.el.style.lineHeight='1.35';x.el.style.letterSpacing='.03em';x.el.style.whiteSpace='';x.el.innerHTML='';
+  var A=x.el.clientWidth-2,r=F&&F(x.el,x.C,{n:3,score:function(W){if(W[0]>A||W[1]>A||W[2]>A)return Infinity;return (A-W[0])+(A-W[1])+Math.max(0,.72*A-W[2])*2+(A-W[2])*.15;}});
+  if(!r){x.el.style.whiteSpace='';fitSet([x],3,[.03,.025,.02],.8);}});
+ /* the quote starts twice as far below the name as before, and ends the same distance above the card's bottom */
+ var g0=0,T;PV.forEach(function(x){var nm=q('.pc-top',x.el.parentElement);if(nm)g0=Math.max(g0,firstCap(x.el)-capBase(nm));});T=Math.round(2*g0);
+ PV.forEach(function(x){var tp=q('.pc-top',x.el.parentElement),mb=tp?parseFloat(getComputedStyle(tp).marginBottom)||0:0;lock(x.el,{'margin-top':(T-g0+mb).toFixed(1)+'px'});});
+ var gb=1e9;PV.forEach(function(x){gb=Math.min(gb,x.el.parentElement.getBoundingClientRect().bottom-lastBase(x.el));});
+ PV.forEach(function(x){var pc=x.el.parentElement,pb=parseFloat(getComputedStyle(pc).paddingBottom)||0;lock(pc,{'padding-bottom':Math.max(8,pb+T-gb).toFixed(1)+'px'});});}
 
 /* ---------- 03 competitors: three long lines for every plus and minus ---------- */
 var CL=[["Imports guests quickly from Excel sheets or phone contacts.","Imports guests from Excel sheets or phone contacts.","Quick guest import from Excel or phone contacts.","Fast guest import from Excel or the phone.","Imports guests from Excel or phone.","Fast import from Excel or phone.","Excel and phone guest import.","Fast guest import from Excel or phone.","Quick import of guests from Excel."],
@@ -2387,9 +2423,19 @@ var CL=[["Imports guests quickly from Excel sheets or phone contacts.","Imports 
  ["Adding guests who are not on the original list is slow and frustrating.","Adding guests who are not on the list is slow and frustrating.","Adding unlisted guests is slow and frustrating.","It is slow to add guests who are not on the list.","Adding unlisted guests is slow.","Unlisted guests are slow to add.","Guests not on the list are slow to add."],
  ["Guests RSVP and send a money gift together, in a single step.","Guests RSVP and send a money gift in a single step.","Guests RSVP and send a money gift in one step.","RSVP plus a money gift, together in one step.","RSVP and a money gift in a single step.","RSVP and money gift in one step.","RSVP and gift in one step."],
  ["Rigid imports make guest details hard to edit after the upload.","Rigid imports make guest details hard to edit after upload.","Imported guest details are hard to edit after upload.","Imported guest details are hard to edit later.","Guest details from imports are hard to edit.","Imported guest info is hard to edit.","Guest details are hard to edit.","Imported guest details are hard to edit."]];
+CL=[U(CL[0],["Imports guests fast from Excel or the phone.","Guests import fast from Excel or phone contacts."],X(["Imports guests","Fast guest import","Quick guest import","Imports the guest list","Guest lists come in"],[""," quickly"],[" from Excel"," from Excel sheets"," from an Excel sheet"],[" or phone contacts."," or the phone's contacts."," or from phone contacts."," or from the phone."])),
+ U(CL[1],["Busy screens bury the most important info.","Cluttered screens hide the key details.","Busy screens hide what matters most."],X(["An overloaded interface","A crowded interface","A cluttered interface","The overloaded interface"],[" buries"," hides"],[" the most important information."," the key information."," what matters most."," the important details."," the details that matter."]),X(["Busy, cluttered screens","Overloaded screens","Crowded screens"],[" bury"," hide"],[" the most important information."," the key information."," what matters most."," the important details."])),
+ U(CL[2],X(["A live event page","A live event website","A live page for the event"],[" that stays up to date"," that is always up to date"," that stays updated"," that is always current"," kept up to date"],[" for every guest."," for all guests."," for each guest."," for every single guest."])),
+ U(CL[3],["Adding unlisted guests is slow and tiring.","Unlisted guests are slow and tiring to add.","Adding guests off the list takes time."],X(["Adding guests"],[" who are not"," who aren't"," not"],[" on the list"," on the original list"," on the guest list"],[" is slow."," is slow and frustrating."," takes time."," is slow and tiring."," is a slow, frustrating task."])),
+ U(CL[4],X(["Guests RSVP","Guests confirm","Guests reply"],[" and send"," and give"],[" a money gift"," a cash gift"],[" in one step."," in a single step."," together, in one step."," at the same time."," in the same step."]),["Guests RSVP and send a gift in one step.","Guests RSVP and give a gift at once.","RSVP and a money gift, sent in one step."]),
+ U(CL[5],["Imported guest details are hard to edit later.","Guest details are hard to edit after import."],X(["Rigid imports make","Strict imports make","Rigid uploads make"],[" guest details"," guest info"," the guest details"],[" hard to edit"," hard to change"," hard to fix"],[" after upload."," after the upload."," later on."," once uploaded."," afterwards."]))];
 var CV=[];qa('.comp .cc .lt').forEach(function(l,i){if(!CL[i])return;var d=cloneAfter(l,'r3lt','span');CV.push({el:d,src:l,C:CL[i]});});
 function competitors(){qa('.comp .cc .li').forEach(function(li){if(WIDE())lock(li,{'translate':'none'});else unlock(li);});if(!WIDE()||!CV.length)return;CV.forEach(function(x){var c=getComputedStyle(x.src);x.el.style.fontSize=c.fontSize;x.el.style.lineHeight=c.lineHeight;});
- fitSet(CV,3,[.05,.045,.04,.035,.03,.025],.82);}
+ CV.forEach(function(x){x.el.style.whiteSpace='';x.el.style.letterSpacing='.035em';x.el.style.flex='1 1 0';x.el.style.minWidth='0';var A=x.el.clientWidth-1,F=window.__r4fit;
+  var r=F&&F(x.el,x.C,{n:3,score:function(W){if(W[0]>A||W[1]>A||W[2]>A)return Infinity;return (A-W[0])+(A-W[1])+Math.max(0,.7*A-W[2])*2+(A-W[2])*.15;}});
+  if(!r){x.el.style.whiteSpace='';fitSet([x],3,[.045,.04,.035,.03],.8);}});
+ /* twice the room between the plus and the minus */
+ qa('.comp .cc').forEach(function(cc){var li=qa('.li',cc);if(li.length<2)return;var a=q('.r3lt',li[0]),b=q('.r3lt',li[1]);if(!a||!b)return;lock(li[1],{'margin-top':'12px'});var v=firstCap(b)-lastBase(a);lock(li[1],{'margin-top':(12+v).toFixed(1)+'px'});});}
 
 
 /* ---------- 06 design system: H1 starts on the top line of the dark swatch and the icons; Caption ends on the bottom line of the yellow swatch and the icons ---------- */
@@ -2413,7 +2459,7 @@ function dsAlign(){var d=q('.ds1');if(!d)return;var ics=q('.ics',d),ty=q('.ty-sc
  var mt2=parseFloat(getComputedStyle(ty).marginTop)||0;lock(ty,{'margin-top':(mt2+A-capTop(h1)).toFixed(2)+'px'});}
 /* the design system fills in every time it comes into view */
 (function(){var d=q('.ds1');if(!d||!('IntersectionObserver' in window))return;var seen=false;
- new IntersectionObserver(function(es){es.forEach(function(e){if(innerWidth<1001)return;if(e.isIntersecting&&e.intersectionRatio>.15){if(!seen){seen=true;d.classList.remove('in');void d.offsetWidth;d.classList.add('in');}}else if(!e.isIntersecting){seen=false;}});},{threshold:[0,.15]}).observe(d);})();
+ new IntersectionObserver(function(es){es.forEach(function(e){if(innerWidth<1001)return;if(e.isIntersecting&&e.intersectionRatio>.15){if(!seen){seen=true;try{dsAlign();}catch(x){}d.classList.remove('in');void d.offsetWidth;d.classList.add('in');}}else if(!e.isIntersecting){seen=false;}});},{threshold:[0,.15]}).observe(d);})();
 
 /* ---------- 01: "One suite, many services." and its bold line – airier, a touch lighter ---------- */
 /* these and the flow texts are already held by the page's own style keeper (__r2a), so they are set through it */
@@ -2436,32 +2482,48 @@ function cleanBreaks(L){for(var i=0;i<L.length-1;i++){if(WEAK.test(L[i].w[L[i].w
 window.__r3wl=wordLines;window.__r3cb=cleanBreaks;
 
 /* ---------- 07: the flow texts – one wording each, two even lines as long as the longest flow title, the same airy type in every flow ---------- */
-var FC=[["Every invitation and reminder is sent automatically, on time.","Invites and reminders are sent automatically, on time.","Invites and reminders go out automatically, on time.","Every invite and reminder goes out on its own, on time.","Invites and reminders go out automatically.","Invites and reminders go out on time.","Reminders go out on their own, on time.","Invites and reminders send themselves.","Reminders go out by themselves."],
- ["Guests choose their dish and book a shuttle seat in one go.","Guests choose their dish and book a shuttle seat.","Guests pick a dish and book a shuttle seat in one go.","Guests pick a dish and book a shuttle seat.","Guests pick a dish and reserve a shuttle seat.","Guests choose a dish and a shuttle seat.","Guests pick a dish and a shuttle seat.","Guests choose meals and shuttle seats.","Guests pick meals and shuttle seats."],
- ["Upload the entire guest list at once, or add guests by hand.","Upload the whole guest list, or add guests by hand.","Upload the guest list or add any guest by hand.","Upload the guest list, or add guests by hand.","Upload a list, or add each guest by hand.","Upload a list or add guests by hand.","Upload a list, or add guests one by one.","Upload a list or add each guest."],
- ["Event details are entered in an experiential, guided flow.","Event details are entered in a guided, playful flow.","Event details, entered in a guided, playful flow.","Event details, entered in a guided, fun flow.","Details are entered in a guided, fun flow.","Details entered in a guided, fun flow.","Details go in step by step, playfully.","Event details, step by step, with fun."],
- ["Every gift and blessing in one view, ready for a quick reply.","Every gift and blessing in one view, reply fast.","All gifts and blessings in one view, reply fast.","Every gift and blessing, in one clear view.","All gifts and blessings in one clear view.","All gifts and blessings in one view.","Gifts and blessings, all in one view.","Every gift and blessing, in one view.","Gifts and blessings in a single view."]];
+var FC=[U(["Invites and reminders go out automatically.","Reminders go out by themselves.","Invites and reminders send themselves.","Every invite and reminder goes out on its own, on time."],
+  X(["Invites and reminders","Invitations and reminders","All invites and reminders","Reminders and invites","Reminders"],[" go out"," are sent"],[" automatically"," on their own"," by themselves"," on time"],[".",", on time.",", right on time."]),
+  X(["Every invite and reminder","Each reminder","Every reminder"],[" goes out"," is sent"],[" automatically"," on its own"," by itself"," on time"],[".",", on time.",", right on time."])),
+ U(["Guests choose their dish and book a shuttle seat."],
+  X(["Guests"],[" pick"," choose"," select"],[" a dish"," their dish"," a meal"," their meal"],[" and book"," and reserve"," and save"],[" a shuttle seat"," a seat on the shuttle"," their shuttle seat"," a shuttle ride"],["."," in one go."," in one step."," in one flow."]),
+  X(["Guests"],[" pick"," choose"],[" a dish"," their dish"," a meal"],[" and a shuttle seat"," and a seat on the shuttle"," and a ride"],["."," in one go."," in one step."]),
+  X(["Each guest","Every guest"],[" picks"," chooses"],[" a dish"," their dish"," a meal"],[" and books"," and reserves"],[" a shuttle seat"," a seat on the shuttle"],["."," in one go."])),
+ U(["Upload the guest list, or add guests by hand."],
+  X(["Upload","Import"],[" the guest list"," a guest list"," the whole guest list"," the full list"," a list"," the whole list"],[""," at once"," in one go"],[", or add"],[" guests"," each guest"," any guest"," single guests"," more guests"],[" by hand."," manually."," one by one."]),
+  X(["Upload","Import"],[" the guest list"," a list"," the whole list"],[" at once"," in one go",""],[", or type guests in by hand.",", or type them in.",", or add by hand."])),
+ U(["Event details, entered in a guided, fun flow."],
+  X(["Event details","Details","All event details","Your event details"],[" are entered"," go in"," are filled in"," are added"],[" in a guided, fun flow"," in a guided, playful flow"," in a fun, guided flow"," through a guided flow"," step by step"],[".",", at your own pace."]),
+  X(["Event details","Your event details","All the details"],[" go in step by step"," are entered step by step"," are filled in step by step"],[", at your own pace.",", in a fun flow.",", playfully."]),
+  X(["Enter","Fill in","Add"],[" event details"," the event details"," your event details"],[" in a guided, fun flow"," in a fun, guided flow"," step by step"],[".",", at your own pace."])),
+ U(["All gifts and blessings in one view, reply fast."],
+  X(["All gifts and blessings","Every gift and blessing","Gifts and blessings","All the gifts and blessings"],[" in one view"," in one clear view"," in a single view"," on one screen"," on a single screen"],["."," to reply fast.",", reply fast.",", ready to answer.",", easy to answer.",", with quick replies."]),
+  X(["See every gift and blessing","See all gifts and blessings"],[" in one view"," on one screen"],[", and reply fast.",", then reply fast.","."]))];
+
+FC=FC.map(function(L){return L.filter(function(s){var w=s.toLowerCase().replace(/[.,]/g,'').split(' '),seen={};for(var i=0;i<w.length-1;i++){var k=w[i]+' '+w[i+1];if(seen[k])return false;seen[k]=1;}return true;});});
+FC[2]=U(FC[2],X(["Upload","Import"],[" a list"," the list"," your list"," a full list"],[", or add"],[" guests."," by hand."," one by one."," each guest."," guests one by one."]),["Upload a list, or add guests.","Add guests by hand, or upload a list.","Import a list, or add guests by hand."]);
+FC[0]=U(FC[0],["Reminders go out right on schedule.","Invites go out right on schedule.","Invites and reminders go out right on schedule.","Every reminder goes out right on schedule.","Reminders go out on schedule, by themselves.","Reminders go out on time.","Reminders send themselves.","Invites go out on their own.","Invites and reminders, sent on time.","Reminders go out automatically."]);
 var FL=[];qa('.decs .dc').forEach(function(dc,i){var t=q(':scope > div:not(.frame)',dc),f=q(':scope > .frame',dc),p=t&&q('p',t);if(!p||!f)return;var d=document.createElement('div');d.className='r3fp';d.textContent=FC[i]?FC[i][0]:p.textContent;p.parentNode.insertBefore(d,p.nextSibling);FL.push({dc:dc,t:t,f:f,p:p,d:d,h:q('h3',t),sm:q('small',t),bt:q('.r3try',t),C:FC[i]||[p.textContent]});});
-function flowsFit(){if(!WIDE()||!FL.length)return;var w=innerWidth;
- /* room between the text and its tablet: about twice what it was */
- var G=w>=1600?60:56;
- FL.forEach(function(x){x.t.style.paddingLeft='';x.t.style.paddingRight='';x.d.style.maxWidth='';});
- var T=0;FL.forEach(function(x){var r=document.createRange();r.selectNodeContents(x.h);T=Math.max(T,r.getBoundingClientRect().width);});
- FL.forEach(function(x){var tr=x.t.getBoundingClientRect(),fr=x.f.getBoundingClientRect(),right=tr.left>fr.left;x.side=right;if(x.bt)x.bt.classList.toggle('r3l',right);
-  if(right){var hr=document.createRange();hr.selectNodeContents(x.h);var need=Math.max(hr.getBoundingClientRect().width,x.bt?x.bt.getBoundingClientRect().width:0)+4;var pad=Math.max(0,Math.min(fr.right+G-tr.left,tr.width-need));x.t.style.paddingLeft=pad.toFixed(0)+'px';}
-  var avail=(right?tr.right:fr.left-G)-(right?tr.left+(parseFloat(x.t.style.paddingLeft)||0):tr.left);x.avail=avail;});
- var Tw=Math.min(T,Math.min.apply(null,FL.map(function(x){return x.avail;})));
- FL.forEach(function(x){x.d.style.maxWidth=Math.ceil(Tw+4)+'px';});
- /* the airiest spacing at which every flow has a two-line wording of even, full lines with clean breaks */
- var LS=[.075,.07,.065,.06,.055,.05,.045],best=null;for(var j=0;j<LS.length;j++){var all=true,pick=[];
-  FL.forEach(function(x){x.d.style.letterSpacing=LS[j]+'em';var bt=null;
-   x.C.forEach(function(c){x.d.textContent=c;var L=wordLines(x.d);if(L.length!==2||!cleanBreaks(L))return;var a=L[0].r-L[0].l,b=L[1].r-L[1].l,mx=Math.max(a,b),mn=Math.min(a,b),sc=mn/Tw*.6+mn/mx*.4+c.length*.0004;if(!bt||sc>bt.sc)bt={c:c,sc:sc};});
-   pick.push(bt);if(!bt||bt.sc<.82)all=false;});
-  var tot=pick.reduce(function(a,b){return a+(b?b.sc:-5);},0);if(!best||tot>best.tot)best={tot:tot,j:j,pick:pick};
-  if(all){break;}}
- if(best){FL.forEach(function(x,i){x.d.style.letterSpacing=LS[best.j]+'em';x.d.textContent=best.pick[i]?best.pick[i].c:x.C[x.C.length-1];});}
+function flowsFit(){if(!FL.length)return;var w=innerWidth,F=window.__r4fit,X4=window.__r4X;
+ FL.forEach(function(x){unlock(x.f);unlock(x.t);x.t.style.paddingLeft='';x.d.style.maxWidth='none';});
+ if(!WIDE()||!F)return;
+ /* the same calm spacing in every flow; the wording, not the spacing, makes each line end where its title ends */
+ FL.forEach(function(x){x.d.style.letterSpacing='.06em';x.d.style.textWrap='nowrap';var hr=document.createRange();hr.selectNodeContents(x.h);var T=hr.getBoundingClientRect().width;x.T=T;
+  F(x.d,x.C,{n:2,score:function(W){var a=W[0],b=W[1],s=Math.abs(a-T)*1.2+Math.max(0,T-b)*.55+Math.max(0,b-T)*.8;
+   if(a>T+10)s+=(a-T-10)*6;if(b>T+10)s+=(b-T-10)*6;if(a<T-12)s+=(T-12-a)*3;if(b<.84*T)s+=(.84*T-b)*3;return s;}});});
  /* the button: four title-to-text gaps below the text */
- FL.forEach(function(x){if(!x.bt||!x.h)return;var g=x.d.getBoundingClientRect().top-x.h.getBoundingClientRect().bottom;x.bt.style.marginTop=Math.round(4*Math.max(8,g))+'px';});}
+ FL.forEach(function(x){if(!x.bt||!x.h)return;var g=x.d.getBoundingClientRect().top-x.h.getBoundingClientRect().bottom;x.bt.style.marginTop=Math.round(4*Math.max(8,g))+'px';});
+ /* one gap between text and tablet for every flow on the right, one for every flow on the left */
+ var st=q('#story'),sr=st.getBoundingClientRect(),cs=getComputedStyle(st),m=parseFloat(cs.paddingLeft)||0,cL=sr.left+m,cR=sr.right-(parseFloat(cs.paddingRight)||0),G=w>=1600?92:88;
+ FL.forEach(function(x){var fr=x.f.getBoundingClientRect(),tr=x.t.getBoundingClientRect(),right=tr.left>fr.left;x.side=right;if(x.bt)x.bt.classList.toggle('r3l',right);
+  var bw=x.bt?x.bt.getBoundingClientRect().width:0;x.blk=Math.max(x.T,bw,(x.d._r4?Math.max.apply(null,x.d._r4.W):0))+2;x.fr=fr;x.tr=tr;});
+ var bL=0,bR=0;FL.forEach(function(x){if(x.side)bR=Math.max(bR,x.blk);else bL=Math.max(bL,x.blk);});
+ var FW=1e9;FL.forEach(function(x){var fl0=x.fr.left,fw0=x.fr.width;
+  if(x.side){x.fR=Math.min(fl0+fw0,cR-bR-G);FW=Math.min(FW,x.fR-Math.max(cL-.5*m,x.fR-fw0));}
+  else{x.nl=cL+bL+G;FW=Math.min(FW,fw0,cR+.5*m-x.nl);}});
+ FL.forEach(function(x){var gs=x.fr.left-(parseFloat(getComputedStyle(x.f).marginLeft)||0),nl=x.side?x.fR-FW:x.nl;
+  lock(x.f,{'margin-left':(nl-gs).toFixed(1)+'px','width':FW.toFixed(1)+'px','max-width':'none'});
+  if(x.side){var tml=parseFloat(getComputedStyle(x.t).marginLeft)||0,cl0=x.tr.left-tml;lock(x.t,{'margin-left':(x.fR+G-cl0).toFixed(1)+'px','padding-left':'0px'});}});}
 
 /* 07 labels and titles: a touch airier (through the page's style keeper) */
 function flows(){if(!WIDE())return;FL.forEach(function(x){var em=function(e){var c=getComputedStyle(e);return (parseFloat(c.letterSpacing)||0)/parseFloat(c.fontSize);};
@@ -2491,9 +2553,16 @@ run();
 var lw=innerWidth,tm,tn;
 addEventListener('resize',function(){if(innerWidth===lw)return;lw=innerWidth;clearTimeout(tm);tm=setTimeout(run,120);clearTimeout(tn);tn=setTimeout(function(){nextp();dsAlign();},300);});
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){run();setTimeout(nextp,1200);});
-addEventListener('load',function(){run();setTimeout(nextp,1200);setTimeout(nextp,4000);setTimeout(dsAlign,1500);setTimeout(dsAlign,3600);});
+if(document.fonts&&document.fonts.addEventListener)document.fonts.addEventListener('loadingdone',function(){setTimeout(function(){try{dsAlign();personas();competitors();flowsFit();}catch(e){}},60);});
+addEventListener('load',function(){run();setTimeout(nextp,1200);setTimeout(nextp,4000);setTimeout(dsAlign,1500);setTimeout(dsAlign,3600);setTimeout(function(){try{competitors();personas();}catch(e){}},1500);setTimeout(function(){try{competitors();personas();}catch(e){}},3600);});
 }catch(e){}})();
 </script>
+<style id="r4-margins">
+/* below 1400px: the side margins shrink smoothly, from 17.8% at 1400px to 9% at 1236px and narrower – the same on every page */
+@media (min-width:1001px) and (max-width:1399.98px){
+  html body .wrap{padding-left:max(9vw,calc(84.12vw - 928.5px))!important;padding-right:max(9vw,calc(84.12vw - 928.5px))!important}
+}
+</style>
 </body></html>
 
 <style id="m50-ev">
