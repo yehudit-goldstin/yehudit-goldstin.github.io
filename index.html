@@ -1587,6 +1587,32 @@ addEventListener('resize',function(){sch();});addEventListener('load',function()
   html:root body .about .ab-body,html:root body .about .ab-em{letter-spacing:.05em!important}
 }
 </style>
+<style id="r3-laptop">
+@media (min-width:1001px){
+  /* About: the same four lines, each about as long as "Productive, efficient, quality-driven." */
+  html:root body .about .ab-body{max-width:20em!important}
+}
+@media (min-width:1536px){
+  /* wide screens: the bold line runs longer here, so the four lines do too */
+  html:root body .about .ab-body{max-width:27em!important}
+}
+</style>
+<script id="r3-laptop-js">
+/* from 1001px: the four About lines run about as long as the first bold line under them */
+(function(){try{
+var b=document.querySelector('.about .ab-body'),e=document.querySelector('.about .ab-em');if(!b||!e)return;
+function firstW(el){var h=el.querySelector('.text-desktop')||el,r=document.createRange();r.selectNodeContents(h);
+ var q=[].filter.call(r.getClientRects(),function(x){return x.width>1;});if(!q.length)return 0;var t=q[0].top,L=1e9,R=0;
+ q.forEach(function(x){if(Math.abs(x.top-t)<4){L=Math.min(L,x.left);R=Math.max(R,x.right);}});return R-L;}
+var busy=false;
+function sync(){if(busy)return;
+ if(innerWidth<1001){if(b.style.getPropertyValue('max-width')){b.style.removeProperty('max-width');busy=true;try{dispatchEvent(new Event('resize'));}catch(x){}busy=false;}return;}
+ var w=firstW(e);if(w<200)return;var v=Math.ceil(Math.max(w+8,20*parseFloat(getComputedStyle(b).fontSize)))+'px';if(b.style.getPropertyValue('max-width')===v)return;
+ b.style.setProperty('max-width',v,'important');busy=true;try{dispatchEvent(new Event('resize'));}catch(x){}busy=false;}
+addEventListener('resize',function(){if(!busy)setTimeout(sync,0);});addEventListener('load',function(){setTimeout(sync,0);});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){setTimeout(sync,0);});
+}catch(e){}})();
+</script>
 </body></html>
 
 <style id="d97-home">
