@@ -6,14 +6,14 @@ window.setTimeout=function(fn,ms){if(inR&&typeof ms==='number'&&ms>60){arguments
    the same layout and line breaks, centred. Width checks in the page's scripts see 1728, and vw sizes stop growing past it. */
 (function(){try{var d=document.documentElement,CAP=1728;
 var dI=Object.getOwnPropertyDescriptor(window,'innerWidth')||Object.getOwnPropertyDescriptor(Window.prototype,'innerWidth');
-var realW=function(){return dI&&dI.get?dI.get.call(window):window.innerWidth;};window.__r3realW=realW;
+var realW=function(){return dI&&dI.get?dI.get.call(window):window.innerWidth;};window.__r3realW=realW;window.__bw=function(){var r=realW();return r>CAP?CAP:(r>=1600?1599:r);};
 function on(){return realW()>CAP;}
 function apply(){if(on()){d.classList.add('r3cap');d.style.setProperty('--vw1',(CAP/100)+'px');}else{d.classList.remove('r3cap');d.style.removeProperty('--vw1');}}
 apply();addEventListener('resize',apply,true);
 if(dI&&dI.get)Object.defineProperty(window,'innerWidth',{configurable:true,get:function(){var w=realW();return w>CAP?CAP:w;}});
 try{var dC=Object.getOwnPropertyDescriptor(Element.prototype,'clientWidth');Object.defineProperty(d,'clientWidth',{configurable:true,get:function(){var w=dC.get.call(d);return on()?Math.min(w,CAP):w;}});}catch(e){}
-var mm=window.matchMedia;window.matchMedia=function(q){if(on()&&typeof q==='string'){q=q.replace(/\((min|max)-width:\s*([\d.]+)px\)/g,function(m,k,n){n=+n;if(k==='min')return n<=CAP?'(min-width:0px)':'(min-width:99999px)';return n>=CAP?'(min-width:0px)':'(max-width:0px)';});}return mm.call(window,q);};
-}catch(e){}})();</script><style id="r3-cap-css">
+var mm=window.matchMedia;window.matchMedia=function(q){if(on()&&typeof q==='string'){q=q.replace(/\((min|max)-width:\s*([\d.]+)px\)/g,function(m,k,n){n=+n;if(k==='min')return n<=CAP+1?'(min-width:0px)':'(min-width:99999px)';return n>CAP?'(min-width:0px)':'(max-width:0px)';});}return mm.call(window,q);};
+}catch(e){}})();</script><script>window.__bw=window.__bw||function(){var w=innerWidth;return w>1728?1728:(w>=1600?1599:w);};</script><style id="r3-cap-css">
 :root{--vw1:1vw}
 /* wider than 1728px: the page is laid out at 1728px and centred; fixed bars line up with it */
 @media (min-width:1729px){
@@ -411,7 +411,7 @@ html body #story .sec h2 + .body{font-size:19.5px}#story .body.one{white-space:n
 @media (min-width:861px){.hero-vis{--w:318px}.hero-vis .ph{width:var(--w)}.hero-vis .ph{top:10px}.hero-vis .stk{margin-top:10px}}
 
 /* wide screens: larger running text, same line breaks */
-@media (min-width:1600px){
+@media (min-width:1729px){
 html body .idea p{font-size:22px;max-width:702px}
 html body #story .sec h2 + .body,html body #story .sec .body{font-size:21.5px}
 html body .summary:not(.diffc) .sc p,html body .diffc .sc p{font-size:19.5px}
@@ -753,7 +753,7 @@ html body .contact p{font-size:21px}
 <footer>Designed &amp; built by Yehudit Goldstin 2026</footer>
 <script>(function(){try{var BP=1600,els=[].slice.call(document.querySelectorAll('[data-fit]'));els.forEach(function(e){e._o=e.innerHTML;e._a=e.getAttribute('data-fit').split('||');});
 function lines(e){var tw=document.createTreeWalker(e,NodeFilter.SHOW_TEXT),n,R=[];while(n=tw.nextNode()){if(!n.data.trim())continue;var r=document.createRange();r.selectNodeContents(n);var cr=r.getClientRects();for(var i=0;i<cr.length;i++)if(cr[i].width>1)R.push(cr[i]);}R.sort(function(a,b){return a.top-b.top});var c=0,t=-1e9;R.forEach(function(x){if(x.top>t+x.height*.5){c++;t=x.top}});return c;}
-var busy=false;function run(){if(busy)return;busy=true;els.forEach(function(e){if((e._fit===95&&innerWidth>=BP)||(e._fit===96&&innerWidth<BP))return;if(!e.offsetParent&&getComputedStyle(e).position!=='fixed')return;var N=+e.getAttribute('data-ln'),pick=e._o;if(innerWidth<BP){var c=[e._o].concat(e._a),best=null,bd=1e9;for(var i=0;i<c.length;i++){e.innerHTML=c[i];var L=lines(e);if(L===N){best=c[i];break;}var d=(L>N?100:0)+Math.abs(L-N);if(d<bd){bd=d;best=c[i];}}pick=best;}if(e.innerHTML!==pick)e.innerHTML=pick;});busy=false;}
+var busy=false;function run(){if(busy)return;busy=true;els.forEach(function(e){if((e._fit===95&&__bw()>=BP)||(e._fit===96&&__bw()<BP))return;if(!e.offsetParent&&getComputedStyle(e).position!=='fixed')return;var N=+e.getAttribute('data-ln'),pick=e._o;if(__bw()<BP){var c=[e._o].concat(e._a),best=null,bd=1e9;for(var i=0;i<c.length;i++){e.innerHTML=c[i];var L=lines(e);if(L===N){best=c[i];break;}var d=(L>N?100:0)+Math.abs(L-N);if(d<bd){bd=d;best=c[i];}}pick=best;}if(e.innerHTML!==pick)e.innerHTML=pick;});busy=false;}
 run();addEventListener('resize',run,true);function late(){run();busy=true;try{dispatchEvent(new Event('resize'))}catch(x){}busy=false;}if(document.fonts&&document.fonts.ready)document.fonts.ready.then(late);addEventListener('load',late);}catch(e){}})();</script>
 
 <script>
@@ -1081,7 +1081,7 @@ fit();addEventListener('resize',fit);addEventListener('load',fit);
 if(document.fonts){if(document.fonts.ready)document.fonts.ready.then(fit);if(document.fonts.addEventListener)document.fonts.addEventListener('loadingdone',fit)}
 }catch(e){}})();</script>
 <style id="gi1600">
-@media (min-width:1600px){
+@media (min-width:1729px){
   html body .hero .lede{font-size:23px!important;line-height:1.85!important;letter-spacing:.03em!important;max-width:none!important}
   html body .hero .tags{zoom:1.115}
   html body .idea p,html body .sec p,html body .sec li,html body .summary p,html body .contact p,html body .uf-pl,html body .uf-dm,html body .pk-hd p{letter-spacing:.03em!important}
@@ -1108,37 +1108,37 @@ if(document.fonts){if(document.fonts.ready)document.fonts.ready.then(fit);if(doc
 <script id="gi1600js">
 (function(){
 function capTop(el){var c=getComputedStyle(el),fs=parseFloat(c.fontSize),lh=parseFloat(c.lineHeight)||fs*1.2;var cv=capTop.cv||(capTop.cv=document.createElement('canvas').getContext('2d'));cv.font=c.fontWeight+' '+fs+'px '+c.fontFamily;var m=cv.measureText('H'),asc=m.fontBoundingBoxAscent,des=m.fontBoundingBoxDescent,cap=m.actualBoundingBoxAscent;var r=el.getClientRects()[0]||el.getBoundingClientRect();return r.top+(lh-(asc+des))/2+(asc-cap);}
-function labs(){[].forEach.call(document.querySelectorAll('.lab'),function(l){l.style.removeProperty('translate');});if(innerWidth<1600)return;[].forEach.call(document.querySelectorAll('.lab'),function(l){var sc=l.closest('section,.idea');if(!sc)return;var h=sc.querySelector('h2');if(!h||h.offsetParent===null)return;var d=capTop(h)-capTop(l);if(Math.abs(d)<40)l.style.setProperty('translate','0 '+d.toFixed(2)+'px');});}
+function labs(){[].forEach.call(document.querySelectorAll('.lab'),function(l){l.style.removeProperty('translate');});if(__bw()<1600)return;[].forEach.call(document.querySelectorAll('.lab'),function(l){var sc=l.closest('section,.idea');if(!sc)return;var h=sc.querySelector('h2');if(!h||h.offsetParent===null)return;var d=capTop(h)-capTop(l);if(Math.abs(d)<40)l.style.setProperty('translate','0 '+d.toFixed(2)+'px');});}
 function box(el){var r=document.createRange();r.selectNodeContents(el);return r.getBoundingClientRect();}
 function nl(el){var s={},c=0,w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),n;while(n=w.nextNode()){if(!n.textContent.trim())continue;if(!n.parentElement.getClientRects().length)continue;var r=document.createRange();r.selectNodeContents(n);var q=r.getClientRects();for(var i=0;i<q.length;i++){if(q[i].width>1){var k=Math.round(q[i].top);if(!s[k]){s[k]=1;c++;}}}}return c;}
 function lines(el){var out=[],w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),n;while(n=w.nextNode()){if(!n.parentElement.getClientRects().length)continue;var t=n.textContent,re=/\S+/g,m;while(m=re.exec(t)){var r=document.createRange();r.setStart(n,m.index);r.setEnd(n,m.index+m[0].length);var q=r.getClientRects()[0];if(!q)continue;var top=Math.round(q.top);if(!out.length||Math.abs(out[out.length-1].top-top)>4)out.push({top:top,w:[]});out[out.length-1].w.push(m[0]);}}return out.map(function(o){return o.w.join(' ');});}
 function keepO(el){if(el._o==null)el._o=el.innerHTML;return el._o;}
 function restore(el){if(el._mod){el._mod=0;if(el._o!=null&&el.innerHTML!==el._o)el.innerHTML=el._o;}['font-size','letter-spacing','white-space','width','max-width'].forEach(function(p){el.style.removeProperty(p);});}
-function fitFs(el,T,alts){if(!el)return;keepO(el);restore(el);if(innerWidth<1600||!T)return;var base=parseFloat(getComputedStyle(el).fontSize);el.style.setProperty('white-space','nowrap','important');el.style.setProperty('width','max-content','important');el.style.setProperty('max-width','none','important');el.style.setProperty('letter-spacing','.03em','important');el._mod=1;var c=(alts&&alts.length)?alts:[el._o],pick=c.length-1;for(var i=0;i<c.length;i++){el.innerHTML=c[i];var b=box(el);if((T-b.left)/b.width>=.97){pick=i;break;}}el.innerHTML=c[pick];var fs=base;for(var k=0;k<3;k++){var b2=box(el);fs=fs*(T-b2.left)/b2.width;el.style.setProperty('font-size',fs.toFixed(3)+'px','important');}}
-function alt2(el,alts){if(!el)return;keepO(el);if(el._mod){el._mod=0;if(el.innerHTML!==el._o)el.innerHTML=el._o;}if(innerWidth<1600)return;el._mod=1;var best=null,bf=-1;for(var i=0;i<alts.length;i++){el.textContent=alts[i];var L=lines(el);if(L.length!==2)continue;var r=document.createRange();var b=box(el);best=best==null?i:best;break;}el.textContent=alts[best==null?alts.length-1:best];}
+function fitFs(el,T,alts){if(!el)return;keepO(el);restore(el);if(__bw()<1600||!T)return;var base=parseFloat(getComputedStyle(el).fontSize);el.style.setProperty('white-space','nowrap','important');el.style.setProperty('width','max-content','important');el.style.setProperty('max-width','none','important');el.style.setProperty('letter-spacing','.03em','important');el._mod=1;var c=(alts&&alts.length)?alts:[el._o],pick=c.length-1;for(var i=0;i<c.length;i++){el.innerHTML=c[i];var b=box(el);if((T-b.left)/b.width>=.97){pick=i;break;}}el.innerHTML=c[pick];var fs=base;for(var k=0;k<3;k++){var b2=box(el);fs=fs*(T-b2.left)/b2.width;el.style.setProperty('font-size',fs.toFixed(3)+'px','important');}}
+function alt2(el,alts){if(!el)return;keepO(el);if(el._mod){el._mod=0;if(el.innerHTML!==el._o)el.innerHTML=el._o;}if(__bw()<1600)return;el._mod=1;var best=null,bf=-1;for(var i=0;i<alts.length;i++){el.textContent=alts[i];var L=lines(el);if(L.length!==2)continue;var r=document.createRange();var b=box(el);best=best==null?i:best;break;}el.textContent=alts[best==null?alts.length-1:best];}
 var LEDE='A mobile app that finds the right gift<br>for anyone, bought together or alone.';
 var SCP=[["A fitting gift is guesswork, and group gifts are hard to run.","Finding a fitting gift is guesswork; group gifts are hard to run.","A fitting gift is guesswork; group gifts are hard to run.","Fitting gifts are guesswork; group gifts are hard to run."],["A joint group purchase, plus gift ideas from social networks.","A joint purchase, plus gift ideas from social networks.","Group purchase, plus gift ideas from social networks."],["Givers organize less, decide faster, and give a gift that fits.","Givers organize less, decide faster and give gifts that fit.","Less organizing, faster decisions, and a gift that fits."]];
 var TLP=[["No app let groups pick and pay for one gift.","No app let groups choose and pay for one gift.","No app let a group pick and pay for a gift."],["A rival added group gifts, so I rethought my flow.","A rival added group gifts; I rethought my flow.","A rival added group gifts, so I rethought it."],["Joint choice, shared card, large-group support.","Joint choice, shared card, big-group support.","Joint choice, shared card, large groups."]];
 function sameFs(el,PF,T,alts){if(!el)return;keepO(el);restore(el);if(!PF||!T)return;el._mod=1;el.style.setProperty('font-size',PF.toFixed(3)+'px','important');el.style.setProperty('white-space','nowrap','important');el.style.setProperty('width','max-content','important');el.style.setProperty('max-width','none','important');el.style.setProperty('letter-spacing','.03em','important');var c=(alts&&alts.length)?alts:[el._o];for(var i=0;i<c.length;i++){el.innerHTML=c[i];if(box(el).right<=T+.5)break;}}
 var BG=[["Mid-development, a competitor launched a group gift option,","so I added unique features and adapted it for large groups."],["Mid-way, a competitor launched a group gift option,","so I added unique features for large groups."],["Mid-way, a competitor launched group gifting,","so I added unique large-group features."]];
 function bg01(PF){var b=document.querySelector('.sec.ctx p.body');if(!b)return;keepO(b);restore(b);if(!PF)return;b._mod=1;var T=b.parentElement.getBoundingClientRect().width*.87,L=b.getBoundingClientRect().left;b.style.setProperty('font-size',PF.toFixed(3)+'px','important');b.style.setProperty('max-width','none','important');b.style.setProperty('white-space','nowrap','important');b.style.setProperty('letter-spacing','.03em','important');for(var i=0;i<BG.length;i++){b.innerHTML=BG[i][0]+'<br>'+BG[i][1];if(box(b).width<=T)break;}}
-function feats(){[].forEach.call(document.querySelectorAll('.ft-txt p'),function(p){if(p.hasAttribute('data-fit')){if(p._lk==null)p._lk=p._o;if(innerWidth<1600){if(p._lk!=null)p._o=p._lk;}}var td=p.querySelector('.text-desktop');if(!td)return;if(td._o==null)td._o=td.innerHTML;if(td._mod){td._mod=0;if(td.innerHTML!==td._o)td.innerHTML=td._o;}if(innerWidth<1600)return;td._mod=1;
+function feats(){[].forEach.call(document.querySelectorAll('.ft-txt p'),function(p){if(p.hasAttribute('data-fit')){if(p._lk==null)p._lk=p._o;if(__bw()<1600){if(p._lk!=null)p._o=p._lk;}}var td=p.querySelector('.text-desktop');if(!td)return;if(td._o==null)td._o=td.innerHTML;if(td._mod){td._mod=0;if(td.innerHTML!==td._o)td.innerHTML=td._o;}if(__bw()<1600)return;td._mod=1;
  var fsI=p.style.getPropertyValue('font-size');p.style.setProperty('font-size','21px','important');p.style.setProperty('letter-spacing','normal','important');p.style.setProperty('max-width','407.4px','important');
  var L=lines(td);p.style.removeProperty('font-size');p.style.removeProperty('letter-spacing');p.style.removeProperty('max-width');
  for(var i=0;i<L.length-1;i++){var m=L[i].match(/^(.*,)\s+(from)$/i);if(m){L[i]=m[1];L[i+1]=m[2]+' '+L[i+1];}}
  td.innerHTML=L.map(function(t){return '<span class="l6">'+t+'</span>';}).join(' ');if(p.hasAttribute('data-fit'))p._o=p.innerHTML;});}
 function run(){
- var ld=document.querySelector('.hero .lede');if(ld){keepO(ld);if(innerWidth>=1600){ld._mod=1;if(ld.innerHTML!==LEDE)ld.innerHTML=LEDE;}else if(ld._mod){ld._mod=0;if(ld.innerHTML!==ld._o)ld.innerHTML=ld._o;}}
- if(innerWidth<1600)[].forEach.call(document.querySelectorAll('.summary:not(.diffc) .sc p:not(.mo2)'),function(p,i){if(SCP[i])alt2(p,SCP[i]);});
+ var ld=document.querySelector('.hero .lede');if(ld){keepO(ld);if(__bw()>=1600){ld._mod=1;if(ld.innerHTML!==LEDE)ld.innerHTML=LEDE;}else if(ld._mod){ld._mod=0;if(ld.innerHTML!==ld._o)ld.innerHTML=ld._o;}}
+ if(__bw()<1600)[].forEach.call(document.querySelectorAll('.summary:not(.diffc) .sc p:not(.mo2)'),function(p,i){if(SCP[i])alt2(p,SCP[i]);});
  [].forEach.call(document.querySelectorAll('.tl li p'),function(p,i){if(TLP[i])alt2(p,TLP[i]);});
- var pcs=document.querySelector('.pcs'),pl=pcs&&pcs.closest('section').querySelector('p.body');if(innerWidth<1600)fitFs(pl,pcs&&pcs.getBoundingClientRect().right,pl&&pl.getAttribute('data-fit')?[pl.textContent].concat(pl.getAttribute('data-fit').split('||')):null);
+ var pcs=document.querySelector('.pcs'),pl=pcs&&pcs.closest('section').querySelector('p.body');if(__bw()<1600)fitFs(pl,pcs&&pcs.getBoundingClientRect().right,pl&&pl.getAttribute('data-fit')?[pl.textContent].concat(pl.getAttribute('data-fit').split('||')):null);
  var one=document.querySelector('.sec .one');var T1=0;if(one){var s=one.closest('section');[].forEach.call(s.querySelectorAll('div'),function(d){var r=d.getBoundingClientRect();if(r.top>one.getBoundingClientRect().bottom&&r.width>500&&!T1)T1=r.right;});}
- var PF=pl&&innerWidth>=1600?parseFloat(getComputedStyle(pl).fontSize):0;if(innerWidth<1600)sameFs(one,PF,T1,one&&one.getAttribute('data-alts')?[one.getAttribute('data-full')||one.textContent].concat(one.getAttribute('data-alts').split('|')):null);if(innerWidth<1600)bg01(PF);
+ var PF=pl&&__bw()>=1600?parseFloat(getComputedStyle(pl).fontSize):0;if(__bw()<1600)sameFs(one,PF,T1,one&&one.getAttribute('data-alts')?[one.getAttribute('data-full')||one.textContent].concat(one.getAttribute('data-alts').split('|')):null);if(__bw()<1600)bg01(PF);
  feats();labs();
- var hd=document.querySelector('.pk-hd'),h3=hd&&hd.querySelector('h3'),sb=hd&&hd.querySelector('.sub2');if(sb){sb.style.removeProperty('letter-spacing');if(innerWidth>=1600){var fs=parseFloat(getComputedStyle(sb).fontSize),n=sb.textContent.length;sb.style.setProperty('letter-spacing','0px','important');var w0=box(sb).width,W=box(h3).width;sb.style.setProperty('letter-spacing',Math.max(.03*fs,(W-w0)/n).toFixed(3)+'px','important');}}
- if(hd){hd.style.removeProperty('translate');if(innerWidth>=1600){var dx=hd.parentElement.getBoundingClientRect().right-Math.max(box(h3).right,box(sb).right);hd.style.setProperty('translate',dx.toFixed(1)+'px 0');}}}
+ var hd=document.querySelector('.pk-hd'),h3=hd&&hd.querySelector('h3'),sb=hd&&hd.querySelector('.sub2');if(sb){sb.style.removeProperty('letter-spacing');if(__bw()>=1600){var fs=parseFloat(getComputedStyle(sb).fontSize),n=sb.textContent.length;sb.style.setProperty('letter-spacing','0px','important');var w0=box(sb).width,W=box(h3).width;sb.style.setProperty('letter-spacing',Math.max(.03*fs,(W-w0)/n).toFixed(3)+'px','important');}}
+ if(hd){hd.style.removeProperty('translate');if(__bw()>=1600){var dx=hd.parentElement.getBoundingClientRect().right-Math.max(box(h3).right,box(sb).right);hd.style.setProperty('translate',dx.toFixed(1)+'px 0');}}}
 var t;function sch(){clearTimeout(t);t=setTimeout(run,420);}
-try{var mo=new MutationObserver(function(ms){if(innerWidth<1600)return;for(var i=0;i<ms.length;i++){var x=ms[i].target;if(x.nodeType===1&&(x.matches('.ft-txt p')||x.matches('.ft-txt p .text-desktop'))&&!x.querySelector('.l6')){sch();return;}}});[].forEach.call(document.querySelectorAll('.ft-txt p'),function(p){mo.observe(p,{childList:true,subtree:true});});}catch(e){}
+try{var mo=new MutationObserver(function(ms){if(__bw()<1600)return;for(var i=0;i<ms.length;i++){var x=ms[i].target;if(x.nodeType===1&&(x.matches('.ft-txt p')||x.matches('.ft-txt p .text-desktop'))&&!x.querySelector('.l6')){sch();return;}}});[].forEach.call(document.querySelectorAll('.ft-txt p'),function(p){mo.observe(p,{childList:true,subtree:true});});}catch(e){}
 addEventListener('resize',sch);addEventListener('load',sch);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(sch);sch();
 })();
 </script>
@@ -1210,7 +1210,7 @@ function capTop(el){var c=getComputedStyle(el),fs=parseFloat(c.fontSize),lh=pars
 function box(e){var r=document.createRange();r.selectNodeContents(e);return r.getBoundingClientRect();}
 function np(){var a=document.querySelector('a.nextp');if(!a)return;var sm=a.querySelector('small'),h=a.querySelector('h3'),p=a.querySelector('p');if(!sm||!h||!p)return;
  sm.style.removeProperty('font-size');sm.style.removeProperty('letter-spacing');h.style.removeProperty('margin-top');h.style.removeProperty('margin-bottom');if(innerWidth<769)return;
- sm.style.removeProperty('letter-spacing');var hw=box(h).width,fs=parseFloat(getComputedStyle(sm).fontSize);sm.style.setProperty('letter-spacing','0px','important');for(var k=0;k<3;k++){fs=fs*hw/box(sm).width;sm.style.setProperty('font-size',fs.toFixed(2)+'px','important');}fs=fs*(innerWidth<1600?.975:.93);sm.style.setProperty('font-size',fs.toFixed(2)+'px','important');var nn=sm.textContent.length;sm.style.setProperty('letter-spacing',Math.max(0,(hw-box(sm).width)/nn).toFixed(3)+'px','important');
+ sm.style.removeProperty('letter-spacing');var hw=box(h).width,fs=parseFloat(getComputedStyle(sm).fontSize);sm.style.setProperty('letter-spacing','0px','important');for(var k=0;k<3;k++){fs=fs*hw/box(sm).width;sm.style.setProperty('font-size',fs.toFixed(2)+'px','important');}fs=fs*(__bw()<1600?.975:.93);sm.style.setProperty('font-size',fs.toFixed(2)+'px','important');var nn=sm.textContent.length;sm.style.setProperty('letter-spacing',Math.max(0,(hw-box(sm).width)/nn).toFixed(3)+'px','important');
  var vis=[].filter.call(p.children.length?p.querySelectorAll('span'):[p],function(x){return x.getClientRects().length;})[0]||p;var g=capTop(vis).top-capTop(h).base;if(!(g>0))return;
  var cs=getComputedStyle(h);h.style.setProperty('margin-top',(parseFloat(cs.marginTop)-g).toFixed(1)+'px','important');h.style.setProperty('margin-bottom',(parseFloat(cs.marginBottom)+g).toFixed(1)+'px','important');}
 var t;function sch(){clearTimeout(t);t=setTimeout(np,450);}addEventListener('resize',sch);addEventListener('load',sch);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(sch);sch();
@@ -1292,14 +1292,14 @@ setTimeout(function(){if(el.classList.contains('show'))close();},16000);
 }
 </style>
 <style id="d12-gi">
-@media (min-width:1600px){
+@media (min-width:1729px){
   html body .hero .lede{line-height:1.5!important}
   html body .nt.side{font-size:19.5px!important;letter-spacing:.04em!important;line-height:1.35!important}
 }
 @media (min-width:769px){
   html body .idea h2{line-height:1.32!important}
 }
-@media (min-width:1001px) and (max-width:1599px){
+@media (min-width:1001px) and (max-width:1728px){
   html body .nt.side{font-size:17px!important;letter-spacing:.04em!important}
 }
 @media (min-width:1001px){
@@ -1413,7 +1413,7 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){sch
   html:root body .fts>.ft.ft:nth-of-type(odd) .ft-vis .ph.ph.ftin2{transform:rotate(4deg) translateY(-6px)!important}
 }
 @media (min-width:769px) and (prefers-reduced-motion:reduce){html:root body .usx2 .uf-ar{animation:none!important}}
-@media (min-width:1001px) and (max-width:1599px){
+@media (min-width:1001px) and (max-width:1728px){
   /* 06: the grey line closer to the heading, more room before the first phone */
   html:root body #story .sec h2 + .fts{margin-top:16px!important;padding-top:48px!important}
 }
@@ -1490,7 +1490,7 @@ window.__TY_SPEC=[
 /* shared text engine: keeps "before the jump" type sizes on narrower laptops and picks the longest wording that still fits */
 (function(){try{
 var LO=+(window.__TY_LO||1001),HI=+(window.__TY_HI||1599);
-function inR(){return innerWidth>=LO&&innerWidth<=HI;}
+function inR(){return innerWidth>=LO&&__bw()<=HI;}
 function lines(el){var s={},c=0,w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),n;while(n=w.nextNode()){if(!n.textContent.trim())continue;var pe=n.parentElement;if(!pe||!pe.getClientRects().length)continue;var r=document.createRange();r.selectNodeContents(n);var q=r.getClientRects();for(var i=0;i<q.length;i++){if(q[i].width>1){var k=Math.round(q[i].top/4);if(!s[k]&&!s[k-1]&&!s[k+1]){s[k]=1;c++;}}}}return c;}
 function lineRects(el){var a=[],w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),n;while(n=w.nextNode()){if(!n.textContent.trim())continue;var r=document.createRange();r.selectNodeContents(n);[].forEach.call(r.getClientRects(),function(q){if(q.width>1)a.push(q);});}var m={};a.forEach(function(q){var k=Math.round(q.top/4);var f=m[k]||m[k-1]||m[k+1];if(f){f.l=Math.min(f.l,q.left);f.r=Math.max(f.r,q.right);}else m[k]={l:q.left,r:q.right,t:q.top};});return Object.keys(m).map(function(k){return m[k];}).sort(function(x,y){return x.t-y.t;});}
 function tbox(el){var r=document.createRange();r.selectNodeContents(el);return r.getBoundingClientRect();}
@@ -1706,7 +1706,7 @@ __r2.add(function(A){
 <script id="r2-gi-desk-js">
 (function(){if(!window.__r2a)return;
 var qa=function(s,r){return [].slice.call((r||document).querySelectorAll(s));};
-__r2a.add(function(A){var w=innerWidth;if(w<=768||w>=1600)return;
+__r2a.add(function(A){var w=innerWidth;if(w<=768||__bw()>=1600)return;
  /* overview on narrower laptops: four long, even lines, the same letter and word spacing throughout */
  var p=qa('p').filter(function(x){return x.getClientRects().length&&/^Give It finds/.test(x.textContent.trim());})[0];if(!p)return;
  var T='Give It finds a personalized gift by connecting to the recipient’s social networks. It also makes buying a gift as a large group, like a class or a team at work, simple and all in one place.';
@@ -1809,7 +1809,7 @@ function fitSet(items,N,LS,minFill){if(!items.length)return;var best=null;
 function cloneAfter(src,cls,tag){var d=document.createElement(tag||'div');d.className=cls;d.innerHTML=nb((src.querySelector('.text-desktop')||src).textContent.trim());src.parentNode.insertBefore(d,src.nextSibling);return d;}
 
 /* ---------- hero: on laptops the tags a quarter closer to the line above them ---------- */
-function heroGap(){var t=q('.hero .tags'),l=q('.hero .lede');if(!t||!l)return;var w=innerWidth;if(w<1001||w>=1600)return;
+function heroGap(){var t=q('.hero .tags'),l=q('.hero .lede');if(!t||!l)return;var w=innerWidth;if(w<1001||__bw()>=1600)return;
  /* the laptop gap was 80-90px; a quarter less */
  var target=.75*(w>=1400?90:80);lock(t,{'margin-top':target.toFixed(1)+'px'});var g=t.getBoundingClientRect().top-l.getBoundingClientRect().bottom;if(Math.abs(g-target)>1)lock(t,{'margin-top':(target+target-g).toFixed(1)+'px'});}
 
@@ -1818,7 +1818,7 @@ var SB=[["Mid-way, a competitor launched a group gift option, so I added unique 
  ["Three personas who give gifts as a group, and their pain points.","Three group-gift personas and their pain points.","Three personas who buy gifts as a group.","Three group-gift personas."],
  ["I analyzed two leading gift apps: what to keep, and what to fix.","Two leading gift apps: what to keep, and what to fix.","Two gift apps: what to keep and what to fix.","Two gift apps: keep or fix?"]];
 var SV=[];qa('#story .sec h2 + p.body').forEach(function(p,i){if(!SB[i])return;var d=cloneAfter(p,'r3sb','div');SV.push({el:d,src:p,C:SB[i],N:i===0?2:1});});
-function subs(){if(SV[2])SV[2].C=["Two gift apps: what to keep and what to fix.","Two gift apps: keep or fix?"];var on=WIDE()&&innerWidth<1600;document.documentElement.classList.toggle('r3sbon',on);if(!on||!SV.length)return;var F=window.__r4fit;
+function subs(){if(SV[2])SV[2].C=["Two gift apps: what to keep and what to fix.","Two gift apps: keep or fix?"];var on=WIDE()&&__bw()<1600;document.documentElement.classList.toggle('r3sbon',on);if(!on||!SV.length)return;var F=window.__r4fit;
  SV.forEach(function(x,i){var c=getComputedStyle(x.src);x.el.style.fontSize='27.5px';x.el.style.lineHeight='1.6';x.el.style.color=c.color;x.el.style.letterSpacing='.045em';x.el.style.whiteSpace='';x.el.style.marginTop='8px';
   var A=x.el.parentElement.getBoundingClientRect().width-4,N=x.N;
   var r=F&&F(x.el,x.C,{n:N,score:function(W){for(var k=0;k<W.length;k++)if(W[k]>A)return Infinity;if(N===1)return A-W[0];return (A-W[0])+Math.max(0,.8*A-W[1])*2+(A-W[1])*.3;}});
@@ -1829,7 +1829,7 @@ var TL=[["No app let a whole group choose and pay for one gift together.","No ap
  ["Mid-way, a rival added group gifts, so I rethought my whole flow.","A rival launched group gifts mid-way, so I rethought my flow.","A rival added group gifts, so I rethought my whole flow.","A rival added group gifts, so I rethought my flow.","A rival launched group gifts, so I rethought the flow.","A rival added group gifts, so I rethought the whole flow.","A competitor added group gifts, so I rethought my flow."],
  ["Choosing together, a shared greeting card and large-group support.","Choosing together, one shared card and support for large groups.","Joint choice, a shared greeting card and large-group support.","Joint choice, shared card, large-group support.","Joint choice and card, large-group support.","Joint choice, a shared card, big-group support.","Joint choice, one shared card, large-group support.","Choosing together, a shared card, large-group support."]];
 var TV=[];qa('.tl li p').forEach(function(p,i){if(!TL[i])return;var d=cloneAfter(p,'r3tl','div');TV.push({el:d,src:p,C:TL[i]});});
-function timeline(){var on=WIDE()&&innerWidth<1600;document.documentElement.classList.toggle('r3tlon',on);if(!on||!TV.length)return;var card=q('.tl').parentElement,F=window.__r4fit,li=qa('.tl > li');
+function timeline(){var on=WIDE()&&__bw()<1600;document.documentElement.classList.toggle('r3tlon',on);if(!on||!TV.length)return;var card=q('.tl').parentElement,F=window.__r4fit,li=qa('.tl > li');
  var cr=card.getBoundingClientRect(),cc=getComputedStyle(card),rad=Math.max(parseFloat(cc.borderTopRightRadius)||0,parseFloat(cc.paddingRight)||0,24);
  TV.forEach(function(x,i){var c=getComputedStyle(x.src);x.el.style.fontSize='19.5px';x.el.style.lineHeight=c.lineHeight;x.el.style.color=c.color;x.el.style.letterSpacing='.035em';x.el.style.whiteSpace='';
   var L=x.el.getBoundingClientRect().left,last=i===TV.length-1,A=last?cr.right-rad-L:(li[i+1]?li[i+1].getBoundingClientRect().left-28-L:x.el.parentElement.getBoundingClientRect().width-28);
@@ -1853,7 +1853,7 @@ FT[3]=U(FT[3],X(["If the recipient isn’t active on social networks","If the re
 FT[4]=U(FT[4],X(["The purchase is light and enjoyable","Buying is light and enjoyable","The purchase feels light and enjoyable"],[", from choosing the gift",", right from choosing the gift"],[" to shipping details and payment."," to the shipping details and the payment."," through the shipping details to payment."," to entering shipping details and paying."]));
 SB[2]=["Two gift apps: what to keep and what to fix.","Two gift apps: keep or fix?"];
 var FV=[];qa('.fts .ft .ft-txt p:not(.mo2)').forEach(function(p,i){if(!FT[i])return;var d=cloneAfter(p,'r3ft','div');FV.push({el:d,src:p,C:FT[i]});});
-function featsFit(){if(!WIDE()||!FV.length)return;var F=window.__r4fit,A=1e9,narrow=innerWidth<1600,inset=narrow?48:0;
+function featsFit(){if(!WIDE()||!FV.length)return;var F=window.__r4fit,A=1e9,narrow=__bw()<1600,inset=narrow?48:0;
  FV.forEach(function(x){var t=x.el.parentElement;unlock(t);x.el.style.maxWidth='none';x.el.style.whiteSpace='';x.el.innerHTML='';x.right=t.getBoundingClientRect().left>t.parentElement.getBoundingClientRect().left+20;
   A=Math.min(A,narrow?t.getBoundingClientRect().width-inset-10:x.el.clientWidth-2);});A=Math.min(A,470);
  function sc(W){if(W[0]>A||W[1]>A||W[2]>A)return Infinity;return (A-W[0])+(A-W[1])*.8+Math.max(0,W[2]-W[0])*4+Math.max(0,.86*W[0]-W[2])*1.6+Math.max(0,W[1]-W[2])*.5;}
@@ -1883,8 +1883,8 @@ function ovFit(){if(!ov||!WIDE())return;var cs=getComputedStyle(op);
  /* laptops: the lines end where they did, in the wide-screen type (23px) */
  /* the target: the original first line up to "connecting" */
  ov.innerHTML='<span style="white-space:nowrap">Give It finds a personalized gift for the recipient by connecting</span>';var r=document.createRange();r.selectNodeContents(ov.firstChild);var T=r.getBoundingClientRect().width;
- ov.style.maxWidth=Math.round(T+.4*parseFloat(cs.fontSize))+'px';if(innerWidth<1600){ov.style.fontSize='23px';ov.style.lineHeight='1.85';ov.style.letterSpacing='.03em';}
- if(innerWidth<1600){var TT=Math.round(T+.4*parseFloat(cs.fontSize));fitSet([{el:ov,C:OV,avail:function(){return TT;},N:4}],4,[.03,.025,.02],.8);return;}
+ ov.style.maxWidth=Math.round(T+.4*parseFloat(cs.fontSize))+'px';if(__bw()<1600){ov.style.fontSize='23px';ov.style.lineHeight='1.85';ov.style.letterSpacing='.03em';}
+ if(__bw()<1600){var TT=Math.round(T+.4*parseFloat(cs.fontSize));fitSet([{el:ov,C:OV,avail:function(){return TT;},N:4}],4,[.03,.025,.02],.8);return;}
  var best=null,bs=-1;for(var i=0;i<OV.length;i++){ov.textContent=OV[i];var L=lineBoxes(ov);if(L.length!==4)continue;var mx=0,mn=1e9;L.forEach(function(x){mx=Math.max(mx,x.r-x.l);});L.slice(0,3).forEach(function(x){mn=Math.min(mn,x.r-x.l);});
   var last=(L[3].r-L[3].l)/mx,full=mn/T;if(last>=.8&&full>=.9){best=i;break;}var sc=Math.min(last,full);if(sc>bs){bs=sc;best=i;}}
  ov.textContent=OV[best==null?OV.length-1:best];}
@@ -1943,7 +1943,7 @@ function nextp(){var a=q('a.nextp');if(!a)return;var sm=q('small',a),h=q('h3',a)
  function R(e){var r=document.createRange();r.selectNodeContents(e);return r.getBoundingClientRect();}
  var cs=getComputedStyle(h),mt=parseFloat(cs.marginTop)||0,mb=parseFloat(cs.marginBottom)||0;
  for(var k=0;k<3;k++){var g1=R(h).top-R(sm).bottom,g2=R(p).top-R(h).bottom;mt+=46-g1;mb+=10-g2;lock(h,{'margin-top':mt.toFixed(1)+'px','margin-bottom':mb.toFixed(1)+'px'});}
- lock(sv,{'translate':'0px 0px'});var b=R(h),s=sv.getBoundingClientRect(),dy=(b.top+b.bottom)/2-(s.top+s.bottom)/2;lock(sv,{'translate':(innerWidth>=1681?-14:0)+'px '+dy.toFixed(1)+'px'});}
+ lock(sv,{'translate':'0px 0px'});var b=R(h),s=sv.getBoundingClientRect(),dy=(b.top+b.bottom)/2-(s.top+s.bottom)/2;lock(sv,{'translate':(__bw()>=1681?-14:0)+'px '+dy.toFixed(1)+'px'});}
 
 window.__r4gi=function(){run();};/* personas: three long lines each, the last one long too */
 var GQ=[["Is the money we give for the teachers’ gift really being spent well?","I want to know the money for the teachers’ gift is really spent well.","Is the money for the teachers’ gift really spent on something they love?","Is the teachers’ gift money really being spent well?","Is the money for the teachers’ gift really well spent?","I want to know the teachers’ gift money is spent wisely.","Is the money I give for the teachers’ gift spent well?","I want to know the class gift money is really well spent.","Is the teachers’ gift money really well spent?","I want the teachers’ gift money spent wisely."],
@@ -1983,7 +1983,7 @@ addEventListener('load',function(){run();setTimeout(nextp,1200);setTimeout(nextp
   html:root body .contact h2{letter-spacing:normal!important}
   html:root body .contact p{letter-spacing:.07em!important}
 }
-@media (min-width:769px) and (max-width:1599px){
+@media (min-width:769px) and (max-width:1728px){
   html:root body .contact h2{line-height:1.7!important;margin-bottom:12px!important}
   html:root body .contact p{color:#3c4a7d!important}
 }
@@ -2032,7 +2032,7 @@ html:root body .ds1.in .sw-c,html:root body .ds1.in .sw-i,html:root body .ds1.in
 /* desktop (1600px and up): one size for the lines under the section headings, each still running to the end of its box;
    Eventy personas: three long lines each with the same letter-spacing; Eventy problem / solution / value: two long lines each */
 (function(){try{
-var mq=matchMedia('(min-width:1600px)'),F=22,touched=[];
+var mq=matchMedia('(min-width:1729px)'),F=22,touched=[];
 function nb(s){return s.replace(/(\S*[A-Za-z]-[A-Za-z]\S*)/g,'<span style="white-space:nowrap">$1</span>');}
 function S(el,p,v){el.style.setProperty(p,v,'important');if(!el._d95p)el._d95p={};el._d95p[p]=1;if(touched.indexOf(el)<0)touched.push(el);}
 function holder(el){return el.querySelector('.text-desktop')||el;}
@@ -2071,7 +2071,7 @@ var GI={
  bg:[["Mid-development, a strong new competitor suddenly launched its own group gift option,","so I added unique features and adapted the whole purchase flow for large groups."],["Mid-development, a strong competitor launched its own group gift option,","so I added unique features and adapted the whole flow for large groups."],["Mid-development, a competitor launched its own group gift option,","so I added unique features and adapted the whole flow for large groups."],["Mid-development, a competitor launched a group gift option,","so I added unique features and adapted it for large groups."],["Mid-way, a competitor launched a group gift option,","so I added unique features for large groups."],["Mid-way, a competitor launched group gifting,","so I added unique large-group features."]]};
 function right(el){return el?el.getBoundingClientRect().right:0;}
 function run(){if(!mq.matches){restore();return;}
- F=innerWidth>=1681?28:22;
+ F=__bw()>=1681?28:22;
  var ev=!!document.querySelector('.p-rs');
  var pcs=document.querySelector('.pcs'),p2=pcs&&pcs.closest('section').querySelector('h2 + p.body');
  if(ev){
@@ -2099,7 +2099,7 @@ addEventListener('load',function(){window.__d95();setTimeout(window.__d95,2300);
 
 <style id="d80-gi">
 /* Give It laptop (1001-1599px), round 80 */
-@media (min-width:1001px) and (max-width:1599px){
+@media (min-width:1001px) and (max-width:1728px){
   /* problem / solution / value: slightly larger icons */
   html:root body #story > .summary:not(.diffc) .sc > svg{width:32px!important;height:32px!important}
   /* hero tags: twice the room between them sideways */
@@ -2224,7 +2224,7 @@ if(window.__tyRun){setTimeout(window.__tyRun,0);}
 
 <style id="d90-gi">
 /* Give It laptop (1001-1599px), round 90 */
-@media (min-width:1001px) and (max-width:1599px){
+@media (min-width:1001px) and (max-width:1728px){
   /* section labels (Overview, 01 — Background ...): a touch larger, airier */
   html:root body .grid .lab,html:root body #story .lab{font-size:20.5px!important;letter-spacing:.055em!important;white-space:nowrap!important}
   /* 03 benchmark box: on narrower laptops the logo column gives up some room to the two text columns */
@@ -2246,7 +2246,7 @@ if(window.__tyRun){setTimeout(window.__tyRun,0);}
 /* Give It laptop (1001-1599px), round 90: the 01 timeline never wraps, and its orange stage keeps the same inner margin on the right as on the left */
 (function(){try{
 var T3='Joint choice and card,<br>large-group support.';
-function on(){return innerWidth>=1001&&innerWidth<=1599;}
+function on(){return innerWidth>=1001&&__bw()<=1599;}
 function stage(){var p=document.querySelectorAll('#story .sec.ctx .tl li p')[2];if(!p)return;var d=p.querySelector('.text-desktop');if(!d)return;
  if(d._o==null)d._o=d.innerHTML;var want=on()?T3:d._o;if(d.innerHTML!==want)d.innerHTML=want;}
 function tr(e){var r=document.createRange();r.selectNodeContents(e);var m=-1e9;[].forEach.call(r.getClientRects(),function(q){if(q.width>1)m=Math.max(m,q.right);});return m;}
@@ -2382,7 +2382,7 @@ var isEv=function(){return !!document.querySelector('.p-rs');};
 function each(sel,fn){[].forEach.call(document.querySelectorAll(sel),function(e){if(e.getClientRects().length)fn(e);});}
 function idx(el,cardSel){var c=el.closest(cardSel);return c?[].indexOf.call(c.parentElement.querySelectorAll(':scope > '+cardSel.split(' ').pop()),c):-1;}
 /* ---------- laptop (1001–1599): right after the text engine has run ---------- */
-function inLap(){return innerWidth>=1001&&innerWidth<=1599;}
+function inLap(){return innerWidth>=1001&&__bw()<=1599;}
 function cards(sel,lists,mark){var out=[];[].forEach.call(document.querySelectorAll(sel),function(p){if(!p.getClientRects().length)return;var i=idx(p,'.sc');if(lists[i]){mark(p);out.push({el:p,C:lists[i]});}});return out;}
 function list(sel,lists,mark){var out=[];[].forEach.call(document.querySelectorAll(sel),function(p,i){if(lists[i]&&p.getClientRects().length){mark(p);out.push({el:p,C:lists[i]});}});return out;}
 function m96(p){p._fit=96;}
@@ -2402,7 +2402,7 @@ var A=window.__TY_AFTER;window.__TY_AFTER=function(on){try{if(A)A(on);}catch(e){
 var saved=[];
 function restore96(){saved.forEach(function(h){if(h._d96o!=null){if(h.innerHTML!==h._d96o)h.innerHTML=h._d96o;h._d96o=null;}});saved=[];[].forEach.call(document.querySelectorAll('p'),function(e){if(e._fit===95&&e._d96)delete e._fit;e._d96=0;});}
 function m95(p){p._fit=95;p._d96=1;}
-function desk(){if(innerWidth<1600)return;
+function desk(){if(__bw()<1600)return;
  if(isEv()){group(cards('.diffc .sc p',EV.diff,function(p){m95(p);p.style.setProperty('font-size','21px','important');p.style.setProperty('letter-spacing','.03em','important');}),[2],2,saved);}
  else{group(cards('#story > .summary:not(.diffc) .sc p:not(.mo2)',GI.psv,m95),[2],2,saved);
   group(cards('.diffc .sc p:not(.mo2)',GI.diff,m95),[2],2,saved);}}
@@ -2415,22 +2415,22 @@ function mob(){[].forEach.call(document.querySelectorAll('.rt .rt-t'),function(p
  p._d96m=1;var a=lo,b=ls;for(var k=0;k<12;k++){var m=(a+b)/2;p.style.setProperty('letter-spacing',m.toFixed(3)+'px','important');if(over()<=.5)a=m;else b=m;}
  p.style.setProperty('letter-spacing',a.toFixed(3)+'px','important');if(over()>.5){p.style.setProperty('word-spacing','-2px','important');}});}
 var d95=window.__d95;window.__d95=function(){try{if(d95)d95();}catch(e){}try{desk();}catch(e){}try{mob();}catch(e){}};
-var was=innerWidth;addEventListener('resize',function(){var w=innerWidth;if(w<1600&&was>=1600)restore96();if(!inLap())clear96();was=w;mob();});
+var was=__bw();addEventListener('resize',function(){var w=__bw();if(__bw()<1600&&was>=1600)restore96();if(!inLap())clear96();was=w;mob();});
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){try{desk();mob();}catch(e){}});
 addEventListener('load',function(){try{desk();mob();}catch(e){}});
 }catch(e){}})();
 </script>
 <style id="d96-css">
 /* 06 design system on wide desktops: the layout of a regular desktop (same gaps), the card ends sooner on the right */
-@media (min-width:1681px){
+@media (min-width:1729px){
   html:root body .sec-ds .ds.ds1{grid-template-columns:266.297px 197.672px 505.969px!important;width:max-content!important;max-width:none!important}
 }
 /* 08 on desktop: more room above it, and it starts where the last tablet starts */
-@media (min-width:1600px){
+@media (min-width:1729px){
   html:root body #story > section.sec:has(ul.checks){padding-top:205px!important;padding-left:150px!important}
 }
 /* Give It research on wide desktops: the same text widths as a regular desktop, the logos and both columns drawn in toward the middle */
-@media (min-width:1681px){
+@media (min-width:1729px){
   html:root body .rt .rt-row{grid-template-columns:140px 350.969px 350.969px!important;justify-content:center!important}
 }
 </style>
@@ -2444,7 +2444,7 @@ var SETS=[
  ["Give It finds a personalized gift","through the recipient’s social networks.","It also makes group gifts, for a class or a team,","simple to buy, with the whole purchase in one place."],
  ["Give It finds a personalized gift","through the recipient’s social networks.","It also makes group gifts for a class or a team","simple, with the whole purchase in one place."]];
 function el(){return document.querySelector('.idea .grid p[data-lines]');}
-function on(){return innerWidth>=1001&&innerWidth<=1599;}
+function on(){return innerWidth>=1001&&__bw()<=1599;}
 function lw(p){var a=[],w=document.createTreeWalker(p,NodeFilter.SHOW_TEXT),n;while(n=w.nextNode()){if(!n.textContent.trim())continue;var r=document.createRange();r.selectNodeContents(n);[].forEach.call(r.getClientRects(),function(q){if(q.width>1)a.push(q.width);});}return a;}
 function run(){var p=el();if(!p)return;
  if(!on()){if(p._d97o!=null){p.innerHTML=p._d97o;p._d97o=null;p.style.removeProperty('white-space');p.style.removeProperty('max-width');}return;}
@@ -2508,13 +2508,13 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){set
 
 <style id="d98-np">
 /* next project card, round 98 */
-@media (min-width:1681px){
+@media (min-width:1729px){
 }
-@media (min-width:1681px){
+@media (min-width:1729px){
   /* wide screens: half as much again between "Next project" and the title */
   html:root body a.nextp{padding-top:74px!important}html:root body a.nextp small{position:relative;top:-34px}
 }
-@media (min-width:1001px) and (max-width:1599px){
+@media (min-width:1001px) and (max-width:1728px){
   /* laptops: the title and its arrow a quarter closer to the line under them */
   html:root body .nextp h3{position:relative;top:6px}
 }
@@ -2524,7 +2524,7 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){set
 (function(){try{
 function run(){var n=document.querySelector('.nextp');if(!n)return;var h=n.querySelector('h3'),p=n.querySelector('p'),sv=n.querySelector(':scope > svg');if(!h||!sv)return;
  sv.style.removeProperty('translate');if(p)p.style.removeProperty('margin-top');
- if(innerWidth<769)return;var W=innerWidth>=1681;
+ if(innerWidth<769)return;var W=__bw()>=1681;
  var r=document.createRange();r.selectNodeContents(h);var a=r.getBoundingClientRect(),b=sv.getBoundingClientRect();
  var dy=(a.top+a.bottom)/2-(b.top+b.bottom)/2;sv.style.setProperty('translate',(W?-14:0)+'px '+dy.toFixed(1)+'px');}
 var tm;addEventListener('resize',function(){clearTimeout(tm);tm=setTimeout(run,700);});
@@ -2652,6 +2652,12 @@ var OV=["Give It finds a personalized gift by connecting to the recipient’s so
 "Give It finds a personalized gift by connecting to the social networks the recipient uses and suggesting gifts that suit them. It also makes buying a gift in large groups, like a class or a team at work, simple and accessible, all in one place.",
 "Give It finds a personalized gift by connecting to the recipient’s social networks and suggesting gifts that suit them. It also makes buying a gift in large groups, like a class or a team at work, simple and accessible, all in one place.",
 "Give It finds a personalized gift through the recipient’s social networks, suggesting gifts that suit them. It also makes buying in large groups, like a class or a team at work, simple, with the whole purchase in one place."];
+
+var GEN=[];(function(){var A=["Give It finds a personalized gift through the recipient’s social networks","Give It finds a personalized gift by connecting to the recipient’s social networks","Give It finds a personalized gift by connecting to the social networks the recipient uses","Give It finds a personalized gift for the recipient by connecting to the social networks they use","Give It finds a personalized gift through the social networks the recipient uses"],
+A2=[".",", suggesting gifts that suit them."," and suggests gifts that suit them."],
+B1=[" as a large group, like a class or a team,"," as a large group, like a class or a team at work,"," a gift in large groups, like a class or a team at work,"," in large groups, like a class or a team at work,"," one gift as a large group, like a class or a team at work,"],
+B2=[" and all in one place.",", with everything in one place.",", with the whole purchase in one place."," and accessible, all in one place.",", with the whole purchase organized in one place."];
+A.forEach(function(a){A2.forEach(function(a2){B1.forEach(function(b1){B2.forEach(function(b2){var t=a+a2+" It also makes buying"+b1+" simple"+b2;if(OV.indexOf(t)<0)GEN.push(t);});});});});})();
 var d=document.createElement('div');d.className='ov7';src0.parentNode.insertBefore(d,src0.nextSibling);
 var ms=document.createElement('span');ms.style.cssText='position:absolute;visibility:hidden;white-space:nowrap;display:inline-block;left:0;top:0';
 function wrap(words,W,wd){var L=[],cur=[],cw=0;for(var i=0;i<words.length;i++){var t=cur.length?cur.join(' ')+' '+words[i]:words[i];var w=wd(t);if(w>W&&cur.length){L.push(cur.join(' '));cur=[words[i]];}else cur.push(words[i]);}if(cur.length)L.push(cur.join(' '));return L;}
@@ -2660,16 +2666,20 @@ function layout(){
  var src=[].slice.call(col.querySelectorAll(':scope > p:not(.mo2), :scope > .r3ov')).filter(function(e){return e.getClientRects().length;}).pop();if(!src)return;
  var cs=getComputedStyle(src),W=src.getBoundingClientRect().width-(parseFloat(cs.paddingLeft)||0)-(parseFloat(cs.paddingRight)||0);
  ['fontSize','letterSpacing','lineHeight','color','fontWeight','fontFamily','wordSpacing','marginTop','marginBottom','textAlign'].forEach(function(k){d.style[k]=cs[k];});
+ /* laptops (up to the 16-inch width): the lines run three quarters of the way across the yellow Value box below */
+ var lap=innerWidth>=1001&&(window.__bw?__bw():innerWidth)<1600,sm=document.querySelector('.summary:not(.diffc)'),vb=sm&&sm.querySelectorAll('.sc')[2];
+ if(lap&&vb&&vb.getClientRects().length){var vr=vb.getBoundingClientRect(),L0=src.getBoundingClientRect().left;var W2=vr.left+vr.width*.75-L0;if(W2>W*.8&&W2<W*2)W=W2;}
  d.style.maxWidth=W.toFixed(1)+'px';
  g.classList.add('ov7on');
- d.appendChild(ms);var cache={};function wd(t){if(cache[t]==null){ms.textContent=t;cache[t]=ms.getBoundingClientRect().width;}return cache[t];}
+ d.appendChild(ms);var cache={};function wd0(t){if(cache[t]==null){ms.textContent=t;cache[t]=ms.getBoundingClientRect().width;}return cache[t];}
+ var SP=wd0('x x')-wd0('xx');function wd(t){var ws=t.split(' '),w=0;for(var q=0;q<ws.length;q++)w+=wd0(ws[q]);return w+SP*(ws.length-1);}
  var best=null;
- OV.forEach(function(T){var words=T.split(' ');
-  for(var Wp=W;Wp>=W*.72;Wp-=2){var L=wrap(words,Wp,wd);if(L.length!==4)continue;var ws=L.map(wd);
+ (lap?OV.concat(GEN):OV).forEach(function(T){var words=T.split(' ');
+  for(var Wp=W;Wp>=W*.72;Wp-=1.5){var L=wrap(words,Wp,wd);if(L.length!==4)continue;var ws=L.map(wd);
    /* no line ends on a lone small word */
-   var bad=L.slice(0,3).some(function(l){return /\s(a|an|of|like)$/i.test(l);});
+   var bad=L.slice(0,3).some(function(l){return (lap?/\s(a|an|of|like|to|It|the|by|and|for|in|with|as)$/:/\s(a|an|of|like)$/i).test(l);});
    var mn=Math.min.apply(null,ws),mx=Math.max.apply(null,ws);
-   var sc=(mn/mx>=.9?10:0)+(bad?0:5)+(mn/mx)*4-Math.abs(mx/W-.97)*4-Math.max(0,mx/W-1)*20;
+   var sc=(mn/mx>=.9?10:0)+(bad?0:5)+(mn/mx)*4-Math.abs(mx/W-.98)*8-Math.max(0,mx/W-1)*40;
    if(!best||sc>best.sc)best={sc:sc,L:L};}
  });
  ms.remove();
@@ -2684,4 +2694,55 @@ layout();addEventListener('resize',function(){sch(80);});
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(layout);
 addEventListener('load',function(){layout();[400,1000,1800,2800,4000,5400].forEach(function(t){setTimeout(layout,t);});});
 }catch(e){if(window.console)console.warn('r7 overview',e);}})();
+</script>
+
+<style id="r7-gi-pq">
+/* round 7, persona quotes (where they show as three lines): three long, even lines */
+html body .pcs .pc .pq7{display:none}
+html body .pcs .pc.pq7on .r4pq .r4pqt{position:absolute!important;visibility:hidden!important;left:0!important;top:0!important;pointer-events:none!important}
+html body .pcs .pc.pq7on .pq7{display:block;white-space:nowrap}
+html body .pcs .pc .pq7 > span{display:block}
+</style>
+<script id="r7-gi-pq-js">
+/* round 7: persona quotes always in three long, even lines (never four, never a short last line) */
+(function(){try{
+var CFG={C:[["Is the money we give for the teachers’ gift really being spent well?", "Is the money the class gives for the teachers’ gift really well spent?", "I want to know that the money for the teachers’ gift is well spent.", "I want to know the money for the teachers’ gift is well spent.", "I want to know our gift money for the teachers is well spent.", "I want to be sure the teachers’ gift money is spent wisely.", "Is the teachers’ gift money we all give really well spent?", "I want to know the class gift money is really well spent.", "I want to see that our class gift money is spent wisely.", "I want to know the teachers’ gift money is spent wisely.", "Is the teachers’ gift money really well spent?"], ["Deciding what to buy for each friend is always the hardest part for me.", "Finding the right gift for each friend is the hardest part for me.", "For me, the hardest part is deciding what to buy for each friend.", "The hardest part is always deciding what to buy for each friend.", "The hardest part is deciding what to buy for each of my friends.", "Deciding what to buy for each of my friends is the hardest part.", "Choosing the right gift for each friend is the hardest part.","Choosing the right gift for each of my friends is the hardest part.","For me, choosing the right gift for each friend is the hardest part.","Finding the right gift for each friend is always the hardest part.","Choosing the right gift for every friend is the hardest part for me.", "Choosing a gift for every friend is always the hardest part.", "The hardest part is deciding what to buy for each friend.", "Choosing a gift for each friend is the hardest part."], ["I have no time to chase each parent in the class for every payment.","I have no time to chase every parent in the class for each gift payment.","I have no time to chase each parent in the class for every gift payment.","I don’t have the time to chase each parent for every gift payment.","I don’t have time to chase every parent for each gift payment.", "I have no time to chase every parent in the class for each payment.", "Chasing every parent for each payment takes time I don’t have.", "I don’t have the time to chase every parent for each payment.", "I have no time to chase every parent for each gift payment.", "I have no time to chase all the parents for every payment.", "I have no time to chase parents for every single payment.", "I have no time to chase parents for every gift payment.", "I have no time to chase parents for each payment."]],maxScale:1.06,minScale:.9,keys:['color','fontStyle','fontWeight','fontFamily','textAlign','marginTop','marginBottom','marginLeft','marginRight','paddingLeft','paddingRight'],
+ src:function(pc){var e=pc.querySelector('.r4pq .r4pqt');return e&&e.getClientRects().length&&e.offsetParent?e:null;},
+ width:function(e){var c=getComputedStyle(e);return e.getBoundingClientRect().width-(parseFloat(c.paddingLeft)||0)-(parseFloat(c.paddingRight)||0)-1;},
+ place:function(pc,d,src){if(d.previousSibling!==src)src.parentNode.insertBefore(d,src.nextSibling);}};
+var pcs=[].slice.call(document.querySelectorAll('.pcs .pc'));if(pcs.length!==CFG.C.length)return;
+var WEAK=/\s(a|an|the|to|of|for|with|in|on|at|by|and|or|my|I|I’ll|is)$/i,REF=100;
+var D=pcs.map(function(pc){var d=document.createElement('div');d.className='pq7';d.innerHTML='<span></span><span></span><span></span>';return d;});
+var ms=document.createElement('span');ms.style.cssText='position:absolute;visibility:hidden;white-space:nowrap;display:inline-block;left:0;top:0';
+function wrap(words,W,wd){var L=[],cur=[];for(var i=0;i<words.length;i++){var t=cur.length?cur.join(' ')+' '+words[i]:words[i];if(wd(t)>W&&cur.length){L.push(cur.join(' '));cur=[words[i]];}else cur.push(words[i]);}if(cur.length)L.push(cur.join(' '));return L;}
+function layout(){
+ pcs.forEach(function(pc){pc.classList.remove('pq7on');});
+ var src=pcs.map(CFG.src);if(src.some(function(e){return !e;}))return;
+ var cs=getComputedStyle(src[0]),f0=parseFloat(cs.fontSize),lh=(parseFloat(cs.lineHeight)/f0)||1.35,ls=(parseFloat(cs.letterSpacing)||0)/f0;
+ var W=src.map(function(e,i){return CFG.width(e,pcs[i]);});
+ pcs.forEach(function(pc,i){CFG.place(pc,D[i],src[i]);var d=D[i];
+  CFG.keys.forEach(function(k){d.style[k]=cs[k];});
+  d.style.letterSpacing=ls+'em';d.style.lineHeight=lh;d.style.wordSpacing='normal';pc.classList.add('pq7on');});
+ D[0].style.fontSize=REF+'px';D[0].appendChild(ms);var cache={};function wd(t){if(cache[t]==null){ms.textContent=t;cache[t]=ms.getBoundingClientRect().width;}return cache[t];}
+ var pick=null;
+ for(var f=f0*(CFG.maxScale||1);f>=f0*CFG.minScale-1e-6;f-=.25){var k=f/REF,res=[],ok=true,tot=0;
+  for(var i=0;i<pcs.length;i++){var Wr=W[i]/k,best=null;
+   CFG.C[i].forEach(function(T){var words=T.split(' '),n=words.length;for(var x=1;x<n-1;x++)for(var y=x+1;y<n;y++){
+     var L=[words.slice(0,x).join(' '),words.slice(x,y).join(' '),words.slice(y).join(' ')];if(WEAK.test(' '+L[0])||WEAK.test(' '+L[1]))continue;
+     var w=L.map(wd),mn=Math.min.apply(null,w),mx=Math.max.apply(null,w);if(mx>Wr)continue;var full=mn/Wr,ev=mn/mx;
+     var sc=full*3+ev;if(!best||sc>best.sc)best={sc:sc,L:L,full:full};}});
+   if(!best){ok=false;break;}res.push(best);tot+=best.sc;}
+  if(!ok)continue;var mnFull=Math.min.apply(null,res.map(function(r){return r.full;}));
+  var score=tot/pcs.length+mnFull*3-Math.abs(f0-f)/f0*6;
+  if(!pick||score>pick.score)pick={score:score,res:res,f:f};}
+ ms.remove();
+ if(!pick){pcs.forEach(function(pc){pc.classList.remove('pq7on');});return;}
+ window.__r7pqDbg={W:W,f0:f0,f:pick.f,res:pick.res};
+ D.forEach(function(d,i){d.style.fontSize=pick.f.toFixed(2)+'px';var sp=d.children;for(var j=0;j<3;j++){if(sp[j].textContent!==pick.res[i].L[j])sp[j].textContent=pick.res[i].L[j];}});
+}
+window.__r7pq=layout;var tm;function sch(t){clearTimeout(tm);tm=setTimeout(layout,t||0);}
+layout();addEventListener('resize',function(){sch(90);});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(layout);
+addEventListener('load',function(){layout();[400,1000,1700,2600,3800,5200].forEach(function(t){setTimeout(layout,t);});});
+}catch(e){if(window.console)console.warn('r7 personas',e);}})();
 </script>
