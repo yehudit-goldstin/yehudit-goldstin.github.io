@@ -45,6 +45,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 }catch(e){}})();</script>
 
 <title>Give It – Case Study</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400..800&family=Space+Grotesk:wght@500&display=swap" rel="stylesheet">
 <style>
 /* Layout: same structure as the Eventy case study, in Give It colors */
@@ -2586,6 +2587,8 @@ function layout(){
  var on=innerWidth>=769;tl.classList.toggle('tl7on',on);if(!on)return;
  if(!WB['Market research'])measureAll();
  var cr=tl.getBoundingClientRect(),cs=getComputedStyle(tl),pr=parseFloat(cs.paddingRight)||0;
+ /* round 11: start from the even columns every time (the spread below is worked out from them) */
+ if(tl.style.getPropertyValue('grid-template-columns'))tl.style.removeProperty('grid-template-columns');
  var sm=li.map(function(l){return l.querySelector(':scope > small')||l;});
  var x=sm.map(function(e){return e.getBoundingClientRect().left;});
  var innerR=cr.right-pr;
@@ -2611,9 +2614,17 @@ function layout(){
  if(!best)best={S:[C[0][C[0].length-1],C[1][C[1].length-1],C[2][C[2].length-1]],f:11,ft:11.9,tp:[T[0][0],T[1][T[1].length-1],T[2][0]]};
  tl.style.setProperty('--t7f',best.f.toFixed(2)+'px');tl.style.setProperty('--t7t',best.ft.toFixed(2)+'px');
  box.forEach(function(d,i){var b=d.querySelector('.tl7-b'),sp=d.querySelectorAll('.tl7-p span');if(b.textContent!==best.tp[i])b.textContent=best.tp[i];if(sp[0].textContent!==best.S[i][0])sp[0].textContent=best.S[i][0];if(sp[1].textContent!==best.S[i][1])sp[1].textContent=best.S[i][1];});
+ /* round 11, narrower laptops (1001-1399px): the three steps spread across the card, the same room between them,
+    and the last step ends near the right edge (about 1.25x the room on the left) */
+ var sp11=null,rw11=window.__r3realW?__r3realW():innerWidth;
+ if(innerWidth>=1001&&rw11<=1399){var k11=best.f/REF,kt11=best.ft/REF,L0=x[0]-cr.left,ww=[0,1,2].map(function(i){return Math.max(WP[best.S[i][0]]*k11,WP[best.S[i][1]]*k11,WB[best.tp[i]]*kt11,sm[i]!==tl?sm[i].getBoundingClientRect().width:0);});
+  var A=cr.width-L0-Math.round(L0*1.25)-(parseFloat(cs.paddingLeft)||0)+L0,g=(A-ww[0]-ww[1]-ww[2])/2;
+  /* only when it gives more room between the steps than the even columns did */
+  if(g>Math.max(26,best.f*2.3)){tl.style.setProperty('grid-template-columns',(ww[0]+g).toFixed(1)+'px '+(ww[1]+g).toFixed(1)+'px '+Math.ceil(ww[2]+2)+'px','important');sp11=ww[2];}}
  /* the line: icon to icon, and after the last icon to the end of the last step's text */
  cr=tl.getBoundingClientRect();var ic=li.map(function(l){return (l.querySelector('.tl-m')||l).getBoundingClientRect();});
  var end=Math.max(rr(box[2].querySelector('.tl7-b')),rr(box[2].querySelector('.tl7-p')));
+ if(sp11!=null)end=(li[2].querySelector(':scope > small')||li[2]).getBoundingClientRect().left+sp11;
  var bl=parseFloat(cs.borderLeftWidth)||0,bt=parseFloat(cs.borderTopWidth)||0;
  lns.forEach(function(ln,i){var L=ic[i].right+4,R=i<2?ic[i+1].left-4:end;ln.style.left=(L-cr.left-bl).toFixed(1)+'px';ln.style.width=Math.max(0,R-L).toFixed(1)+'px';ln.style.top=(ic[i].top+ic[i].height/2-1-cr.top-bt).toFixed(1)+'px';});
  lastH=tl.offsetHeight;lastW=cr.width;
@@ -2666,29 +2677,39 @@ B2=[" and all in one place.",", with everything in one place.",", with the whole
 A.forEach(function(a){A2.forEach(function(a2){B1.forEach(function(b1){B2.forEach(function(b2){var t=a+a2+" It also makes buying"+b1+" simple"+b2;if(OV.indexOf(t)<0)GEN.push(t);});});});});})();
 var d=document.createElement('div');d.className='ov7';src0.parentNode.insertBefore(d,src0.nextSibling);
 var ms=document.createElement('span');ms.style.cssText='position:absolute;visibility:hidden;white-space:nowrap;display:inline-block;left:0;top:0';
-function wrap(words,W,wd){var L=[],cur=[],cw=0;for(var i=0;i<words.length;i++){var t=cur.length?cur.join(' ')+' '+words[i]:words[i];var w=wd(t);if(w>W&&cur.length){L.push(cur.join(' '));cur=[words[i]];}else cur.push(words[i]);}if(cur.length)L.push(cur.join(' '));return L;}
+var CV=document.createElement('canvas').getContext('2d'),lastKey='';
+/* round 10: text widths from the canvas (no page re-layout per word) and nothing recomputed unless something it depends on has changed */
 function layout(){
- var on=innerWidth>=769;g.classList.remove('ov7on');if(!on)return;
- var src=[].slice.call(col.querySelectorAll(':scope > p:not(.mo2), :scope > .r3ov')).filter(function(e){return e.getClientRects().length;}).pop();if(!src)return;
+ var on=innerWidth>=769;if(!on){g.classList.remove('ov7on');lastKey='';return;}
+ var srcs=[].slice.call(col.querySelectorAll(':scope > p:not(.mo2), :scope > .r3ov'));
+ var sm=document.querySelector('.summary:not(.diffc)'),vb=sm&&sm.querySelectorAll('.sc')[2];
+ var key=[innerWidth,document.fonts&&document.fonts.status,srcs.map(function(e){return (e.getAttribute('style')||'')+'#'+e.className;}).join('/'),vb?Math.round(vb.getBoundingClientRect().width):0].join('|');
+ if(key===lastKey)return;
+ g.classList.remove('ov7on');
+ var src=srcs.filter(function(e){return e.getClientRects().length;}).pop();if(!src){lastKey=key;return;}
  var cs=getComputedStyle(src),W=src.getBoundingClientRect().width-(parseFloat(cs.paddingLeft)||0)-(parseFloat(cs.paddingRight)||0);
  ['fontSize','letterSpacing','lineHeight','color','fontWeight','fontFamily','wordSpacing','marginTop','marginBottom','textAlign'].forEach(function(k){d.style[k]=cs[k];});
  /* laptops (up to the 16-inch width): the lines run three quarters of the way across the yellow Value box below */
- var lap=innerWidth>=1001&&(window.__bw?__bw():innerWidth)<1600,sm=document.querySelector('.summary:not(.diffc)'),vb=sm&&sm.querySelectorAll('.sc')[2];
+ var lap=innerWidth>=1001&&(window.__bw?__bw():innerWidth)<1600;
  if(lap&&vb&&vb.getClientRects().length){var vr=vb.getBoundingClientRect(),L0=src.getBoundingClientRect().left;var W2=vr.left+vr.width*.75-L0;if(W2>W*.8&&W2<W*2)W=W2;}
  d.style.maxWidth=W.toFixed(1)+'px';
  g.classList.add('ov7on');
- d.appendChild(ms);var cache={};function wd0(t){if(cache[t]==null){ms.textContent=t;cache[t]=ms.getBoundingClientRect().width;}return cache[t];}
- var SP=wd0('x x')-wd0('xx');function wd(t){var ws=t.split(' '),w=0;for(var q=0;q<ws.length;q++)w+=wd0(ws[q]);return w+SP*(ws.length-1);}
+ CV.font=cs.fontStyle+' '+cs.fontWeight+' '+cs.fontSize+' '+cs.fontFamily;var lsp=parseFloat(cs.letterSpacing)||0,cache={};
+ function wd0(t){var v=cache[t];if(v==null){v=CV.measureText(t).width+lsp*t.length;cache[t]=v;}return v;}
+ var SP=wd0('x x')-wd0('xx');
+ var RX=lap?/\s(a|an|of|like|to|It|the|by|and|for|in|with|as)$/:/\s(a|an|of|like)$/i;
  var best=null;
- (lap?OV.concat(GEN):OV).forEach(function(T){var words=T.split(' ');
-  for(var Wp=W;Wp>=W*.72;Wp-=1.5){var L=wrap(words,Wp,wd);if(L.length!==4)continue;var ws=L.map(wd);
-   /* no line ends on a lone small word */
-   var bad=L.slice(0,3).some(function(l){return (lap?/\s(a|an|of|like|to|It|the|by|and|for|in|with|as)$/:/\s(a|an|of|like)$/i).test(l);});
-   var mn=Math.min.apply(null,ws),mx=Math.max.apply(null,ws);
+ (lap?OV.concat(GEN):OV).forEach(function(T){var words=T.split(' '),ww=words.map(wd0),n=words.length,seen={};
+  for(var Wp=W;Wp>=W*.72;Wp-=3){
+   var br=[],lw=[],cur=0,cnt=0,st=0;for(var q=0;q<n;q++){var add=cnt?cur+SP+ww[q]:ww[q];if(add>Wp&&cnt){br.push(q);lw.push(cur);cur=ww[q];cnt=1;}else{cur=add;cnt++;}}lw.push(cur);
+   if(lw.length!==4)continue;var k2=br.join(',');if(seen[k2])continue;seen[k2]=1;
+   var L=[words.slice(0,br[0]).join(' '),words.slice(br[0],br[1]).join(' '),words.slice(br[1],br[2]).join(' '),words.slice(br[2]).join(' ')];
+   var bad=L.slice(0,3).some(function(l){return RX.test(l);});
+   var mn=Math.min.apply(null,lw),mx=Math.max.apply(null,lw);
    var sc=(mn/mx>=.9?10:0)+(bad?0:5)+(mn/mx)*4-Math.abs(mx/W-.98)*8-Math.max(0,mx/W-1)*40;
    if(!best||sc>best.sc)best={sc:sc,L:L};}
  });
- ms.remove();
+ lastKey=key;
  if(!best){g.classList.remove('ov7on');return;}
  var html=best.L.map(function(l){var s=document.createElement('span');s.textContent=l;return s.outerHTML;}).join('');
  if(d.innerHTML!==html)d.innerHTML=html;
@@ -2719,9 +2740,10 @@ var CFG={C:[["Is the money we give for the teachers’ gift really being spent w
 var pcs=[].slice.call(document.querySelectorAll('.pcs .pc'));if(pcs.length!==CFG.C.length)return;
 var WEAK=/\s(a|an|the|to|of|for|with|in|on|at|by|and|or|my|I|I’ll|is)$/i,REF=100;
 var D=pcs.map(function(pc){var d=document.createElement('div');d.className='pq7';d.innerHTML='<span></span><span></span><span></span>';return d;});
-var ms=document.createElement('span');ms.style.cssText='position:absolute;visibility:hidden;white-space:nowrap;display:inline-block;left:0;top:0';
+var CV=document.createElement('canvas').getContext('2d'),LK='';var ms=document.createElement('span');ms.style.cssText='position:absolute;visibility:hidden;white-space:nowrap;display:inline-block;left:0;top:0';
 function wrap(words,W,wd){var L=[],cur=[];for(var i=0;i<words.length;i++){var t=cur.length?cur.join(' ')+' '+words[i]:words[i];if(wd(t)>W&&cur.length){L.push(cur.join(' '));cur=[words[i]];}else cur.push(words[i]);}if(cur.length)L.push(cur.join(' '));return L;}
 function layout(){
+ var key=innerWidth+'|'+(document.fonts&&document.fonts.status)+'|'+[].map.call(document.querySelectorAll('.pcs .pc .r4pqt,.pcs .pc > .pc-q'),function(e){return (e.getAttribute('style')||'')+'#'+e.className;}).join('/');if(key===LK)return;LK=key;
  pcs.forEach(function(pc){pc.classList.remove('pq7on');});
  var src=pcs.map(CFG.src);if(src.some(function(e){return !e;}))return;
  var cs=getComputedStyle(src[0]),f0=parseFloat(cs.fontSize),lh=(parseFloat(cs.lineHeight)/f0)||1.35,ls=(parseFloat(cs.letterSpacing)||0)/f0;
@@ -2729,7 +2751,7 @@ function layout(){
  pcs.forEach(function(pc,i){CFG.place(pc,D[i],src[i]);var d=D[i];
   CFG.keys.forEach(function(k){d.style[k]=cs[k];});
   d.style.letterSpacing=ls+'em';d.style.lineHeight=lh;d.style.wordSpacing='normal';pc.classList.add('pq7on');});
- D[0].style.fontSize=REF+'px';D[0].appendChild(ms);var cache={};function wd(t){if(cache[t]==null){ms.textContent=t;cache[t]=ms.getBoundingClientRect().width;}return cache[t];}
+ CV.font=cs.fontStyle+' '+cs.fontWeight+' '+REF+'px '+cs.fontFamily;var cache={},lsR=ls*REF;function wd(t){var v=cache[t];if(v==null){v=CV.measureText(t).width+lsR*t.length;cache[t]=v;}return v;}
  var pick=null;
  for(var f=f0*(CFG.maxScale||1);f>=f0*CFG.minScale-1e-6;f-=.25){var k=f/REF,res=[],ok=true,tot=0;
   for(var i=0;i<pcs.length;i++){var Wr=W[i]/k,best=null;
@@ -2741,7 +2763,7 @@ function layout(){
   if(!ok)continue;var mnFull=Math.min.apply(null,res.map(function(r){return r.full;}));
   var score=tot/pcs.length+mnFull*3-Math.abs(f0-f)/f0*6;
   if(!pick||score>pick.score)pick={score:score,res:res,f:f};}
- ms.remove();
+
  if(!pick){pcs.forEach(function(pc){pc.classList.remove('pq7on');});return;}
  window.__r7pqDbg={W:W,f0:f0,f:pick.f,res:pick.res};
  D.forEach(function(d,i){d.style.fontSize=pick.f.toFixed(2)+'px';var sp=d.children;for(var j=0;j<3;j++){if(sp[j].textContent!==pick.res[i].L[j])sp[j].textContent=pick.res[i].L[j];}});
@@ -2774,7 +2796,7 @@ addEventListener('load',function(){layout();[400,1000,1700,2600,3800,5200].forEa
 (function(){try{
 var ARW='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>';
 var NOTCH='<svg class="r3t-n" viewBox="0 0 30 56" preserveAspectRatio="none" aria-hidden="true"><path d="M0 5.2C6 9.4 10 19 15 19S24 9.4 30 5.2V50.8C24 46.6 20 37 15 37S6 46.6 0 50.8Z"/></svg>';
-var WORDS=['Try it yourself','Give it a try','Take it for a spin','Try it for real','Last but not least'];
+var WORDS=['Try it yourself','Give it a try','Take a spin','Try it for real','Try the last one'];
 var A=[].slice.call(document.querySelectorAll('.fts > article.ft'));
 A.forEach(function(ft,i){var t=ft.querySelector('.ft-txt');if(!t||t.querySelector('.r3try'))return;
  var a=document.createElement('a'),wd=WORDS[i%WORDS.length],u=ft.getAttribute('data-proto');a.className='r3try k'+(i+1);a.setAttribute('aria-label',wd);
@@ -2816,7 +2838,7 @@ var RT=[
  {2:[["Generic search results that ignore","the user’s interests, location or age."],["Generic search results that ignore","the user’s interests and location."],["Generic results that ignore the","user’s interests, location or age."],["Generic results that ignore","the user’s interests and age."],["Generic results that ignore","the user’s interests."]],
   3:[["Search shows generic gifts","that ignore the user’s","interests, location and age."],["Search shows generic","gifts that ignore the user’s","interests, location or age."],["Generic search results","that ignore the user’s","interests, place and age."],["Generic search results","that ignore the user’s","interests and age."],["Generic results","that ignore the","user’s interests."]]},
  {2:[["Automatic reminders for everyone","and smart tracking of the money."],["Auto reminders for everyone and","smart tracking of money collected."],["Auto reminders for everyone","and smart tracking of money."],["Auto reminders for all","and smart money tracking."]],
-  3:[["Automatic reminders for","everyone and smart tracking","of the money collected."],["Automatic reminders","for everyone and smart","tracking of the money."],["Automatic reminders","and smart tracking of","the money collected."],["Auto reminders for","everyone and smart","tracking of money."],["Auto reminders","and smart money","tracking."]]},
+  3:[["Automatic reminders for","everyone and smart tracking","of the money collected."],["Automatic reminders","for everyone and smart","tracking of the money."],["Automatic reminders","and smart tracking of","the money collected."],["Auto reminders for","everyone and smart","tracking of money."],["Auto reminders","and smart tracking","of the money."],["Auto reminders","for all and smart","money tracking."],["Reminders for all","and smart tracking","of the money."],["Reminders","and smart","money tracking."]]},
  {2:[["The recipient scrolls a long list, and","many of them don’t really suit them."],["The recipient scrolls a long list,","and many options don’t suit them."],["A long list to scroll, and many","options don’t really suit them."],["A long list to scroll, and","many options don’t fit."]],
   3:[["A long list of options to","scroll, and some of the","options don’t fit their taste."],["A long list of options","to scroll, and some of","them don’t fit their taste."],["A long list of options","to scroll, and some","don’t fit their taste."],["A long list to scroll,","and some options","don’t fit their taste."],["A long list to","scroll, and some","options don’t fit."]]}];
 var cells=[].slice.call(document.querySelectorAll('#story .rt .rt-row > p.ok, #story .rt .rt-row > p.no'));
@@ -2848,5 +2870,44 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){sch
 /* round 10, Let's work together (16-inch laptops and desktop windows of that size, 1400-1728px): same text size, a little less room inside each button */
 @media (min-width:1400px) and (max-width:1728px){
   html:root body #contact.contact.contact .links a{padding:8.5px 21px!important}
+}
+</style>
+
+<script id="r11-dbg">
+/* round 11: add ?check to the address to see the window facts the layout uses (for comparing a desktop with a laptop) */
+(function(){try{if(!/[?&](check|dbg)\b/.test(location.search))return;
+function show(){var b=document.getElementById('r11dbg');if(!b){b=document.createElement('div');b.id='r11dbg';b.style.cssText='position:fixed;left:10px;bottom:10px;z-index:2147483647;background:#111;color:#fff;font:13px/1.5 monospace;padding:10px 12px;border-radius:8px;opacity:.92;pointer-events:none;white-space:pre';document.body.appendChild(b);}
+ var rw=window.__r3realW?__r3realW():innerWidth,ua=navigator.userAgent,br=/Edg\//.test(ua)?'Edge':/Chrome\//.test(ua)?'Chrome':/Firefox\//.test(ua)?'Firefox':/Safari\//.test(ua)?'Safari':'other';
+ b.textContent='window width: '+rw+'px\nlayout width: '+innerWidth+'px (page '+document.documentElement.clientWidth+'px)\nlayout used: '+(rw>1728?'desktop (wider than 16-inch)':rw>=1400?'16-inch laptop':rw>=1001?'laptop':rw>=769?'tablet':'phone')+'\npixel ratio: '+devicePixelRatio+'\nbrowser zoom: '+(outerWidth&&innerWidth?Math.round(outerWidth/rw*100)+'% (approx.)':'?')+'\nscroll bar takes room: '+(document.documentElement.classList.contains('sb-classic')?'yes (hidden up to 1728px)':'no')+'\nbrowser: '+br+'\nfonts: '+(document.fonts?document.fonts.status:'?');}
+addEventListener('load',show);addEventListener('resize',show);setInterval(show,1500);
+}catch(e){}})();
+</script>
+
+<style id="r11-try">
+/* round 11: the "Try it" buttons hug their words (the same room on both sides of every label), and are a little smaller; the words keep their size */
+html:root body .r3try.r3try{height:48px!important}
+html:root body .r3try.r3try .r3t-t{width:auto!important;height:48px!important;padding:0 20px!important}
+html:root body .r3try.r3try .r3t-c{width:48px!important;height:48px!important}
+html:root body .r3try.r3try .r3t-n{width:26px!important;height:48px!important;margin:0 -10px!important}
+html:root body .r3try.r3try .r3t-c svg{width:22px;height:22px}
+</style>
+
+<style id="r11-contact">
+/* round 11, Let's work together on laptops and tablets (769-1728px): about 1.6x less room inside each button, and the buttons a little closer together; the text keeps its size */
+@media (min-width:769px) and (max-width:1728px){
+  html:root body #contact.contact.contact .links a{padding:6px 14px!important;min-height:0!important}
+  html:root body #contact.contact.contact .links{gap:10px!important}
+}
+</style>
+
+<style id="r11-gi">
+/* round 11, narrower laptops (1001-1399px): section titles and the lines under them a little smaller, the same sizes as in Eventy, with a little less room between them */
+@media (min-width:1001px) and (max-width:1399px){
+  html:root body section.sec h2{zoom:.925}
+  html:root body .r3sb.r3sb{font-size:22px!important;line-height:1.6!important;margin-top:2px!important}
+}
+/* 16-inch laptops and desktop windows of that size (1400-1728px): overview the same size as in Eventy */
+@media (min-width:1400px) and (max-width:1728px){
+  html body section.idea .grid .r3ov{font-size:22px!important}
 }
 </style>

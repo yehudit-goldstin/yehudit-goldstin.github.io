@@ -51,6 +51,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Eventy – Case Study</title>
 <link rel="preload" as="image" href="img3/guests-1200.png" imagesrcset="img3/guests-800.png 800w, img3/guests-1200.png 1200w, img3/guests-1600.png 1600w, img3/guests.png 1920w" imagesizes="1920px" fetchpriority="high">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;500;600;700&family=Assistant:wght@400;500;700&family=Space+Grotesk:wght@500&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -2271,7 +2272,9 @@ __r2a.add(function(A){var w=innerWidth;if(w<=768||w>=1800)return;
 (function(){var WEAK=/^(and|or|the|a|an|to|of|for|with|in|on|at|by|as|&|so|but|is|are|from|into|than|their|your|its|our|my|we|all|every|each)$/i,WEAK_I=/^I$/;
 function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;');}
 function measurer(el){var p=document.createElement('span');p.style.cssText='position:absolute;visibility:hidden;white-space:pre;left:0;top:0;font:inherit;letter-spacing:inherit;word-spacing:inherit;text-transform:inherit;font-feature-settings:inherit';
- el.appendChild(p);var c={};function m(s){if(c[s]==null){p.textContent=s;c[s]=p.getBoundingClientRect().width;}return c[s];}
+ el.appendChild(p);/* round 11 (speed): one shared store of measured widths per type setting, so a word is measured once, not on every pass */
+ var cs=getComputedStyle(p),fk=[cs.fontStyle,cs.fontWeight,cs.fontSize,cs.fontFamily,cs.letterSpacing,cs.wordSpacing,cs.textTransform,cs.fontFeatureSettings,document.fonts?document.fonts.status:''].join('|');
+ var MC=window.__r11mc||(window.__r11mc={}),c=MC[fk]||(MC[fk]={});function m(s){if(c[s]==null){p.textContent=s;c[s]=p.getBoundingClientRect().width;}return c[s];}
  var sp=m('x x')-2*m('x');return {w:m,sp:sp,done:function(){p.remove();}};}
 /* every way to cut the words of t into n lines that follows the rules */
 function splits(words,n){var out=[];(function rec(i,k,acc){if(k===1){out.push(acc.concat([[i,words.length]]));return;}for(var j=i+1;j<=words.length-(k-1);j++)rec(j,k-1,acc.concat([[i,j]]));})(0,n,[]);return out;}
@@ -2397,14 +2400,27 @@ function dfFit(){if(!WIDE())return;fitSet(dv,2,[.06,.055,.05,.045,.04,.035,.03],
 
 /* ---------- a shared fitter: N lines, every line nearly as long as the box allows, clean breaks, the airiest spacing that works for the whole row ---------- */
 function fitSet(items,N,LS,minFill){if(!items.length)return;var best=null;
+ /* round 11 (speed): nothing to fit while a box is hidden or has no width */
+ if(items.some(function(x){return !x.el.getClientRects().length||!(x.avail?x.avail():x.el.clientWidth);}))return;
+ /* round 11 (speed): the same boxes, type and fonts as last time give the same answer, so reuse it instead of measuring every wording again */
+ var K11=[N,innerWidth,document.fonts?document.fonts.status:''].concat(items.map(function(x){var cs=getComputedStyle(x.el);return (x.avail?Math.round(x.avail()):x.el.clientWidth)+'/'+cs.fontSize+'/'+cs.fontFamily.length;})).join('|');
+ var H11=items[0].el;K11+='|'+items.length+'|'+LS.join(',');if(H11._k11===K11&&H11._r11){items.forEach(function(x,i){x.el.style.letterSpacing=H11._r11.ls;var h=nb(H11._r11.c[i]);if(x.el.innerHTML!==h)x.el.innerHTML=h;});return;}
  for(var j=0;j<LS.length;j++){var pick=[],all=true;
   items.forEach(function(x){var el=x.el;el.style.letterSpacing=LS[j]+'em';var A=x.avail?x.avail():el.clientWidth,bt=null;
-   var alt=null;x.C.forEach(function(c){el.innerHTML=nb(c);var L=wordLines(el);var mn=1e9,mx=0;L.forEach(function(l){mn=Math.min(mn,l.r-l.l);mx=Math.max(mx,l.r-l.l);});
+   /* round 11 (speed): a quick estimate first; wordings that cannot make N lines in this box are only tried if nothing else fits */
+   var cs11=getComputedStyle(el),cv11=fitSet._cv||(fitSet._cv=document.createElement('canvas').getContext('2d')),ls11=parseFloat(cs11.letterSpacing)||0;cv11.font=cs11.fontStyle+' '+cs11.fontWeight+' '+cs11.fontSize+' '+cs11.fontFamily;
+   function est11(t){return cv11.measureText(t).width+ls11*t.length;}
+   var later=[];
+   function one(c){el.innerHTML=nb(c);var L=wordLines(el);var mn=1e9,mx=0;L.forEach(function(l){mn=Math.min(mn,l.r-l.l);mx=Math.max(mx,l.r-l.l);});
     if(L.length===N&&cleanBreaks(L)&&mx<=A+1){var sc=mn/A+c.length*.0003;if(!bt||sc>bt.sc)bt={c:c,sc:sc};}
-    else{var pen=Math.abs(L.length-N)*2+(L.length>N?1:0)+(cleanBreaks(L)?0:1);if(!alt||pen<alt.pen)alt={c:c,pen:pen,sc:-1-pen};}});
+    else{var pen=Math.abs(L.length-N)*2+(L.length>N?1:0)+(cleanBreaks(L)?0:1);if(!alt||pen<alt.pen)alt={c:c,pen:pen,sc:-1-pen};}}
+   var alt=null;x.C.forEach(function(c){var ws=c.split(/\s+/),tw=est11(c),mw=0;for(var q=0;q<ws.length;q++)mw=Math.max(mw,est11(ws[q]+(ws[q+1]?' '+ws[q+1]:'')));
+    if(tw>N*A*1.04+8||tw<(N-1)*(A-mw)*.96-8){later.push(c);return;}one(c);});
+   if(!bt&&later.length){/* only the few wordings whose estimate comes closest to N lines */var pk=later.map(function(c,i){return {c:c,i:i,d:Math.abs(est11(c)/A-(N-.5))};}).sort(function(a,b){return a.d-b.d;}).slice(0,6);if(later[0]===x.C[0]&&!pk.some(function(o){return o.i===0;}))pk.push({c:later[0],i:0});pk.sort(function(a,b){return a.i-b.i;}).forEach(function(o){one(o.c);});}
    if(!bt)bt=alt;pick.push(bt);if(!bt||bt.sc<minFill)all=false;});
   var tot=pick.reduce(function(a,b){return a+(b?b.sc:-5);},0);if(!best||tot>best.tot)best={tot:tot,j:j,pick:pick};if(all)break;}
- items.forEach(function(x,i){x.el.style.letterSpacing=LS[best.j]+'em';var b=best.pick[i];x.el.innerHTML=nb(b?b.c:x.C[0]);});}
+ items.forEach(function(x,i){x.el.style.letterSpacing=LS[best.j]+'em';var b=best.pick[i];x.el.innerHTML=nb(b?b.c:x.C[0]);});
+ H11._k11=K11;H11._r11={ls:LS[best.j]+'em',c:items.map(function(x,i){var b=best.pick[i];return b?b.c:x.C[0];})};}
 function cloneAfter(src,cls,tag){var d=document.createElement(tag||'div');d.className=cls;d.innerHTML=nb((src.querySelector('.text-desktop')||src).textContent.trim());src.parentNode.insertBefore(d,src.nextSibling);return d;}
 
 /* ---------- 02 personas: larger quotes in three long lines ---------- */
@@ -2449,11 +2465,13 @@ CL=CL.map(function(a,i){return U(a,[["Fast guest import from Excel or the phone.
 var CV=[];qa('.comp .cc .lt').forEach(function(l,i){if(!CL[i])return;var d=cloneAfter(l,'r3lt','span');CV.push({el:d,src:l,C:CL[i]});});
 function competitors(){qa('.comp .cc .li').forEach(function(li){if(WIDE())lock(li,{'translate':'none'});else unlock(li);});if(!WIDE()||!CV.length)return;CV.forEach(function(x){/* round 9: larger text (20px) on every laptop and desktop width, still three lines */x.el.style.fontSize='20px';x.el.style.lineHeight='31px';});
  /* round 9: every card may wrap while it is measured, so cards fitted for a wider window cannot hold the row wide after the window narrows */CV.forEach(function(x){x.el.style.whiteSpace='';});
- CV.forEach(function(x){x.el.style.whiteSpace='';x.el.style.letterSpacing='.035em';x.el.style.flex='1 1 0';x.el.style.minWidth='0';var A=x.el.clientWidth-1,F=window.__r4fit;
+ /* round 11 (speed): on laptops (1001px up to 16-inch) the round-10 overlay sets these lines, so the hidden copy just keeps its first wording instead of trying them all */
+ var OV11=innerWidth>=1001&&(window.__bw?__bw():innerWidth)<1600&&!window.__r11ovfail;
+ CV.forEach(function(x){x.el.style.whiteSpace='';x.el.style.letterSpacing='.035em';x.el.style.flex='1 1 0';x.el.style.minWidth='0';if(OV11){var h0=nb(x.C[0]);if(x.el.innerHTML!==h0)x.el.innerHTML=h0;return;}var A=x.el.clientWidth-1,F=window.__r4fit;
   var r=F&&F(x.el,x.C,{n:3,score:function(W){if(W[0]>A||W[1]>A||W[2]>A)return Infinity;return (A-W[0])+(A-W[1])+Math.max(0,.7*A-W[2])*2+(A-W[2])*.15;}});
   if(!r){x.el.style.whiteSpace='';fitSet([x],3,[.045,.04,.035,.03],.8);}});
  /* twice the room between the plus and the minus */
- qa('.comp .cc').forEach(function(cc){var li=qa('.li',cc);if(li.length<2)return;var a=q('.r3lt',li[0]),b=q('.r3lt',li[1]);if(!a||!b)return;lock(li[1],{'margin-top':'12px'});var v=firstCap(b)-lastBase(a);lock(li[1],{'margin-top':(12+v).toFixed(1)+'px'});});}
+ qa('.comp .cc').forEach(function(cc){var li=qa('.li',cc);if(li.length<2)return;var a=q('.r3lt',li[0]),b=q('.r3lt',li[1]);if(!a||!b)return;if(OV11){var a2=q('.lt10',li[0]),b2=q('.lt10',li[1]);if(a2&&b2&&a2.getClientRects().length&&b2.getClientRects().length){a=a2;b=b2;}}lock(li[1],{'margin-top':'12px'});var v=firstCap(b)-lastBase(a);lock(li[1],{'margin-top':(12+v).toFixed(1)+'px'});});}
 
 
 /* ---------- 06 design system: H1 starts on the top line of the dark swatch and the icons; Caption ends on the bottom line of the yellow swatch and the icons ---------- */
@@ -2495,7 +2513,7 @@ function ctx(){if(!WIDE())return;var h=q('#story .sec.ctx h2'),u=q('#story .sec.
 /* ---------- 07: airier letters, and a "Try it yourself" button under each flow, its arrow toward the screen ---------- */
 var ARW='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>';
 var NOTCH='<svg class="r3t-n" viewBox="0 0 30 56" preserveAspectRatio="none" aria-hidden="true"><path d="M0 5.2C6 9.4 10 19 15 19S24 9.4 30 5.2V50.8C24 46.6 20 37 15 37S6 46.6 0 50.8Z"/></svg>';
-var WORDS=['Try it yourself','Give it a try','Take it for a spin','Try it for real','Last but not least'];
+var WORDS=['Try it yourself','Give it a try','Take a spin','Try it for real','Try the last one'];
 qa('.decs .dc').forEach(function(dc,i){var t=q(':scope > div:not(.frame)',dc),f=q(':scope > .frame',dc);if(!t||!f||q('.r3try',t))return;
  var a=document.createElement('a'),wd=WORDS[i%WORDS.length];a.className='r3try k'+(i+1);a.setAttribute('role','link');a.setAttribute('aria-disabled','true');a.setAttribute('aria-label',wd);
  a.innerHTML='<span class="r3t-t">'+wd+'</span>'+NOTCH+'<span class="r3t-c">'+ARW+'</span>';t.appendChild(a);});
@@ -2666,7 +2684,7 @@ function ov(){var de=document.documentElement,st=de.style;de.classList.remove('o
 var ALT=[["Events mean juggling guests, food, seating and transport.","Events juggle guests, food, seating and transport.","Events juggle guests, food, seats and rides."],["A fast, tech-driven flow: step by step, with full automation.","A fast, automated, step-by-step flow.","A fast, automated flow."],["Every event task in one place, synced with all the providers.","Every event task in one place, synced with providers.","All event tasks in one synced place."]];
 function lines(e){var r=document.createRange();r.selectNodeContents(e);var s={};[].forEach.call(r.getClientRects(),function(x){if(x.width>1)s[Math.round(x.top)]=1;});return Object.keys(s).length;}
 function two(){[].slice.call(document.querySelectorAll('.summary:not(.diffc) .sc p')).forEach(function(p,i){if(p._fit===95||p._fit===96)return;var t=p.querySelector('.text-desktop')||(p.children.length?null:p);if(!t)return;if(t._o!=null&&t._set){t.innerHTML=t._o;t._set=0;}if(!mq.matches||!ALT[i])return;if(t._o==null)t._o=t.innerHTML;if(lines(t)<=2)return;for(var k=0;k<ALT[i].length;k++){t.textContent=ALT[i][k];t._set=1;if(lines(t)<=2)return;}});}
-function inv(){var s=document.querySelector('.summary:not(.diffc)');if(!s)return;s.style.removeProperty('padding-top');if(!mq.matches)return;var pt=parseFloat(getComputedStyle(s).paddingTop)||0;if(pt>0)s.style.setProperty('padding-top',(pt*.75).toFixed(1)+'px','important');}
+function inv(){var s=document.querySelector('.summary:not(.diffc)');if(!s)return;s.style.removeProperty('padding-top');if(!mq.matches)return;var pt=parseFloat(getComputedStyle(s).paddingTop)||0;/* round 11: on laptops (up to the 16-inch width) twice this room under "You're invited to read" */if(pt>0)s.style.setProperty('padding-top',(pt*((innerWidth>=1001&&(window.__bw?__bw():innerWidth)<1600)?1.5:.75)).toFixed(1)+'px','important');}
 function at(e){return e.getBoundingClientRect().top+scrollY;}function hgt(e){return e.getBoundingClientRect().height;}
 function vb(c){if(!c)return null;var m=-1e9,T='rgba(0, 0, 0, 0)';[].forEach.call(c.querySelectorAll('*'),function(d){if(!(d instanceof HTMLElement)||!d.offsetHeight)return;var cs=getComputedStyle(d);if(d.firstElementChild&&cs.backgroundColor===T&&!(parseFloat(cs.borderBottomWidth)>0))return;var b=at(d)+hgt(d);if(b>m)m=b;});if(getComputedStyle(c).backgroundColor!==T)m=Math.max(m,at(c)+hgt(c));return m>-1e9?m:at(c)+hgt(c);}
 function h2(sec){var hs=sec?sec.querySelectorAll('h2'):[];for(var i=0;i<hs.length;i++)if(hs[i].offsetHeight)return hs[i];return null;}
@@ -3682,9 +3700,10 @@ var CFG={C:[["“I want one place to see who’s coming and what every single gu
 var pcs=[].slice.call(document.querySelectorAll('.pcs .pc'));if(pcs.length!==CFG.C.length)return;
 var WEAK=/\s(a|an|the|to|of|for|with|in|on|at|by|and|or|my|I|I’ll|is)$/i,REF=100;
 var D=pcs.map(function(pc){var d=document.createElement('div');d.className='pq7';d.innerHTML='<span></span><span></span><span></span>';return d;});
-var ms=document.createElement('span');ms.style.cssText='position:absolute;visibility:hidden;white-space:nowrap;display:inline-block;left:0;top:0';
+var CV=document.createElement('canvas').getContext('2d'),LK='';var ms=document.createElement('span');ms.style.cssText='position:absolute;visibility:hidden;white-space:nowrap;display:inline-block;left:0;top:0';
 function wrap(words,W,wd){var L=[],cur=[];for(var i=0;i<words.length;i++){var t=cur.length?cur.join(' ')+' '+words[i]:words[i];if(wd(t)>W&&cur.length){L.push(cur.join(' '));cur=[words[i]];}else cur.push(words[i]);}if(cur.length)L.push(cur.join(' '));return L;}
 function layout(){
+ var key=innerWidth+'|'+(document.fonts&&document.fonts.status)+'|'+[].map.call(document.querySelectorAll('.pcs .pc > .pc-q,.pcs .pc > .r3pq'),function(e){return (e.getAttribute('style')||'')+'#'+e.className;}).join('/');if(key===LK)return;LK=key;
  pcs.forEach(function(pc){pc.classList.remove('pq7on');});
  var src=pcs.map(CFG.src);if(src.some(function(e){return !e;}))return;
  var cs=getComputedStyle(src[0]),f0=parseFloat(cs.fontSize),lh=(parseFloat(cs.lineHeight)/f0)||1.35,ls=(parseFloat(cs.letterSpacing)||0)/f0;
@@ -3692,7 +3711,7 @@ function layout(){
  pcs.forEach(function(pc,i){CFG.place(pc,D[i],src[i]);var d=D[i];
   CFG.keys.forEach(function(k){d.style[k]=cs[k];});
   d.style.letterSpacing=ls+'em';d.style.lineHeight=lh;d.style.wordSpacing='normal';pc.classList.add('pq7on');});
- D[0].style.fontSize=REF+'px';D[0].appendChild(ms);var cache={};function wd(t){if(cache[t]==null){ms.textContent=t;cache[t]=ms.getBoundingClientRect().width;}return cache[t];}
+ CV.font=cs.fontStyle+' '+cs.fontWeight+' '+REF+'px '+cs.fontFamily;var cache={},lsR=ls*REF;function wd(t){var v=cache[t];if(v==null){v=CV.measureText(t).width+lsR*t.length;cache[t]=v;}return v;}
  var pick=null;
  for(var f=f0*(CFG.maxScale||1);f>=f0*CFG.minScale-1e-6;f-=.25){var k=f/REF,res=[],ok=true,tot=0;
   for(var i=0;i<pcs.length;i++){var Wr=W[i]/k,best=null;
@@ -3704,7 +3723,7 @@ function layout(){
   if(!ok)continue;var mnFull=Math.min.apply(null,res.map(function(r){return r.full;}));
   var score=tot/pcs.length+mnFull*3-Math.abs(f0-f)/f0*6;
   if(!pick||score>pick.score)pick={score:score,res:res,f:f};}
- ms.remove();
+
  if(!pick){pcs.forEach(function(pc){pc.classList.remove('pq7on');});return;}
  window.__r7pqDbg={W:W,f0:f0,f:pick.f,res:pick.res};
  D.forEach(function(d,i){d.style.fontSize=pick.f.toFixed(2)+'px';var sp=d.children;for(var j=0;j<3;j++){if(sp[j].textContent!==pick.res[i].L[j])sp[j].textContent=pick.res[i].L[j];}});
@@ -3776,8 +3795,10 @@ if(window.__tyRun)setTimeout(window.__tyRun,0);
 /* round 10 — competitors and overview (laptops 1001-1728px): own three / four even lines */
 html body .comp .cc .li .lt10{display:none}
 @media (min-width:1001px) and (max-width:1728px){
-  html body .comp .cc .li.lt10on > .lt,html body .comp .cc .li.lt10on > .r3lt{display:none!important}
-  html body .comp .cc .li.lt10on > .lt10{display:block;flex:1 1 0;min-width:0;white-space:nowrap}
+  /* the page's own text stays laid out (hidden), so its own fitting keeps working cheaply; the even lines sit exactly on top of it */
+  html body .comp .cc .li.lt10on{position:relative}
+  html body .comp .cc .li.lt10on > .r3lt{visibility:hidden!important}
+  html body .comp .cc .li.lt10on > .lt10{display:block;position:absolute;white-space:nowrap}
   html body .comp .cc .li .lt10 > span{display:block}
   html body section.idea .grid > div:not(.lab){position:relative}
   html body section.idea .grid.ov10on > div > p:not(.mo2),html body section.idea .grid.ov10on > div > .r3ov{position:absolute!important;left:0!important;top:0!important;visibility:hidden!important;pointer-events:none!important;margin:0!important}
@@ -3798,17 +3819,18 @@ var C=[["Imports guests fast from Excel or the phone.","Imports the guest list f
 ["Imported guest details are hard to edit later.","Imported guest info is hard to change later.","Rigid uploads make guest details hard to edit.","Guest details are hard to edit after an upload.","Imported guest details are hard to fix later.","Imported guest info is hard to edit later.","Imported guest info is hard to edit.","Imported guest details are hard to edit.","Guest details are hard to edit once imported."]];
 var WEAK=/\s(a|an|the|to|of|for|with|in|on|at|by|and|or|from|is|are|who|that)$/i,REF=100;
 var D=LIS.map(function(li){var d=document.createElement('span');d.className='lt10';d.innerHTML='<span></span><span></span><span></span>';li.appendChild(d);return d;});
-var ms=document.createElement('span');ms.style.cssText='position:absolute;visibility:hidden;white-space:nowrap;display:inline-block;left:0;top:0';
+var CV=document.createElement('canvas').getContext('2d'),LK='';var ms=document.createElement('span');ms.style.cssText='position:absolute;visibility:hidden;white-space:nowrap;display:inline-block;left:0;top:0';
 function on(){return innerWidth>=1001&&(window.__bw?__bw():innerWidth)<1600;}
 function layout(){
- LIS.forEach(function(li){li.classList.remove('lt10on');});if(!on())return;
+ var key=innerWidth+'|'+(document.fonts&&document.fonts.status)+'|'+[].map.call(document.querySelectorAll('.comp .cc .li > .r3lt,.comp .cc .li > .lt'),function(e){return (e.getAttribute('style')||'').replace(/height:[^;]*;?|overflow:[^;]*;?/g,'')+'#'+e.className;}).join('/');if(key===LK)return;LK=key;
+ LIS.forEach(function(li){li.classList.remove('lt10on');var r=li.querySelector(':scope > .r3lt');if(r){r.style.removeProperty('height');r.style.removeProperty('overflow');}});if(!on())return;
  var src=LIS.map(function(li){var a=[].slice.call(li.querySelectorAll(':scope > .r3lt, :scope > .lt')).filter(function(e){return e.getClientRects().length;});return a[0]||null;});
  if(src.some(function(e){return !e;}))return;
  var cs=getComputedStyle(src[0]),f0=parseFloat(cs.fontSize),lh=(parseFloat(cs.lineHeight)/f0)||1.55,ls=(parseFloat(cs.letterSpacing)||0)/f0;
  var W=LIS.map(function(li,i){return li.getBoundingClientRect().right-src[i].getBoundingClientRect().left-1;});
  LIS.forEach(function(li){li.classList.add('lt10on');});
  D.forEach(function(d){d.style.letterSpacing=ls+'em';d.style.lineHeight=lh;d.style.color=cs.color;d.style.fontWeight=cs.fontWeight;d.style.fontFamily=cs.fontFamily;});
- D[0].style.fontSize=REF+'px';D[0].appendChild(ms);var cache={};function wd(t){if(cache[t]==null){ms.textContent=t;cache[t]=ms.getBoundingClientRect().width;}return cache[t];}
+ CV.font=cs.fontStyle+' '+cs.fontWeight+' '+REF+'px '+cs.fontFamily;var cache={},lsR=ls*REF;function wd(t){var v=cache[t];if(v==null){v=CV.measureText(t).width+lsR*t.length;cache[t]=v;}return v;}
  var pick=null;
  for(var f=f0;f>=f0*.95-1e-6;f-=.25){var k=f/REF,res=[],ok=true,tot=0;
   for(var i=0;i<LIS.length;i++){var Wr=W[i]/k,best=null;
@@ -3819,9 +3841,10 @@ function layout(){
    if(!best){ok=false;break;}res.push(best);tot+=best.sc;}
   if(!ok)continue;var mnF=Math.min.apply(null,res.map(function(r){return r.full;}));var score=tot/LIS.length+mnF*4-(f0-f)/f0*30;
   if(!pick||score>pick.score)pick={score:score,res:res,f:f};}
- ms.remove();
- if(!pick){LIS.forEach(function(li){li.classList.remove('lt10on');});return;}
- D.forEach(function(d,i){d.style.fontSize=pick.f.toFixed(2)+'px';for(var j=0;j<3;j++){if(d.children[j].textContent!==pick.res[i].L[j])d.children[j].textContent=pick.res[i].L[j];}});
+
+ if(!pick){LIS.forEach(function(li){li.classList.remove('lt10on');});/* round 11: let the older fitter set these lines instead */if(!window.__r11ovfail){window.__r11ovfail=1;setTimeout(function(){try{if(window.__tyRun)__tyRun();}catch(e){}},0);}return;}
+ D.forEach(function(d,i){d.style.fontSize=pick.f.toFixed(2)+'px';for(var j=0;j<3;j++){if(d.children[j].textContent!==pick.res[i].L[j])d.children[j].textContent=pick.res[i].L[j];}
+  var sr=src[i];sr.style.removeProperty('height');d.style.left=sr.offsetLeft+'px';d.style.top=sr.offsetTop+'px';d.style.width=W[i].toFixed(1)+'px';sr.style.setProperty('height',d.offsetHeight+'px','important');sr.style.setProperty('overflow','hidden','important');});
 }
 window.__r10comp=layout;
 var tm;function sch(t){clearTimeout(tm);tm=setTimeout(layout,t||0);}
@@ -3840,10 +3863,11 @@ B=[" a simple, effortless experience with a clear solution for each one,"," a si
 C=[" all in one clear and smooth system."," all in one clearly defined, smooth system."," all living in one clearly defined system that is simple and smooth to use."," all in one clearly defined system that is smooth to use."," all in one clear system that is simple and smooth to use."," all gathered in one clearly defined and smooth system."," all in one clearly defined system that is simple and smooth to use."," all living together in one clear and smooth system."," all in a single, clearly defined and smooth system."," all in one clear, well-defined system that is smooth to use."];
 A.forEach(function(a){B.forEach(function(b){C.forEach(function(c){OV.push(a+b+c);});});});})();
 var d=document.createElement('div');d.className='ov10';src0.parentNode.insertBefore(d,src0.nextSibling);
-var ms=document.createElement('span');ms.style.cssText='position:absolute;visibility:hidden;white-space:nowrap;display:inline-block;left:0;top:0';
+var CV=document.createElement('canvas').getContext('2d'),LK='';var ms=document.createElement('span');ms.style.cssText='position:absolute;visibility:hidden;white-space:nowrap;display:inline-block;left:0;top:0';
 function lines(e){var r=document.createRange();r.selectNodeContents(e);var m=[];[].forEach.call(r.getClientRects(),function(x){if(x.width<1)return;var f=m[m.length-1];if(f&&Math.abs(f.t-x.top)<6){f.l=Math.min(f.l,x.left);f.r=Math.max(f.r,x.right);}else m.push({l:x.left,r:x.right,t:x.top});});return m.map(function(x){return x.r-x.l;});}
 function wrap(words,W,wd){var L=[],cur=[];for(var i=0;i<words.length;i++){var t=cur.length?cur.join(' ')+' '+words[i]:words[i];if(wd(t)>W&&cur.length){L.push(cur.join(' '));cur=[words[i]];}else cur.push(words[i]);}if(cur.length)L.push(cur.join(' '));return L;}
 function layout(){
+ var key=innerWidth+'|'+(document.fonts&&document.fonts.status)+'|'+[].map.call(col.querySelectorAll(':scope > p:not(.mo2), :scope > .r3ov'),function(e){return (e.getAttribute('style')||'')+'#'+e.className;}).join('/');if(key===LK)return;LK=key;
  g.classList.remove('ov10on');d.style.marginBottom='';
  if(!(innerWidth>=1001&&(window.__bw?__bw():innerWidth)<1600))return;
  var src=[].slice.call(col.querySelectorAll(':scope > p:not(.mo2), :scope > .r3ov')).filter(function(e){return e.getClientRects().length;}).pop();if(!src)return;
@@ -3852,13 +3876,13 @@ function layout(){
  var cs=getComputedStyle(src),W=src.getBoundingClientRect().width-(parseFloat(cs.paddingLeft)||0)-(parseFloat(cs.paddingRight)||0);
  ['fontSize','letterSpacing','lineHeight','color','fontWeight','fontFamily','wordSpacing','marginTop','textAlign'].forEach(function(k){d.style[k]=cs[k];});
  d.style.maxWidth=W.toFixed(1)+'px';g.classList.add('ov10on');
- d.appendChild(ms);var cache={};function wd0(t){if(cache[t]==null){ms.textContent=t;cache[t]=ms.getBoundingClientRect().width;}return cache[t];}
+ CV.font=cs.fontStyle+' '+cs.fontWeight+' '+cs.fontSize+' '+cs.fontFamily;var lsp=parseFloat(cs.letterSpacing)||0,cache={};function wd0(t){var v=cache[t];if(v==null){v=CV.measureText(t).width+lsp*t.length;cache[t]=v;}return v;}
  var SP=wd0('x x')-wd0('xx');function wd(t){var ws=t.split(' '),w=0;for(var q=0;q<ws.length;q++)w+=wd0(ws[q]);return w+SP*(ws.length-1);}
  var best=null;
- OV.forEach(function(T){var words=T.split(' ');for(var Wp=W;Wp>=W*.8;Wp-=1.5){var L=wrap(words,Wp,wd);if(L.length!==4)continue;var ws=L.map(wd);
+ OV.forEach(function(T){var words=T.split(' ');for(var Wp=W;Wp>=W*.8;Wp-=3){var L=wrap(words,Wp,wd);if(L.length!==4)continue;var ws=L.map(wd);
   var bad=L.slice(0,3).some(function(l){return /\s(a|an|of|to|the|by|and|in|with)$/.test(l);});var mn=Math.min.apply(null,ws),mx=Math.max.apply(null,ws);
   var sc=(mn/mx>=.9?10:0)+(bad?0:5)+(mn/mx)*4-Math.abs(mx/W-.96)*4-Math.max(0,mx/W-1)*40;if(!best||sc>best.sc)best={sc:sc,L:L};}});
- ms.remove();if(!best){g.classList.remove('ov10on');return;}
+ if(!best){g.classList.remove('ov10on');return;}
  var html=best.L.map(function(l){var s=document.createElement('span');s.textContent=l;return s.outerHTML;}).join('');if(d.innerHTML!==html)d.innerHTML=html;
  if(ro&&gap0!=null){var g1=ro.getBoundingClientRect().top-d.getBoundingClientRect().bottom;d.style.marginBottom=(gap0-g1).toFixed(1)+'px';}
 }
@@ -3874,5 +3898,95 @@ addEventListener('load',function(){layout();[500,1300,2700,4200,5600].forEach(fu
 /* round 10, Let's work together (16-inch laptops and desktop windows of that size, 1400-1728px): same text size, a little less room inside each button */
 @media (min-width:1400px) and (max-width:1728px){
   html:root body #contact.contact.contact .links a{padding:8.5px 21px!important}
+}
+</style>
+
+<script id="r11-dbg">
+/* round 11: add ?check to the address to see the window facts the layout uses (for comparing a desktop with a laptop) */
+(function(){try{if(!/[?&](check|dbg)\b/.test(location.search))return;
+function show(){var b=document.getElementById('r11dbg');if(!b){b=document.createElement('div');b.id='r11dbg';b.style.cssText='position:fixed;left:10px;bottom:10px;z-index:2147483647;background:#111;color:#fff;font:13px/1.5 monospace;padding:10px 12px;border-radius:8px;opacity:.92;pointer-events:none;white-space:pre';document.body.appendChild(b);}
+ var rw=window.__r3realW?__r3realW():innerWidth,ua=navigator.userAgent,br=/Edg\//.test(ua)?'Edge':/Chrome\//.test(ua)?'Chrome':/Firefox\//.test(ua)?'Firefox':/Safari\//.test(ua)?'Safari':'other';
+ b.textContent='window width: '+rw+'px\nlayout width: '+innerWidth+'px (page '+document.documentElement.clientWidth+'px)\nlayout used: '+(rw>1728?'desktop (wider than 16-inch)':rw>=1400?'16-inch laptop':rw>=1001?'laptop':rw>=769?'tablet':'phone')+'\npixel ratio: '+devicePixelRatio+'\nbrowser zoom: '+(outerWidth&&innerWidth?Math.round(outerWidth/rw*100)+'% (approx.)':'?')+'\nscroll bar takes room: '+(document.documentElement.classList.contains('sb-classic')?'yes (hidden up to 1728px)':'no')+'\nbrowser: '+br+'\nfonts: '+(document.fonts?document.fonts.status:'?');}
+addEventListener('load',show);addEventListener('resize',show);setInterval(show,1500);
+}catch(e){}})();
+</script>
+
+<style id="r11-ev">
+/* round 11 */
+/* 01: the paragraph always in three full lines (never a short fourth line) */
+html body #story .sec.ctx p.body .ctx11{display:none}
+@media (min-width:769px){
+  html body #story .sec.ctx p.body.ctx11on > span[data-fit]{display:none!important}
+  html body #story .sec.ctx p.body.ctx11on .ctx11{display:block}
+  html body #story .sec.ctx p.body .ctx11 > span{display:block;white-space:nowrap}
+}
+/* 16-inch laptops and desktop windows of that size (1400-1728px): overview and 01 a little smaller, the same size as in Give It */
+@media (min-width:1400px) and (max-width:1728px){
+  html body section.idea .grid .r3ov{font-size:22px!important}
+  html body #story .sec.ctx .uniq{zoom:.917}
+}
+/* narrower laptops (1001-1399px): section headings and the lines under them a little smaller, equal on both case studies, a little closer together */
+@media (min-width:1001px) and (max-width:1399px){
+  html:root body #story .sec h2:not(.one){zoom:.925}
+  html:root body #story .sec .body.p1,html:root body #story .sec .body.p-rs,html:root body #story .sec .body.ds-lede{zoom:.957;margin-top:-10px!important}
+}
+</style>
+<script id="r11-ev-ctx">
+(function(){try{
+var p=document.querySelector('#story .sec.ctx p.body');if(!p)return;var orig=p.querySelector(':scope > span[data-fit]')||p.querySelector(':scope > span');if(!orig)return;var uq=p.querySelector('.uniq');
+var d=document.createElement('span');d.className='ctx11';d.innerHTML='<span></span><span></span><span></span>';p.insertBefore(d,uq||null);
+var C=["Planning an event means juggling invites, RSVPs, menus, seating, transport and gifts across calls and sheets. Eventy brings it all into one clear, smooth system.",
+"Planning an event means coordinating invites, RSVPs, menus, seating, transport and gifts, across calls, sheets and texts. Eventy brings it all into one clear system with a smooth flow.",
+"Planning an event means juggling invites, RSVPs, menus, seating, transport and gifts across calls and sheets. Eventy brings it all into one smooth system.",
+"Planning an event means juggling invites, RSVPs, menus, seating, transport and gifts. Eventy brings it all into one clear, smooth system.",
+"Planning an event means juggling invites, menus, seating, transport and gifts across calls. Eventy brings it all into one clear, smooth system.",
+"Planning an event means juggling invites, RSVPs, menus, seating, rides and gifts. Eventy brings it all into one clear, smooth system.",
+"An event means juggling invites, RSVPs, menus, seating, transport and gifts. Eventy brings it all into one clear, smooth system.",
+"Planning an event means juggling invites, menus, seating, transport and gifts. Eventy brings it all into one clear, smooth system.",
+"An event means juggling invites, RSVPs, menus, seating, transport and gifts across calls. Eventy brings it all into one smooth system.",
+"Planning an event means juggling invites, RSVPs, menus, seating and gifts. Eventy brings it all into one clear, smooth system.",
+"An event means juggling invites, menus, seating, transport and gifts. Eventy brings it all into one clear, smooth system.","An event means juggling invites, menus, seating, transport and gifts. Eventy brings it all into one system.","An event means juggling invites, menus, seating, rides and gifts. Eventy brings it all into one smooth system.","Events mean juggling invites, menus, seating, transport and gifts. Eventy unites it all in one smooth system.","An event means juggling invites, menus, seating and gifts. Eventy brings it all into one smooth system."];
+var WEAK=/\s(a|an|the|to|of|for|with|in|on|at|by|and|or|into|it)$/i,CV=document.createElement('canvas').getContext('2d'),LK='';
+function lines(e){var r=document.createRange();r.selectNodeContents(e);var m=[];[].forEach.call(r.getClientRects(),function(x){if(x.width<1)return;var f=m[m.length-1];if(f&&Math.abs(f.t-x.top)<6){f.r=Math.max(f.r,x.right);}else m.push({t:x.top,r:x.right});});return m.length;}
+function layout(){
+ var rw=window.__r3realW?__r3realW():innerWidth,lap16=rw>=1400&&rw<=1728;
+ var key=innerWidth+'|'+rw+'|'+(document.fonts&&document.fonts.status)+'|'+(p.getAttribute('style')||'')+'|'+orig.innerHTML.length;if(key===LK)return;LK=key;
+ p.classList.remove('ctx11on');if(innerWidth<769||rw>1728)return;
+ if(lines(orig)<=3&&!lap16)return; /* already three lines: nothing to do */
+ var cs=getComputedStyle(p),f0=parseFloat(cs.fontSize),f=lap16?22:f0,ls=(parseFloat(cs.letterSpacing)||0)/f0;
+ var W=p.clientWidth-(parseFloat(cs.paddingLeft)||0)-(parseFloat(cs.paddingRight)||0)-2;
+ CV.font=cs.fontStyle+' '+cs.fontWeight+' 100px '+cs.fontFamily;var cache={};function wd(t){var v=cache[t];if(v==null){v=CV.measureText(t).width+ls*100*t.length;cache[t]=v;}return v;}
+ var best=null;
+ for(var ff=f;ff>=f*.9&&!best;ff-=.25){var k=ff/100,Wr=W/k;
+  C.forEach(function(T){var w0=T.split(' '),n=w0.length;for(var x=1;x<n-1;x++)for(var y=x+1;y<n;y++){
+   var L=[w0.slice(0,x).join(' '),w0.slice(x,y).join(' '),w0.slice(y).join(' ')];if(WEAK.test(' '+L[0])||WEAK.test(' '+L[1]))continue;
+   var w=L.map(wd),mn=Math.min.apply(null,w),mx=Math.max.apply(null,w);if(mx>Wr)continue;var sc=(mn/Wr)*3+mn/mx;if(!best||sc>best.sc)best={sc:sc,L:L,f:ff};}});}
+ if(!best)return;
+ d.style.fontSize=best.f.toFixed(2)+'px';d.style.letterSpacing=ls+'em';d.style.lineHeight=cs.lineHeight==='normal'?'1.7':(parseFloat(cs.lineHeight)/f0).toFixed(3);
+ for(var j=0;j<3;j++)if(d.children[j].textContent!==best.L[j])d.children[j].textContent=best.L[j];
+ p.classList.add('ctx11on');
+}
+window.__r11ctx=layout;
+var tm;function sch(t){clearTimeout(tm);tm=setTimeout(layout,t||0);}
+layout();addEventListener('resize',function(){sch(70);});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(layout);
+addEventListener('load',function(){layout();[500,1300,2700,4200,5600].forEach(function(t){setTimeout(layout,t);});});
+}catch(e){if(window.console)console.warn('r11 01',e);}})();
+</script>
+
+<style id="r11-try">
+/* round 11: the "Try it" buttons hug their words (the same room on both sides of every label), and are a little smaller; the words keep their size */
+html:root body .r3try.r3try{height:48px!important}
+html:root body .r3try.r3try .r3t-t{width:auto!important;height:48px!important;padding:0 20px!important}
+html:root body .r3try.r3try .r3t-c{width:48px!important;height:48px!important}
+html:root body .r3try.r3try .r3t-n{width:26px!important;height:48px!important;margin:0 -10px!important}
+html:root body .r3try.r3try .r3t-c svg{width:22px;height:22px}
+</style>
+
+<style id="r11-contact">
+/* round 11, Let's work together on laptops and tablets (769-1728px): about 1.6x less room inside each button, and the buttons a little closer together; the text keeps its size */
+@media (min-width:769px) and (max-width:1728px){
+  html:root body #contact.contact.contact .links a{padding:6px 14px!important;min-height:0!important}
+  html:root body #contact.contact.contact .links{gap:10px!important}
 }
 </style>
