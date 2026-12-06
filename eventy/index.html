@@ -2430,8 +2430,15 @@ CL=[U(CL[0],["Imports guests fast from Excel or the phone.","Guests import fast 
  U(CL[3],["Adding unlisted guests is slow and tiring.","Unlisted guests are slow and tiring to add.","Adding guests off the list takes time."],X(["Adding guests"],[" who are not"," who aren't"," not"],[" on the list"," on the original list"," on the guest list"],[" is slow."," is slow and frustrating."," takes time."," is slow and tiring."," is a slow, frustrating task."])),
  U(CL[4],X(["Guests RSVP","Guests confirm","Guests reply"],[" and send"," and give"],[" a money gift"," a cash gift"],[" in one step."," in a single step."," together, in one step."," at the same time."," in the same step."]),["Guests RSVP and send a gift in one step.","Guests RSVP and give a gift at once.","RSVP and a money gift, sent in one step."]),
  U(CL[5],["Imported guest details are hard to edit later.","Guest details are hard to edit after import."],X(["Rigid imports make","Strict imports make","Rigid uploads make"],[" guest details"," guest info"," the guest details"],[" hard to edit"," hard to change"," hard to fix"],[" after upload."," after the upload."," later on."," once uploaded."," afterwards."]))];
+CL=CL.map(function(a,i){return U(a,[["Fast guest import from Excel or the phone.","Fast import from Excel or the phone.","Imports guests from Excel or phone.","Fast Excel or phone import."],
+ ["Busy screens hide the most important info.","Busy screens hide the key info.","Clutter hides the key info."],
+ ["A live event page, always up to date for every guest.","A live event page, always up to date.","A live, always current event page."],
+ ["Adding guests who are not on the list takes time.","Adding new guests takes time.","Adding new guests is slow."],
+ ["Guests RSVP and send a gift in one step.","RSVP and gift in a single step.","RSVP and gift in one step."],
+ ["Imported guest details are hard to edit later.","Imported details are hard to edit.","Imports are hard to edit."]][i]||[]).filter(function(t){return !/(Quick|Fast) guest import quickly/.test(t);});});
 var CV=[];qa('.comp .cc .lt').forEach(function(l,i){if(!CL[i])return;var d=cloneAfter(l,'r3lt','span');CV.push({el:d,src:l,C:CL[i]});});
-function competitors(){qa('.comp .cc .li').forEach(function(li){if(WIDE())lock(li,{'translate':'none'});else unlock(li);});if(!WIDE()||!CV.length)return;CV.forEach(function(x){var c=getComputedStyle(x.src);x.el.style.fontSize=c.fontSize;x.el.style.lineHeight=c.lineHeight;});
+function competitors(){qa('.comp .cc .li').forEach(function(li){if(WIDE())lock(li,{'translate':'none'});else unlock(li);});if(!WIDE()||!CV.length)return;CV.forEach(function(x){/* round 9: larger text (20px) on every laptop and desktop width, still three lines */x.el.style.fontSize='20px';x.el.style.lineHeight='31px';});
+ /* round 9: every card may wrap while it is measured, so cards fitted for a wider window cannot hold the row wide after the window narrows */CV.forEach(function(x){x.el.style.whiteSpace='';});
  CV.forEach(function(x){x.el.style.whiteSpace='';x.el.style.letterSpacing='.035em';x.el.style.flex='1 1 0';x.el.style.minWidth='0';var A=x.el.clientWidth-1,F=window.__r4fit;
   var r=F&&F(x.el,x.C,{n:3,score:function(W){if(W[0]>A||W[1]>A||W[2]>A)return Infinity;return (A-W[0])+(A-W[1])+Math.max(0,.7*A-W[2])*2+(A-W[2])*.15;}});
   if(!r){x.el.style.whiteSpace='';fitSet([x],3,[.045,.04,.035,.03],.8);}});
@@ -2473,7 +2480,7 @@ function ctx(){if(!WIDE())return;var h=q('#story .sec.ctx h2'),u=q('#story .sec.
 /* ---------- 07: airier letters, and a "Try it yourself" button under each flow, its arrow toward the screen ---------- */
 var ARW='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>';
 var NOTCH='<svg class="r3t-n" viewBox="0 0 30 56" preserveAspectRatio="none" aria-hidden="true"><path d="M0 5.2C6 9.4 10 19 15 19S24 9.4 30 5.2V50.8C24 46.6 20 37 15 37S6 46.6 0 50.8Z"/></svg>';
-var WORDS=['Try it yourself','Give it a try','See it in action','Try it for real','Take a test run'];
+var WORDS=['Try it yourself','Give it a try','Take it for a spin','Try it for real','Last but not least'];
 qa('.decs .dc').forEach(function(dc,i){var t=q(':scope > div:not(.frame)',dc),f=q(':scope > .frame',dc);if(!t||!f||q('.r3try',t))return;
  var a=document.createElement('a'),wd=WORDS[i%WORDS.length];a.className='r3try k'+(i+1);a.setAttribute('role','link');a.setAttribute('aria-disabled','true');a.setAttribute('aria-label',wd);
  a.innerHTML='<span class="r3t-t">'+wd+'</span>'+NOTCH+'<span class="r3t-c">'+ARW+'</span>';t.appendChild(a);});
@@ -2552,7 +2559,7 @@ function nextp(){var a=q('a.nextp');if(!a)return;var sm=q('small',a),h=q('h3',a)
 /* ---------- laptops (1001-1680px): the pink box a little closer under the tags ---------- */
 window.__r4tg=function(){return tagsGap();};function tagsGap(){var c=q('.hero .cover-wrap'),t=q('.hero .tags');if(!c||!t)return;unlock(c);if(innerWidth<1001||__bw()>=1681)return;
  var lb=-1e9;[].forEach.call(t.children,function(x){if(x.getClientRects().length&&x.offsetHeight)lb=Math.max(lb,x.getBoundingClientRect().bottom);});var g=c.getBoundingClientRect().top-lb;if(!(g>-300&&g<300)||lb<-1e8)return;
- var mt=parseFloat(getComputedStyle(c).marginTop)||0;/* round 7: about a quarter less room (was 132px) */for(var k=0;k<4;k++){mt+=96-g;lock(c,{'margin-top':mt.toFixed(1)+'px'});g=c.getBoundingClientRect().top-lb;if(Math.abs(g-96)<1)break;}}
+ var mt=parseFloat(getComputedStyle(c).marginTop)||0;/* round 7: about a quarter less room (was 132px); round 9: a little less again on wide laptops, 1400px up to the 16-inch laptop (74px) */var GT=(window.__r3realW?__r3realW():innerWidth)>=1400?74:96;for(var k=0;k<4;k++){mt+=GT-g;lock(c,{'margin-top':mt.toFixed(1)+'px'});g=c.getBoundingClientRect().top-lb;if(Math.abs(g-GT)<1)break;}}
 /* round 5: competitor names twice as far below their logos; 08 airier; laptops: more room above the pink box and above the white services card */
 function r5(){var w=innerWidth;var cc=qa('.comp .cc');cc.forEach(function(c){var h=q('h3',c);if(h)unlock(h);});
  if(WIDE()&&cc.length){var b=q('.cc-badge',cc[0]),h=q('h3',cc[0]);if(b&&h){var v=firstCap(h)-b.getBoundingClientRect().bottom;/* round 7: names back to half that distance below their logos (no extra room added) */}}
@@ -3068,7 +3075,8 @@ put('.dc p',{sel:'.dc p',mode:'lines',n:2,exact:true,lastMin:.72,
 put('.sec.ctx .tasks .tk-l',{sel:'.sec.ctx .tasks .tk-l',css:{'font-size':'18.5px','line-height':'1.35','letter-spacing':'.03em'}});
 /* 08: four lines of about the same length as the last one */
 put('.checks li',{sel:'.checks li',mode:'lines',n:1,css:{'font-size':'23px','line-height':'1.85'},
- c:[["Make data entry feel experiential, not a form.","Make data entry feel like play, not a form.","Data entry feels like play."],["Let technology do all the work for the user.","Let technology do the work for the user.","Technology does the work."],["Never block progress: every step can wait.","Never block progress, any step can wait.","Every step can wait."],["Every operation in one clear, simple system.","One clear, simple system for everything.","One clear, simple system."]]});
+ /* round 9: in-between wordings, so the first and third lines stay about as long as the second and fourth at every laptop width */
+ c:[["Make data entry feel experiential, not a form.","Make data entry feel like play, not a form.","Make data entry feel like play, not work.","Make data entry feel like play.","Data entry feels like play."],["Let technology do all the work for the user.","Let technology do the work for the user.","Let technology do the heavy lifting.","Technology does the work."],["Never block progress: every step can wait.","Never block progress, any step can wait.","Never block the flow: any step can wait.","Never block: every step can wait.","Every step can wait."],["Every operation in one clear, simple system.","One clear, simple system for everything.","One clear system for everything.","One clear, simple system."]]});
 /* 06 subtitle: wording that ends at the column edge instead of being cut */
 put('#story .sec .body.ds-lede',{sel:'#story .sec .body.ds-lede',mode:'fitline',css:{'font-size':'22px','line-height':'1.75'},ls0:.04,lsMax:.09,target:function(el){var h=el.parentElement;return h?h.getBoundingClientRect().right:null;},
  c:function(){return ["Uniform buttons, type scales, a harmonious palette and distinctive icons.","Uniform buttons, type scales, colors and custom icons.","Uniform buttons, type scales, colors and icons.","Uniform buttons, type, colors and icons.","Uniform type, colors and icons."];}});
@@ -3095,7 +3103,7 @@ window.__TY_AFTER=function(on){try{
  /* the row lines end where the longest size note ("14px · Medium") ends */
  var tyL=ty.getBoundingClientRect().left,c2=0;[].forEach.call(ty.querySelectorAll('.ty-r span'),function(e){var r=document.createRange();r.selectNodeContents(e);c2=Math.max(c2,r.getBoundingClientRect().right-tyL);});
  S(ty,{'width':Math.ceil(c2).toFixed(0)+'px'});c2=Math.ceil(c2);
- var c1L=cols[0].getBoundingClientRect().left,c1=0;[].forEach.call(cols[0].querySelectorAll('.sw-i span,.sw-c,.swg-h,.ds-h > *'),function(e){c1=Math.max(c1,e.getBoundingClientRect().right-c1L);});
+ var c1L=cols[0].getBoundingClientRect().left,c1=0;/* round 9: the colour codes measured by their letters (their boxes run wider), so the gaps to the type scale and to the icons are really equal */[].forEach.call(cols[0].querySelectorAll('.sw-i span,.sw-c,.swg-h,.ds-h > *'),function(e){var b;if(e.classList.contains('sw-c'))b=e.getBoundingClientRect();else{var r=document.createRange();r.selectNodeContents(e);b=r.getBoundingClientRect();}if(b.width)c1=Math.max(c1,b.right-c1L);});
  var dr=d.getBoundingClientRect(),inner=dr.width-2*pad,gap=(inner-c1-c2-w3)/2;
  if(gap<30){s=Math.max(30,(inner-c1-c2-60-4*G)/5);[].forEach.call(d.querySelectorAll('.ic-t'),function(t){S(t,{'width':s.toFixed(1)+'px','height':s.toFixed(1)+'px'});});w3=5*s+4*G;S(ics,{'grid-template-columns':'repeat(5,'+s.toFixed(1)+'px)','grid-auto-rows':s.toFixed(1)+'px','width':w3.toFixed(1)+'px'});gap=(inner-c1-c2-w3)/2;}
  var hR=0;[].forEach.call(cols[1].querySelectorAll('.ds-h > *'),function(e){hR=Math.max(hR,e.getBoundingClientRect().right-cols[1].getBoundingClientRect().left);});
@@ -3692,3 +3700,89 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(layout);
 addEventListener('load',function(){layout();[400,1000,1700,2600,3800,5200].forEach(function(t){setTimeout(layout,t);});});
 }catch(e){if(window.console)console.warn('r7 personas',e);}})();
 </script>
+
+<style id="r9-ev">
+/* round 9 (laptops and desktops only; phones unchanged) */
+/* 01 services card, from 1400px up (wide laptops and desktops): a little less room under each dash and at the card's two sides */
+@media (min-width:1400px){
+  html:root body main .sec.ctx .tasks{padding-left:24px!important;padding-right:24px!important}
+  html:root body main .sec.ctx .tasks .tk-l{padding-top:8px!important}
+}
+/* desktop monitors (wider than 1728px): the same larger labels */
+@media (min-width:1729px){html.r3cap body main .sec.ctx .tasks .tk-l{font-size:20px!important}}
+</style>
+<script id="r9-ev-js">
+/* round 9: values fed to the shared text engine (laptops 1001-1728px) */
+(function(){try{
+var SP=window.__TY_SPEC;if(!SP)return;
+var RW=function(){return window.__r3realW?__r3realW():innerWidth;};
+function find(sel){for(var i=0;i<SP.length;i++)if(SP[i].sel===sel)return i;return -1;}
+/* 01 services card: labels a little larger from 1400px up (narrower laptops keep theirs) */
+var it=find('.sec.ctx .tasks .tk-l');if(it>=0){SP[it].css=function(){return {'font-size':RW()>=1400?'20px':'18.5px','line-height':'1.35','letter-spacing':'.03em'};};}
+/* 06 subtitle: the same size, line height and letter spacing as the 03 subtitle; the longest wording that stays inside the design-system card */
+var id=find('#story .sec .body.ds-lede');if(id>=0){var D=SP[id];
+ D.css=function(){var rs=document.querySelector('#story .sec .body.p-rs');if(!rs||!rs.getClientRects().length)return {'font-size':'22px','line-height':'1.75'};var c=getComputedStyle(rs),fs=parseFloat(c.fontSize),ls=parseFloat(c.letterSpacing)||0;D.ls0=D.lsMax=Math.max(.03,ls/fs);return {'font-size':c.fontSize,'line-height':c.lineHeight};};
+ D.target=function(){var d=document.querySelector('.ds.ds1');return d?d.getBoundingClientRect().right-28:null;};
+ D.c=function(){return ["Uniform buttons, type scales, a harmonious palette and distinctive icons.","Uniform buttons, type scales, a harmonious palette and custom icons.","Uniform buttons, type scales, a calm palette and distinctive icons.","Uniform buttons, type scales, a soft palette and custom icons.","Uniform buttons, type scales, colors and distinctive icons.","Uniform buttons, type scales, colors and custom icons.","Uniform buttons, type scales, colors and icons.","Uniform buttons, type, colors and icons.","Uniform type, colors and icons."];};}
+/* the one-line subtitles under 02, 03 and 06 are set by the text engine only (the older text picker would put the long original wording back, running past the margins) */
+var A9=window.__TY_AFTER;window.__TY_AFTER=function(on){try{if(A9)A9(on);}catch(e){}if(on)[].forEach.call(document.querySelectorAll('#story .sec .body.p-rs,#story .sec .body.p1,#story .sec .body.ds-lede'),function(e){e._fit=96;});};
+/* after the window is resized, the texts are fitted again once the layout has settled */
+var rz;addEventListener('resize',function(e){if(innerWidth<=768||!e.isTrusted)return;clearTimeout(rz);rz=setTimeout(function(){[450,1300,2600].forEach(function(t){setTimeout(function(){try{if(window.__tyRun)window.__tyRun();}catch(x){}},t);});},50);});
+if(window.__tyRun)setTimeout(window.__tyRun,0);
+}catch(e){}})();
+</script>
+<script id="r9-ev-ds">
+/* round 9, 06 design system (1001px and up): one bottom line for the yellow swatch, the last icon row and the Caption row;
+   the same room from the colour codes to the type scale as from the type scale to the icons, and the same side margins inside the card */
+(function(){try{
+function W(){return innerWidth>=1001;}
+function tr(e){var r=document.createRange();r.selectNodeContents(e);return r.getBoundingClientRect();}
+var MINE=[];function S(e,k,v){e.style.setProperty(k,v,'important');MINE.push([e,k]);}
+function clear(){MINE.forEach(function(x){x[0].style.removeProperty(x[1]);});MINE=[];}
+function fix(){clear();if(!W())return;var d=document.querySelector('.ds.ds1');if(!d||!d.getClientRects().length)return;
+ var cols=[].slice.call(d.querySelectorAll(':scope > .ds-col'));if(cols.length<3)return;
+ var ics=d.querySelector('.ics'),tiles=[].slice.call(d.querySelectorAll('.ic-t')),sw=[].slice.call(d.querySelectorAll('.sw-c')),rows=[].slice.call(d.querySelectorAll('.ty-scale .ty-r'));
+ if(!ics||!tiles.length||sw.length<2||!rows.length)return;
+ /* every icon tile exactly one grid cell, so the last row ends on the grid's (and the yellow swatch's) bottom line */
+ var cs=getComputedStyle(ics),s=parseFloat(cs.gridAutoRows),cw=parseFloat((cs.gridTemplateColumns||'').split(' ')[0]);
+ if(isFinite(s)&&s>20){tiles.forEach(function(t){S(t,'width',(isFinite(cw)?cw:s).toFixed(2)+'px');S(t,'height',s.toFixed(2)+'px');});}
+ var B=sw[sw.length-1].getBoundingClientRect().bottom,iB=-1e9;tiles.forEach(function(t){iB=Math.max(iB,t.getBoundingClientRect().bottom);});
+ /* horizontal: icons end as far from the card's right edge as the swatches start from its left edge */
+ var dr=d.getBoundingClientRect(),pad=sw[0].getBoundingClientRect().left-dr.left,icR=-1e9,icL=1e9;
+ tiles.forEach(function(t){var r=t.getBoundingClientRect();icR=Math.max(icR,r.right);icL=Math.min(icL,r.left);});
+ var dx3=(dr.right-pad)-icR;if(Math.abs(dx3)>.3)S(cols[2],'translate',dx3.toFixed(2)+'px 0');icL+=dx3;
+ /* the type scale in the middle between the colour codes and the icons */
+ var hexR=-1e9;[].forEach.call(cols[0].querySelectorAll('.sw-i span,.swg-h,.ds-h > *'),function(e){var b=tr(e);if(b.width)hexR=Math.max(hexR,b.right);});sw.forEach(function(e){hexR=Math.max(hexR,e.getBoundingClientRect().right);});
+ var tL=1e9,tR=-1e9;rows.forEach(function(r){var b=r.getBoundingClientRect();tL=Math.min(tL,b.left);tR=Math.max(tR,b.right);});
+ var dx2=(hexR+icL)/2-(tL+tR)/2;if(Math.abs(dx2)>.3)S(cols[1],'translate',dx2.toFixed(2)+'px 0');
+ /* each heading starts exactly above its own column: "Typography" above the type rows, "Iconography" above the first icon */
+ var h2=cols[1].querySelector('.ds-h'),h3=cols[2].querySelector('.ds-h');
+ if(h2){var a2=tr(h2).left,b2=1e9;rows.forEach(function(r){b2=Math.min(b2,r.getBoundingClientRect().left);});if(Math.abs(b2-a2)>.5)S(h2,'translate',(b2-a2).toFixed(2)+'px 0');}
+ if(h3){var a3=tr(h3).left,b3=1e9;tiles.forEach(function(t){b3=Math.min(b3,t.getBoundingClientRect().left);});if(Math.abs(b3-a3)>.5)S(h3,'translate',(b3-a3).toFixed(2)+'px 0');}}
+window.__r9ds=fix;
+var A=window.__TY_AFTER;window.__TY_AFTER=function(on){clear();try{if(A)A(on);}catch(e){}try{fix();}catch(e){}};
+var tm;function sch(t){clearTimeout(tm);tm=setTimeout(fix,t==null?800:t);}
+addEventListener('resize',function(){sch(800);setTimeout(function(){[700,1700,3200].forEach(function(t){setTimeout(fix,t);});},50);});
+addEventListener('load',function(){[300,1200,2400,3800,5600].forEach(function(t){setTimeout(fix,t);});});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){sch(600);});
+var d=document.querySelector('.ds.ds1');if(d&&'IntersectionObserver' in window)new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)sch(120);});},{threshold:[0,.15]}).observe(d);
+}catch(e){}})();
+</script>
+
+<style id="r9-contact">
+/* round 9 */
+/* Let's work together (laptops and desktops; phones unchanged) */
+@media (min-width:1400px){
+  /* wide laptops and desktops: the whole block a little larger, airier button labels */
+  html:root body #contact.contact h2{font-size:46px!important}
+  html:root body #contact.contact p{font-size:22px!important;margin-bottom:28px!important}
+  html:root body #contact.contact .links{gap:16px!important}
+  html:root body #contact.contact .links a{font-size:17px!important;letter-spacing:.05em!important;padding:11px 27px!important}
+}
+@media (min-width:769px) and (max-width:1399px){
+  /* narrower laptops: slightly larger heading, sentence and buttons, airier button labels */
+  html:root body #contact.contact h2{font-size:43px!important}
+  html:root body #contact.contact p{font-size:22px!important}
+  html:root body #contact.contact .links a{font-size:16px!important;letter-spacing:.05em!important;padding:9.5px 23px!important}
+}
+</style>

@@ -1438,7 +1438,7 @@ window.__TY_AFTER=function(on){try{
  var u=document.querySelector('.usx2');if(on&&u){var h=u.closest('section').querySelector('h2');var hr=null;[].forEach.call(u.closest('section').querySelectorAll('h2'),function(x){if(x.offsetHeight)hr=x;});if(hr){var g=u.getBoundingClientRect().top-hr.getBoundingClientRect().bottom;var mt=parseFloat(getComputedStyle(u).marginTop)||0;if(g>30)S(u,'margin-top',(mt-g/3).toFixed(1)+'px');}}
  /* 05 two columns: the pop-up note ends where the video flow ends */
  var g2=document.querySelector('.uf2'),sb=g2&&g2.querySelector('.col.pk .sub2');if(sb){sb.style.removeProperty('translate');}
- if(on&&g2&&sb&&!g2.classList.contains('ufst')&&getComputedStyle(g2).gridTemplateColumns.split(' ').length>1){var R=-1e9;[].forEach.call(g2.querySelectorAll('.col.pk .uf-pl,.col.pk .uf-dm'),function(e){var b=e.getBoundingClientRect();if(b.width)R=Math.max(R,b.right);});var z=parseFloat(getComputedStyle(g2).zoom)||1;var rr=document.createRange();rr.selectNodeContents(sb);var sr=rr.getBoundingClientRect().right;if(R>0&&Math.abs(R-sr)<200){S(sb,'translate',((R-sr)/z).toFixed(1)+'px 0');}}
+ if(on&&g2&&sb&&!g2.classList.contains('ufst')&&getComputedStyle(g2).gridTemplateColumns.split(' ').length>1){var R=-1e9;[].forEach.call(g2.querySelectorAll('.col.pk .uf-pl,.col.pk .uf-dm'),function(e){var b=e.getBoundingClientRect();if(b.width)R=Math.max(R,b.right);});var z=parseFloat(getComputedStyle(g2).zoom)||1;/* round 9: the note starts under the "C" of the heading above it and ends under its last letter (airier letters, no shift) */var h9=sb.parentElement.querySelector('h3');if(h9){var bx=function(e){var q=document.createRange();q.selectNodeContents(e);return q.getBoundingClientRect();};var n9=Math.max(1,sb.textContent.trim().length-1);for(var k9=0;k9<3;k9++){var d9=(bx(h9).width-bx(sb).width)/z;if(Math.abs(d9)<.4)break;var l9=(parseFloat(getComputedStyle(sb).letterSpacing)||0)+d9/n9;if(l9<0)break;S(sb,'letter-spacing',l9.toFixed(3)+'px');}}}
  /* 03: a quarter less room before the fanned phones */
  var cv=document.querySelector('#story .cover2, .cover.cover2');if(on&&cv){var prev=cv.previousElementSibling;if(prev){var pr=prev.getBoundingClientRect();var g2=cv.getBoundingClientRect().top-pr.bottom;var m2=parseFloat(getComputedStyle(cv).marginTop)||0;if(g2>40)S(cv,'margin-top',(m2-g2/4).toFixed(1)+'px');}}
 }catch(e){}};
@@ -2547,7 +2547,7 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){set
   html body #story .sec.ctx .tl.tl7on > li{padding-right:0!important;left:0!important}
   html body #story .sec.ctx .tl .tl7{display:block}
   html body #story .sec.ctx .tl .tl7 .tl7-b{display:block;font-weight:700;color:var(--ink);font-size:var(--t7t,19px);letter-spacing:.02em;line-height:1.35;margin:0 0 .5em;white-space:nowrap}
-  html body #story .sec.ctx .tl .tl7 .tl7-p{display:block;margin:0;color:var(--muted);font-size:var(--t7f,17px);letter-spacing:.025em;line-height:1.62;white-space:nowrap}
+  html body #story .sec.ctx .tl .tl7 .tl7-p{display:block;margin:0;color:var(--muted);font-size:var(--t7f,17px);letter-spacing:.05em;line-height:1.62;white-space:nowrap}/* round 9: airier letters */
   html body #story .sec.ctx .tl .tl7 .tl7-p span{display:block}
   html body #story .sec.ctx .tl .tl7-ln{position:absolute;height:2px;border-radius:2px;pointer-events:none;z-index:0}
   html body #story .sec.ctx .tl .tl7-ln.l0{background:linear-gradient(90deg,var(--teal),var(--mag))}
@@ -2587,7 +2587,7 @@ function layout(){
  sm.forEach(function(e){if(e!==tl)e.style.removeProperty('font-size');});
  var kp=1;for(var i=0;i<2;i++){var w=sm[i].getBoundingClientRect().width,room=x[i+1]-x[i]-14;if(w>room)kp=Math.min(kp,room/w);}
  if(kp<1){sm.forEach(function(e){var fz=parseFloat(getComputedStyle(e).fontSize);e.style.setProperty('font-size',(fz*kp).toFixed(2)+'px','important');});}
- var f0=Math.max(13,Math.min(19.5,cr.width*.0195)),best=null;
+ /* round 9: laptops and desktops (1001px and up) start from the one full size at every width; the wording condenses instead of the type shrinking */var f0=innerWidth>=1001?19.5:Math.max(13,Math.min(19.5,cr.width*.0195)),best=null;
  for(var f=f0;f>=11&&!best;f-=.25){
   var ft=f*1.08,gap=Math.max(26,f*2.3),k=f/REF,kt=ft/REF;
   var av=[x[1]-gap-x[0],x[2]-gap-x[1],innerR-x[2]];
@@ -2745,4 +2745,95 @@ layout();addEventListener('resize',function(){sch(90);});
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(layout);
 addEventListener('load',function(){layout();[400,1000,1700,2600,3800,5200].forEach(function(t){setTimeout(layout,t);});});
 }catch(e){if(window.console)console.warn('r7 personas',e);}})();
+</script>
+
+<style id="r9-gi-try">
+/* round 9: the same "Try it yourself" buttons as on the Eventy page, under each feature (laptops and desktops); links to be added */
+.r3try{display:none}
+@media (min-width:1001px){html:root body .fts .ft .r3try{display:inline-flex}}
+.r3try{align-items:center;margin-top:28px;height:56px;text-decoration:none;color:#1a2a5e;font-size:20px;font-weight:600;letter-spacing:.1px;line-height:20px;cursor:pointer;-webkit-tap-highlight-color:transparent;--c:var(--t-tint)}
+.r3try .r3t-t{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;height:56px;width:191px;box-sizing:border-box;padding:0 12px;border-radius:999px;background:var(--c);white-space:nowrap}
+.r3try .r3t-n{width:30px;height:56px;flex:none;display:block;margin:0 -12px;overflow:hidden}
+.r3try .r3t-n path{fill:var(--c)}
+.r3try .r3t-c{position:relative;z-index:1;display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--c);flex:none}
+.r3try .r3t-c svg{width:24px;height:24px;transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
+.r3try.r3l{flex-direction:row-reverse}
+.r3try.r3l .r3t-c svg{transform:scaleX(-1)}
+.r3try:hover .r3t-c svg{transform:translateX(5px)}
+.r3try.r3l:hover .r3t-c svg{transform:scaleX(-1) translateX(5px)}
+.ft-m .r3try{--c:var(--m-tint)}.ft-y .r3try{--c:var(--y-tint)}
+</style>
+<script id="r9-gi-try-js">
+/* round 9: one button per feature, the arrow pointing toward the phone; the link goes in data-proto on the article when it is ready */
+(function(){try{
+var ARW='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>';
+var NOTCH='<svg class="r3t-n" viewBox="0 0 30 56" preserveAspectRatio="none" aria-hidden="true"><path d="M0 5.2C6 9.4 10 19 15 19S24 9.4 30 5.2V50.8C24 46.6 20 37 15 37S6 46.6 0 50.8Z"/></svg>';
+var WORDS=['Try it yourself','Give it a try','Take it for a spin','Try it for real','Last but not least'];
+var A=[].slice.call(document.querySelectorAll('.fts > article.ft'));
+A.forEach(function(ft,i){var t=ft.querySelector('.ft-txt');if(!t||t.querySelector('.r3try'))return;
+ var a=document.createElement('a'),wd=WORDS[i%WORDS.length],u=ft.getAttribute('data-proto');a.className='r3try k'+(i+1);a.setAttribute('aria-label',wd);
+ if(u){a.href=u;a.target='_blank';a.rel='noopener';}else{a.setAttribute('role','link');a.setAttribute('aria-disabled','true');}
+ a.innerHTML='<span class="r3t-t">'+wd+'</span>'+NOTCH+'<span class="r3t-c">'+ARW+'</span>';t.appendChild(a);});
+function side(){A.forEach(function(ft){var t=ft.querySelector('.ft-txt'),v=ft.querySelector('.ft-vis'),b=t&&t.querySelector('.r3try');if(!b||!v)return;b.classList.toggle('r3l',t.getBoundingClientRect().left>v.getBoundingClientRect().left);});}
+side();addEventListener('resize',side);addEventListener('load',function(){side();setTimeout(side,1500);});
+}catch(e){}})();
+</script>
+
+<style id="r9-gi">
+/* round 9 (laptops and desktops only; phones unchanged) */
+/* Let's work together (laptops and desktops; phones unchanged) */
+@media (min-width:1400px){
+  /* wide laptops and desktops: the whole block a little larger, airier button labels */
+  html:root body #contact.contact h2{font-size:46px!important}
+  html:root body #contact.contact p{font-size:22px!important;margin-bottom:28px!important}
+  html:root body #contact.contact .links{gap:16px!important}
+  html:root body #contact.contact .links a{font-size:17px!important;letter-spacing:.05em!important;padding:11px 27px!important}
+}
+@media (min-width:769px) and (max-width:1399px){
+  /* narrower laptops: slightly larger heading, sentence and buttons, airier button labels */
+  html:root body #contact.contact h2{font-size:43px!important}
+  html:root body #contact.contact p{font-size:22px!important}
+  html:root body #contact.contact .links a{font-size:16px!important;letter-spacing:.05em!important;padding:9.5px 23px!important}
+}
+/* every block is visible at once: no fade-in while scrolling */
+@media (min-width:769px){html:root body .rv,html:root body .rv:not(.in),html.js:root body .rv:not(.in){opacity:1!important;transition:none!important}}
+/* 02 competitors: larger text (the same 20px as the Eventy competitor cards); the lines are set by the script below */
+@media (min-width:1001px){html:root body #story .rt .rt-row > p.ok,html:root body #story .rt .rt-row > p.no{font-size:20px!important;line-height:1.65!important;letter-spacing:.01em!important}}
+</style>
+<script id="r9-gi-js">
+(function(){try{
+var RW=function(){return window.__r3realW?__r3realW():innerWidth;};
+/* 02 competitors: two long lines per cell on wide laptops and desktops (1400px and up), three on narrower laptops; the longest wording whose lines fit the column, with normal spacing */
+var RT=[
+ {2:[["A greeting goes with the gift as","a video, a photo or a voice note."],["A greeting goes with the gift","as a video, photo or voice note."],["A greeting goes with the gift:","a video, photo or voice note."],["A greeting goes with the","gift: video, photo or voice."]],
+  3:[["A greeting is attached to","the gift as a video, a photo","or a personal voice note."],["A personal greeting is","attached to the gift as a","video, photo or voice note."],["A greeting is attached","to the gift as a video,","a photo or a voice note."],["A greeting goes with","the gift as a video,","photo or voice note."],["A greeting goes","with the gift: video,","photo or voice."]]},
+ {2:[["Generic search results that ignore","the user’s interests, location or age."],["Generic search results that ignore","the user’s interests and location."],["Generic results that ignore the","user’s interests, location or age."],["Generic results that ignore","the user’s interests and age."],["Generic results that ignore","the user’s interests."]],
+  3:[["Search shows generic gifts","that ignore the user’s","interests, location and age."],["Search shows generic","gifts that ignore the user’s","interests, location or age."],["Generic search results","that ignore the user’s","interests, place and age."],["Generic search results","that ignore the user’s","interests and age."],["Generic results","that ignore the","user’s interests."]]},
+ {2:[["Automatic reminders for everyone","and smart tracking of the money."],["Auto reminders for everyone and","smart tracking of money collected."],["Auto reminders for everyone","and smart tracking of money."],["Auto reminders for all","and smart money tracking."]],
+  3:[["Automatic reminders for","everyone and smart tracking","of the money collected."],["Automatic reminders","for everyone and smart","tracking of the money."],["Automatic reminders","and smart tracking of","the money collected."],["Auto reminders for","everyone and smart","tracking of money."],["Auto reminders","and smart money","tracking."]]},
+ {2:[["The recipient scrolls a long list, and","many of them don’t really suit them."],["The recipient scrolls a long list,","and many options don’t suit them."],["A long list to scroll, and many","options don’t really suit them."],["A long list to scroll, and","many options don’t fit."]],
+  3:[["A long list of options to","scroll, and some of the","options don’t fit their taste."],["A long list of options","to scroll, and some of","them don’t fit their taste."],["A long list of options","to scroll, and some","don’t fit their taste."],["A long list to scroll,","and some options","don’t fit their taste."],["A long list to","scroll, and some","options don’t fit."]]}];
+var cells=[].slice.call(document.querySelectorAll('#story .rt .rt-row > p.ok, #story .rt .rt-row > p.no'));
+function tw(p,t){var s=document.createElement('span');s.style.cssText='position:absolute;visibility:hidden;white-space:nowrap;left:0;top:0';s.textContent=t;p.appendChild(s);var w=s.getBoundingClientRect().width;s.remove();return w;}
+function pick(p,C,av){for(var i=0;i<C.length;i++){var ok=true,mx=0;for(var j=0;j<C[i].length;j++){var w=tw(p,C[i][j]);mx=Math.max(mx,w);if(w>av){ok=false;break;}}if(ok)return {L:C[i],w:mx};}return null;}
+function rt(){if(cells.length!==4)return;
+ if(innerWidth<1001){cells.forEach(function(p){if(p._r9){p._r9=0;p.style.removeProperty('white-space');if(p._o!=null)p.innerHTML=p._o;}});return;}
+ if(!cells[0].getClientRects().length)return;
+ var av=cells.map(function(p){var c=getComputedStyle(p);return p.clientWidth-(parseFloat(c.paddingLeft)||0)-(parseFloat(c.paddingRight)||0)-1;});
+ var R=null;if(RW()>=1400){R=cells.map(function(p,i){return pick(p,RT[i][2],av[i]);});if(R.some(function(x){return !x;}))R=null;}
+ if(!R)R=cells.map(function(p,i){return pick(p,RT[i][3],av[i])||{L:RT[i][3][RT[i][3].length-1],w:0};});
+ cells.forEach(function(p,i){var h=R[i].L.join('<br>');p._r9=1;p._fit=96;if(p.innerHTML!==h)p.innerHTML=h;p.style.setProperty('white-space','nowrap','important');
+  if(p.classList.contains('no')){var r=document.createRange();r.selectNodeContents(p);var L=p.getBoundingClientRect().left,k=0;[].forEach.call(r.getClientRects(),function(x){k=Math.max(k,x.right-L);});if(k)p.style.setProperty('--nl',Math.ceil(k)+'px');}});}
+/* 05: the note under "Creating a cute greeting video" starts under its first letter and ends under its last, at every laptop and desktop width */
+function note(){if(innerWidth<769)return;var hd=document.querySelector('.pk-hd'),h=hd&&hd.querySelector('h3'),s=hd&&hd.querySelector('.sub2');if(!h||!s||!s.getClientRects().length)return;
+ var bx=function(e){var q=document.createRange();q.selectNodeContents(e);return q.getBoundingClientRect();};
+ if(Math.abs(bx(h).left-bx(s).left)>1.5&&getComputedStyle(s).translate!=='none')s.style.setProperty('translate','none','important');
+ var n=Math.max(1,s.textContent.trim().length-1);for(var k=0;k<3;k++){var d=bx(h).width-bx(s).width;if(Math.abs(d)<.5)break;var l=(parseFloat(getComputedStyle(s).letterSpacing)||0)+d/n;if(l<0)break;s.style.setProperty('letter-spacing',l.toFixed(3)+'px','important');}}
+function all(){try{rt();}catch(e){}try{note();}catch(e){}}
+var A=window.__TY_AFTER;window.__TY_AFTER=function(on){try{if(A)A(on);}catch(e){}all();};
+var tm;function sch(t){clearTimeout(tm);tm=setTimeout(all,t==null?900:t);}
+all();addEventListener('resize',function(e){sch(900);if(e.isTrusted&&innerWidth>768)setTimeout(function(){[500,1400,2800].forEach(function(t){setTimeout(function(){try{if(window.__tyRun)window.__tyRun();}catch(x){}all();},t);});},50);});
+addEventListener('load',function(){all();[400,1300,2600,4000,5600].forEach(function(t){setTimeout(all,t);});});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){sch(500);});
+}catch(e){}})();
 </script>

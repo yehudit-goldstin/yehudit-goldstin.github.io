@@ -1651,3 +1651,23 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){set
   html body #about > div:not(.about-pair):not(.portrait){translate:12px 0}
 }
 </style>
+
+<style id="r9-home">
+/* round 9 */
+/* Let's work together (laptops and desktops; phones unchanged) */
+@media (min-width:1400px){
+  /* wide laptops and desktops: the whole block a little larger, airier button labels */
+  html:root body #contact.contact h2{font-size:46px!important}
+  html:root body #contact.contact p{font-size:22px!important;margin-bottom:28px!important}
+  html:root body #contact.contact .links{gap:16px!important}
+  html:root body #contact.contact .links a{font-size:17px!important;letter-spacing:.05em!important;padding:11px 27px!important}
+}
+@media (min-width:769px) and (max-width:1399px){
+  /* narrower laptops: slightly larger heading, sentence and buttons, airier button labels */
+  html:root body #contact.contact h2{font-size:43px!important}
+  html:root body #contact.contact p{font-size:22px!important}
+  html:root body #contact.contact .links a{font-size:16px!important;letter-spacing:.05em!important;padding:9.5px 23px!important}
+}
+/* Give It card on narrower laptops (769-1399px): the two round stickers a little smaller, each around its own centre (same place) */
+@media (min-width:769px) and (max-width:1399px){html:root body #gistk .stk{scale:.85}}
+</style>
