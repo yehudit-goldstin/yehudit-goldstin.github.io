@@ -13,7 +13,13 @@ apply();addEventListener('resize',apply,true);
 if(dI&&dI.get)Object.defineProperty(window,'innerWidth',{configurable:true,get:function(){var w=realW();return w>CAP?CAP:w;}});
 try{var dC=Object.getOwnPropertyDescriptor(Element.prototype,'clientWidth');Object.defineProperty(d,'clientWidth',{configurable:true,get:function(){var w=dC.get.call(d);return on()?Math.min(w,CAP):w;}});}catch(e){}
 var mm=window.matchMedia;window.matchMedia=function(q){if(on()&&typeof q==='string'){q=q.replace(/\((min|max)-width:\s*([\d.]+)px\)/g,function(m,k,n){n=+n;if(k==='min')return n<=CAP+1?'(min-width:0px)':'(min-width:99999px)';return n>CAP?'(min-width:0px)':'(max-width:0px)';});}return mm.call(window,q);};
-}catch(e){}})();</script><script>window.__bw=window.__bw||function(){var w=innerWidth;return w>1728?1728:(w>=1600?1599:w);};</script><style id="r3-cap-css">
+}catch(e){}})();</script><script>window.__bw=window.__bw||function(){var w=innerWidth;return w>1728?1728:(w>=1600?1599:w);};</script><style id="r10-sb">
+/* round 10: on computers whose scroll bar takes up room (desktop monitors with a mouse), it is hidden up to the 16-inch width,
+   so the page has exactly the width - and the layout - it has on a laptop; scrolling works as before */
+@media (max-width:1728px){html.sb-classic{scrollbar-width:none}html.sb-classic::-webkit-scrollbar,html.sb-classic body::-webkit-scrollbar{display:none;width:0;height:0}}
+</style>
+<script id="r10-sb-js">(function(){try{var t=document.createElement('div');t.style.cssText='position:absolute;top:-200px;left:0;width:100px;height:100px;overflow:scroll;visibility:hidden';document.documentElement.appendChild(t);var w=t.offsetWidth-t.clientWidth;t.remove();if(w>0)document.documentElement.classList.add('sb-classic');}catch(e){}})();</script>
+<style id="r3-cap-css">
 :root{--vw1:1vw}
 /* wider than 1728px: the page is laid out at 1728px and centred; fixed bars line up with it */
 @media (min-width:1729px){
@@ -2610,7 +2616,7 @@ function layout(){
  var end=Math.max(rr(box[2].querySelector('.tl7-b')),rr(box[2].querySelector('.tl7-p')));
  var bl=parseFloat(cs.borderLeftWidth)||0,bt=parseFloat(cs.borderTopWidth)||0;
  lns.forEach(function(ln,i){var L=ic[i].right+4,R=i<2?ic[i+1].left-4:end;ln.style.left=(L-cr.left-bl).toFixed(1)+'px';ln.style.width=Math.max(0,R-L).toFixed(1)+'px';ln.style.top=(ic[i].top+ic[i].height/2-1-cr.top-bt).toFixed(1)+'px';});
- var h=tl.offsetHeight;if(lastH>=0&&Math.abs(h-lastH)>1&&window.__r7late){setTimeout(function(){dispatchEvent(new Event('resize'));},30);}lastH=h;lastW=cr.width;
+ lastH=tl.offsetHeight;lastW=cr.width;
 }
 window.__r7tl=layout;
 var tm;function sch(d){clearTimeout(tm);tm=setTimeout(layout,d||0);}
@@ -2832,8 +2838,15 @@ function note(){if(innerWidth<769)return;var hd=document.querySelector('.pk-hd')
 function all(){try{rt();}catch(e){}try{note();}catch(e){}}
 var A=window.__TY_AFTER;window.__TY_AFTER=function(on){try{if(A)A(on);}catch(e){}all();};
 var tm;function sch(t){clearTimeout(tm);tm=setTimeout(all,t==null?900:t);}
-all();addEventListener('resize',function(e){sch(900);if(e.isTrusted&&innerWidth>768)setTimeout(function(){[500,1400,2800].forEach(function(t){setTimeout(function(){try{if(window.__tyRun)window.__tyRun();}catch(x){}all();},t);});},50);});
+all();/* round 10: one re-fit right after the window stops changing size (not three later ones per resize event, which made the page jump) */var rz10;addEventListener('resize',function(e){sch(900);if(e.isTrusted&&innerWidth>768){clearTimeout(rz10);rz10=setTimeout(function(){try{if(window.__tyRun)window.__tyRun();}catch(x){}all();},140);}});
 addEventListener('load',function(){all();[400,1300,2600,4000,5600].forEach(function(t){setTimeout(all,t);});});
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){sch(500);});
 }catch(e){}})();
 </script>
+
+<style id="r10-contact">
+/* round 10, Let's work together (16-inch laptops and desktop windows of that size, 1400-1728px): same text size, a little less room inside each button */
+@media (min-width:1400px) and (max-width:1728px){
+  html:root body #contact.contact.contact .links a{padding:8.5px 21px!important}
+}
+</style>

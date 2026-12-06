@@ -13,7 +13,13 @@ apply();addEventListener('resize',apply,true);
 if(dI&&dI.get)Object.defineProperty(window,'innerWidth',{configurable:true,get:function(){var w=realW();return w>CAP?CAP:w;}});
 try{var dC=Object.getOwnPropertyDescriptor(Element.prototype,'clientWidth');Object.defineProperty(d,'clientWidth',{configurable:true,get:function(){var w=dC.get.call(d);return on()?Math.min(w,CAP):w;}});}catch(e){}
 var mm=window.matchMedia;window.matchMedia=function(q){if(on()&&typeof q==='string'){q=q.replace(/\((min|max)-width:\s*([\d.]+)px\)/g,function(m,k,n){n=+n;if(k==='min')return n<=CAP?'(min-width:0px)':'(min-width:99999px)';return n>=CAP?'(min-width:0px)':'(max-width:0px)';});}return mm.call(window,q);};
-}catch(e){}})();</script><style id="r3-cap-css">
+}catch(e){}})();</script><style id="r10-sb">
+/* round 10: on computers whose scroll bar takes up room (desktop monitors with a mouse), it is hidden up to the 16-inch width,
+   so the page has exactly the width - and the layout - it has on a laptop; scrolling works as before */
+@media (max-width:1728px){html.sb-classic{scrollbar-width:none}html.sb-classic::-webkit-scrollbar,html.sb-classic body::-webkit-scrollbar{display:none;width:0;height:0}}
+</style>
+<script id="r10-sb-js">(function(){try{var t=document.createElement('div');t.style.cssText='position:absolute;top:-200px;left:0;width:100px;height:100px;overflow:scroll;visibility:hidden';document.documentElement.appendChild(t);var w=t.offsetWidth-t.clientWidth;t.remove();if(w>0)document.documentElement.classList.add('sb-classic');}catch(e){}})();</script>
+<style id="r3-cap-css">
 :root{--vw1:1vw}
 /* wider than 1728px: the page is laid out at 1728px and centred; fixed bars line up with it */
 @media (min-width:1729px){
@@ -1670,4 +1676,11 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){set
 }
 /* Give It card on narrower laptops (769-1399px): the two round stickers a little smaller, each around its own centre (same place) */
 @media (min-width:769px) and (max-width:1399px){html:root body #gistk .stk{scale:.85}}
+</style>
+
+<style id="r10-contact">
+/* round 10, Let's work together (16-inch laptops and desktop windows of that size, 1400-1728px): same text size, a little less room inside each button */
+@media (min-width:1400px) and (max-width:1728px){
+  html:root body #contact.contact.contact .links a{padding:8.5px 21px!important}
+}
 </style>

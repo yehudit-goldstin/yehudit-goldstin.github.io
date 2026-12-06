@@ -13,7 +13,13 @@ apply();addEventListener('resize',apply,true);
 if(dI&&dI.get)Object.defineProperty(window,'innerWidth',{configurable:true,get:function(){var w=realW();return w>CAP?CAP:w;}});
 try{var dC=Object.getOwnPropertyDescriptor(Element.prototype,'clientWidth');Object.defineProperty(d,'clientWidth',{configurable:true,get:function(){var w=dC.get.call(d);return on()?Math.min(w,CAP):w;}});}catch(e){}
 var mm=window.matchMedia;window.matchMedia=function(q){if(on()&&typeof q==='string'){q=q.replace(/\((min|max)-width:\s*([\d.]+)px\)/g,function(m,k,n){n=+n;if(k==='min')return n<=CAP+1?'(min-width:0px)':'(min-width:99999px)';return n>CAP?'(min-width:0px)':'(max-width:0px)';});}return mm.call(window,q);};
-}catch(e){}})();</script><script>window.__bw=window.__bw||function(){var w=innerWidth;return w>1728?1728:(w>=1600?1599:w);};</script><style id="r3-cap-css">
+}catch(e){}})();</script><script>window.__bw=window.__bw||function(){var w=innerWidth;return w>1728?1728:(w>=1600?1599:w);};</script><style id="r10-sb">
+/* round 10: on computers whose scroll bar takes up room (desktop monitors with a mouse), it is hidden up to the 16-inch width,
+   so the page has exactly the width - and the layout - it has on a laptop; scrolling works as before */
+@media (max-width:1728px){html.sb-classic{scrollbar-width:none}html.sb-classic::-webkit-scrollbar,html.sb-classic body::-webkit-scrollbar{display:none;width:0;height:0}}
+</style>
+<script id="r10-sb-js">(function(){try{var t=document.createElement('div');t.style.cssText='position:absolute;top:-200px;left:0;width:100px;height:100px;overflow:scroll;visibility:hidden';document.documentElement.appendChild(t);var w=t.offsetWidth-t.clientWidth;t.remove();if(w>0)document.documentElement.classList.add('sb-classic');}catch(e){}})();</script>
+<style id="r3-cap-css">
 :root{--vw1:1vw}
 /* wider than 1728px: the page is laid out at 1728px and centred; fixed bars line up with it */
 @media (min-width:1729px){
@@ -1198,7 +1204,7 @@ document.querySelectorAll('.bt-seg,.bt-chips').forEach(function(g){g.addEventLis
 </body>
 </html>
 
-<script>(function(){try{if(matchMedia('(max-width:768px)').matches)document.querySelectorAll('video[data-src*="vid2/"]').forEach(function(v){v.setAttribute('data-src',v.getAttribute('data-src').replace('vid2/','vid2q/'));});}catch(e){}})();</script>
+<script>/* round 10: phones get the light videos; laptops and desktops the 1080p ones (sharp at the size the tablets are shown, a fraction of the 4K weight), so the tablets play almost at once */(function(){try{var ph=matchMedia('(max-width:768px)').matches;document.querySelectorAll('video[data-src*="vid2/"]').forEach(function(v){v.setAttribute('data-src',v.getAttribute('data-src').replace('vid2/',ph?'vid2q/':'vid2m/'));});}catch(e){}})();</script>
 <script>(function(){try{document.querySelectorAll('video[data-src]').forEach(function(v){
  v.muted=true;v.defaultMuted=true;v.setAttribute('muted','');
  function go(){var p=v.play();if(p&&p.catch)p.catch(function(){});}
@@ -1206,12 +1212,16 @@ document.querySelectorAll('.bt-seg,.bt-chips').forEach(function(g){g.addEventLis
  fetch(v.getAttribute('data-src')).then(function(r){if(!r.ok)throw 0;return r.blob();}).then(function(b){
    v.src=URL.createObjectURL(b.type?b:new Blob([b],{type:'video/mp4'}));v.load();go();
  }).catch(function(){v.src=v.getAttribute('data-src');go();});}
- if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){if(es.some(function(e){return e.isIntersecting;})){io.disconnect();load();}},{rootMargin:'900px 0px'});io.observe(v);}else load();
+ v._r10load=load;
+ if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){if(es.some(function(e){return e.isIntersecting;})){io.disconnect();load();}},{rootMargin:'3000px 0px'});io.observe(v);}else load();
  document.addEventListener('visibilitychange',function(){if(!document.hidden&&v.paused)go();});
  ['pointerdown','touchstart','scroll','keydown','wheel'].forEach(function(ev){window.addEventListener(ev,function(){if(v.paused&&v.src)go();},{passive:true});});
  v.addEventListener('canplay',function(){if(v.paused)go();});
  v.addEventListener('pause',function(){if(!document.hidden)setTimeout(go,300);});
-});}catch(e){}})();</script>
+});
+ /* round 10: once the page itself has loaded, the flow videos are fetched one after another in the background, so they are ready before they are reached */
+ addEventListener('load',function(){var vs=[].slice.call(document.querySelectorAll('video[data-src]'));setTimeout(function(){vs.forEach(function(v){try{if(v._r10load)v._r10load();}catch(e){}});},600);});
+}catch(e){}})();</script>
 <script>(function(){try{var ls=[].slice.call(document.querySelectorAll('.cc .li[data-alts]'));
 function tn(li){var s=li.querySelector('.lt');if(s)return s.firstChild;var n=li.lastChild;while(n&&n.nodeType!==3)n=n.previousSibling;return n;}
 function lines(li){var t=tn(li),r=document.createRange();r.selectNodeContents(t);var rs=[].slice.call(r.getClientRects()),tops=[],L=[];rs.forEach(function(x){var k=Math.round(x.top);var j=tops.indexOf(k);if(j<0){tops.push(k);L.push([x.left,x.right]);}else{L[j][0]=Math.min(L[j][0],x.left);L[j][1]=Math.max(L[j][1],x.right);}});return L;}
@@ -2459,13 +2469,18 @@ function dsAlign(){var d=q('.ds1');if(!d)return;var ics=q('.ics',d),ty=q('.ty-sc
  var n=qa('.ic-t',ics).length,cols=5,rws=Math.ceil(n/cols),s=H/(rws+(rws-1)*.2),g=s*.2;
  lock(ics,{'grid-template-columns':'repeat('+cols+','+s.toFixed(2)+'px)','grid-auto-rows':s.toFixed(2)+'px','gap':g.toFixed(2)+'px','padding':'0px','height':'auto','align-content':'start'});
  var t0=q('.ic-t',ics);if(t0){var mt=parseFloat(getComputedStyle(ics).marginTop)||0;lock(ics,{'margin-top':(mt+A-t0.getBoundingClientRect().top).toFixed(2)+'px'});}
- /* type scale (round 7): H1 cap top on A (the top of the first swatch and of the icons), Caption baseline on B (the bottom of the yellow swatch and of the icons), the same room between every two rows */
- rows.forEach(function(r){lock(r,{'padding-top':'0px','padding-bottom':'0px','min-height':'0px','height':'auto','margin-top':'0px','margin-bottom':'0px','translate':'none','flex':'0 0 auto'});});
- lock(ty,{'justify-content':'flex-start','height':'auto','min-height':'0px'});
- var h1=q('b',rows[0])||rows[0],cp=q('b',rows[rows.length-1])||rows[rows.length-1],nr=rows.length-1;
- var ex=0;for(var it=0;it<3;it++){var span=baseLine(cp)-capTop(h1),err=H-span;if(Math.abs(err)<.5)break;ex+=err/nr;
-  rows.forEach(function(r,i){if(ex>=0){if(i)lock(r,{'padding-top':(ex/2).toFixed(2)+'px'});if(i<nr)lock(r,{'padding-bottom':(ex/2).toFixed(2)+'px'});}else{if(i)lock(r,{'margin-top':ex.toFixed(2)+'px'});}});}
- var mt2=parseFloat(getComputedStyle(ty).marginTop)||0;lock(ty,{'margin-top':(mt2+A-capTop(h1)).toFixed(2)+'px'});}
+ /* type scale: H1 cap top on A, Caption baseline on B, even steps between */
+ rows.forEach(function(r){lock(r,{'padding-top':'0px','padding-bottom':'0px'});});
+ var h1=q('b',rows[0])||rows[0],cp=q('b',rows[rows.length-1])||rows[rows.length-1];
+ var span=baseLine(cp)-capTop(h1),extra=(H-span)/(rows.length-1);
+ if(extra>0)rows.forEach(function(r,i){if(i)lock(r,{'padding-top':(extra/2).toFixed(2)+'px'});if(i<rows.length-1)lock(r,{'padding-bottom':(extra/2).toFixed(2)+'px'});});
+ /* round 7: when the scale is taller than the swatches, its steps tighten evenly so the Caption line still ends level with the yellow swatch and the icons */
+ else if(extra<0)rows.forEach(function(r,i){if(i)lock(r,{'margin-top':extra.toFixed(2)+'px'});});
+ var mt2=parseFloat(getComputedStyle(ty).marginTop)||0;lock(ty,{'margin-top':(mt2+A-capTop(h1)).toFixed(2)+'px'});
+ /* round 7: at every width the Caption line ends level with the yellow swatch and the last row of icons (the steps between the rows share any difference) */
+ var gb=function(){var r=document.createRange();r.selectNodeContents(cp);var m=-1e9;[].forEach.call(r.getClientRects(),function(x){if(x.width>1)m=Math.max(m,x.bottom);});return m;};
+ var fsC=parseFloat(getComputedStyle(cp).fontSize)||12,dl=(B+fsC*.25)-gb();
+ if(Math.abs(dl)>.75)rows.forEach(function(r,i){if(i)lock(r,{'translate':'0 '+(dl*i/(rows.length-1)).toFixed(2)+'px'});});}
 /* the design system fills in every time it comes into view */
 (function(){var d=q('.ds1');if(!d||!('IntersectionObserver' in window))return;var seen=false;
  new IntersectionObserver(function(es){es.forEach(function(e){if(innerWidth<1001)return;if(e.isIntersecting&&e.intersectionRatio>.15){if(!seen){seen=true;try{dsAlign();}catch(x){}d.classList.remove('in');void d.offsetWidth;d.classList.add('in');}}else if(!e.isIntersecting){seen=false;}});},{threshold:[0,.15]}).observe(d);})();
@@ -3103,7 +3118,7 @@ window.__TY_AFTER=function(on){try{
  /* the row lines end where the longest size note ("14px · Medium") ends */
  var tyL=ty.getBoundingClientRect().left,c2=0;[].forEach.call(ty.querySelectorAll('.ty-r span'),function(e){var r=document.createRange();r.selectNodeContents(e);c2=Math.max(c2,r.getBoundingClientRect().right-tyL);});
  S(ty,{'width':Math.ceil(c2).toFixed(0)+'px'});c2=Math.ceil(c2);
- var c1L=cols[0].getBoundingClientRect().left,c1=0;/* round 9: the colour codes measured by their letters (their boxes run wider), so the gaps to the type scale and to the icons are really equal */[].forEach.call(cols[0].querySelectorAll('.sw-i span,.sw-c,.swg-h,.ds-h > *'),function(e){var b;if(e.classList.contains('sw-c'))b=e.getBoundingClientRect();else{var r=document.createRange();r.selectNodeContents(e);b=r.getBoundingClientRect();}if(b.width)c1=Math.max(c1,b.right-c1L);});
+ var c1L=cols[0].getBoundingClientRect().left,c1=0;[].forEach.call(cols[0].querySelectorAll('.sw-i span,.sw-c,.swg-h,.ds-h > *'),function(e){c1=Math.max(c1,e.getBoundingClientRect().right-c1L);});
  var dr=d.getBoundingClientRect(),inner=dr.width-2*pad,gap=(inner-c1-c2-w3)/2;
  if(gap<30){s=Math.max(30,(inner-c1-c2-60-4*G)/5);[].forEach.call(d.querySelectorAll('.ic-t'),function(t){S(t,{'width':s.toFixed(1)+'px','height':s.toFixed(1)+'px'});});w3=5*s+4*G;S(ics,{'grid-template-columns':'repeat(5,'+s.toFixed(1)+'px)','grid-auto-rows':s.toFixed(1)+'px','width':w3.toFixed(1)+'px'});gap=(inner-c1-c2-w3)/2;}
  var hR=0;[].forEach.call(cols[1].querySelectorAll('.ds-h > *'),function(e){hR=Math.max(hR,e.getBoundingClientRect().right-cols[1].getBoundingClientRect().left);});
@@ -3727,47 +3742,11 @@ var id=find('#story .sec .body.ds-lede');if(id>=0){var D=SP[id];
 /* the one-line subtitles under 02, 03 and 06 are set by the text engine only (the older text picker would put the long original wording back, running past the margins) */
 var A9=window.__TY_AFTER;window.__TY_AFTER=function(on){try{if(A9)A9(on);}catch(e){}if(on)[].forEach.call(document.querySelectorAll('#story .sec .body.p-rs,#story .sec .body.p1,#story .sec .body.ds-lede'),function(e){e._fit=96;});};
 /* after the window is resized, the texts are fitted again once the layout has settled */
-var rz;addEventListener('resize',function(e){if(innerWidth<=768||!e.isTrusted)return;clearTimeout(rz);rz=setTimeout(function(){[450,1300,2600].forEach(function(t){setTimeout(function(){try{if(window.__tyRun)window.__tyRun();}catch(x){}},t);});},50);});
+var rz;addEventListener('resize',function(e){if(innerWidth<=768||!e.isTrusted)return;clearTimeout(rz);/* round 10: one re-fit right after the window stops changing size */rz=setTimeout(function(){try{if(window.__tyRun)window.__tyRun();}catch(x){}},140);});
 if(window.__tyRun)setTimeout(window.__tyRun,0);
 }catch(e){}})();
 </script>
-<script id="r9-ev-ds">
-/* round 9, 06 design system (1001px and up): one bottom line for the yellow swatch, the last icon row and the Caption row;
-   the same room from the colour codes to the type scale as from the type scale to the icons, and the same side margins inside the card */
-(function(){try{
-function W(){return innerWidth>=1001;}
-function tr(e){var r=document.createRange();r.selectNodeContents(e);return r.getBoundingClientRect();}
-var MINE=[];function S(e,k,v){e.style.setProperty(k,v,'important');MINE.push([e,k]);}
-function clear(){MINE.forEach(function(x){x[0].style.removeProperty(x[1]);});MINE=[];}
-function fix(){clear();if(!W())return;var d=document.querySelector('.ds.ds1');if(!d||!d.getClientRects().length)return;
- var cols=[].slice.call(d.querySelectorAll(':scope > .ds-col'));if(cols.length<3)return;
- var ics=d.querySelector('.ics'),tiles=[].slice.call(d.querySelectorAll('.ic-t')),sw=[].slice.call(d.querySelectorAll('.sw-c')),rows=[].slice.call(d.querySelectorAll('.ty-scale .ty-r'));
- if(!ics||!tiles.length||sw.length<2||!rows.length)return;
- /* every icon tile exactly one grid cell, so the last row ends on the grid's (and the yellow swatch's) bottom line */
- var cs=getComputedStyle(ics),s=parseFloat(cs.gridAutoRows),cw=parseFloat((cs.gridTemplateColumns||'').split(' ')[0]);
- if(isFinite(s)&&s>20){tiles.forEach(function(t){S(t,'width',(isFinite(cw)?cw:s).toFixed(2)+'px');S(t,'height',s.toFixed(2)+'px');});}
- var B=sw[sw.length-1].getBoundingClientRect().bottom,iB=-1e9;tiles.forEach(function(t){iB=Math.max(iB,t.getBoundingClientRect().bottom);});
- /* horizontal: icons end as far from the card's right edge as the swatches start from its left edge */
- var dr=d.getBoundingClientRect(),pad=sw[0].getBoundingClientRect().left-dr.left,icR=-1e9,icL=1e9;
- tiles.forEach(function(t){var r=t.getBoundingClientRect();icR=Math.max(icR,r.right);icL=Math.min(icL,r.left);});
- var dx3=(dr.right-pad)-icR;if(Math.abs(dx3)>.3)S(cols[2],'translate',dx3.toFixed(2)+'px 0');icL+=dx3;
- /* the type scale in the middle between the colour codes and the icons */
- var hexR=-1e9;[].forEach.call(cols[0].querySelectorAll('.sw-i span,.swg-h,.ds-h > *'),function(e){var b=tr(e);if(b.width)hexR=Math.max(hexR,b.right);});sw.forEach(function(e){hexR=Math.max(hexR,e.getBoundingClientRect().right);});
- var tL=1e9,tR=-1e9;rows.forEach(function(r){var b=r.getBoundingClientRect();tL=Math.min(tL,b.left);tR=Math.max(tR,b.right);});
- var dx2=(hexR+icL)/2-(tL+tR)/2;if(Math.abs(dx2)>.3)S(cols[1],'translate',dx2.toFixed(2)+'px 0');
- /* each heading starts exactly above its own column: "Typography" above the type rows, "Iconography" above the first icon */
- var h2=cols[1].querySelector('.ds-h'),h3=cols[2].querySelector('.ds-h');
- if(h2){var a2=tr(h2).left,b2=1e9;rows.forEach(function(r){b2=Math.min(b2,r.getBoundingClientRect().left);});if(Math.abs(b2-a2)>.5)S(h2,'translate',(b2-a2).toFixed(2)+'px 0');}
- if(h3){var a3=tr(h3).left,b3=1e9;tiles.forEach(function(t){b3=Math.min(b3,t.getBoundingClientRect().left);});if(Math.abs(b3-a3)>.5)S(h3,'translate',(b3-a3).toFixed(2)+'px 0');}}
-window.__r9ds=fix;
-var A=window.__TY_AFTER;window.__TY_AFTER=function(on){clear();try{if(A)A(on);}catch(e){}try{fix();}catch(e){}};
-var tm;function sch(t){clearTimeout(tm);tm=setTimeout(fix,t==null?800:t);}
-addEventListener('resize',function(){sch(800);setTimeout(function(){[700,1700,3200].forEach(function(t){setTimeout(fix,t);});},50);});
-addEventListener('load',function(){[300,1200,2400,3800,5600].forEach(function(t){setTimeout(fix,t);});});
-if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){sch(600);});
-var d=document.querySelector('.ds.ds1');if(d&&'IntersectionObserver' in window)new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)sch(120);});},{threshold:[0,.15]}).observe(d);
-}catch(e){}})();
-</script>
+<!-- round 10: the round-9 design-system re-layout removed (design system back as it was) -->
 
 <style id="r9-contact">
 /* round 9 */
@@ -3784,5 +3763,116 @@ var d=document.querySelector('.ds.ds1');if(d&&'IntersectionObserver' in window)n
   html:root body #contact.contact h2{font-size:43px!important}
   html:root body #contact.contact p{font-size:22px!important}
   html:root body #contact.contact .links a{font-size:16px!important;letter-spacing:.05em!important;padding:9.5px 23px!important}
+}
+</style>
+
+<style id="r10-ev">
+/* round 10 — 16-inch laptops and desktop windows of that size (1400-1728px) only */
+@media (min-width:1400px) and (max-width:1728px){
+  /* 01 services card: twice the room from each dash to its label (the dashes stay put), and twice the room at the card's two sides */
+  html:root body main .sec.ctx ul.tasks{padding-left:48px!important;padding-right:48px!important}
+  html:root body main .sec.ctx ul.tasks .tk-l{padding-top:16px!important}
+}
+/* round 10 — competitors and overview (laptops 1001-1728px): own three / four even lines */
+html body .comp .cc .li .lt10{display:none}
+@media (min-width:1001px) and (max-width:1728px){
+  html body .comp .cc .li.lt10on > .lt,html body .comp .cc .li.lt10on > .r3lt{display:none!important}
+  html body .comp .cc .li.lt10on > .lt10{display:block;flex:1 1 0;min-width:0;white-space:nowrap}
+  html body .comp .cc .li .lt10 > span{display:block}
+  html body section.idea .grid > div:not(.lab){position:relative}
+  html body section.idea .grid.ov10on > div > p:not(.mo2),html body section.idea .grid.ov10on > div > .r3ov{position:absolute!important;left:0!important;top:0!important;visibility:hidden!important;pointer-events:none!important;margin:0!important}
+  html body section.idea .grid.ov10on .ov10{display:block}
+  html body section.idea .ov10 > span{display:block;white-space:nowrap}
+}
+html body section.idea .ov10{display:none}
+</style>
+<script id="r10-ev-comp">
+/* round 10: every competitor pro and con in three even, full lines (about as long as "is hard to edit." in the Savedate card), on laptops */
+(function(){try{
+var LIS=[].slice.call(document.querySelectorAll('.comp .cc .li'));if(LIS.length!==6)return;
+var C=[["Imports guests fast from Excel or the phone.","Imports the guest list from Excel or phone contacts.","Imports guests quickly from Excel sheets or phone contacts.","Fast guest import from Excel or phone contacts.","Imports guests from Excel sheets or the phone.","Quick guest import from an Excel sheet or the phone.","Imports guests from Excel or from the phone.","Imports the guest list from Excel or a phone.","Imports all guests from Excel or the phone.","Guest import straight from Excel or the phone."],
+["Busy screens bury the most important info.","The overloaded interface buries what matters most.","Busy, cluttered screens hide the key information.","Cluttered screens bury the most important details.","A crowded interface hides the most important info.","Busy screens hide the most important info.","Busy screens hide what matters most.","A busy interface buries the key details.","Crowded screens bury the most important info."],
+["A live event page, always kept up to date.","A live event page that stays current for every guest.","A live event page, always up to date for every guest.","A live event site that is always kept up to date.","A live page that stays current for every guest.","A live event page that is always up to date.","A live event page that is always current.","A live page, always up to date for guests.","A live event page, always current for guests."],
+["Adding guests who are not on the list takes time.","Adding guests not on the original list is slow.","Adding guests who aren’t on the list is slow and tiring.","Adding new guests to the list takes too long.","Adding guests not on the list takes a long time.","Adding guests not on the list is slow.","Adding guests not on the list takes time.","Adding unlisted guests is slow and tiring.","Adding guests who aren’t listed is slow.","Adding guests off the list takes a while."],
+["Guests RSVP and send a gift in a single step.","Guests confirm and send a cash gift at the same time.","Guests RSVP and send a money gift in one step.","Guests RSVP and give a gift all at once.","Guests confirm and give a gift in one single step.","Guests RSVP and give a gift in one step.","Guests RSVP and send a gift at once.","Guests RSVP and send a money gift at once.","Guests confirm and send a gift in one go."],
+["Imported guest details are hard to edit later.","Imported guest info is hard to change later.","Rigid uploads make guest details hard to edit.","Guest details are hard to edit after an upload.","Imported guest details are hard to fix later.","Imported guest info is hard to edit later.","Imported guest info is hard to edit.","Imported guest details are hard to edit.","Guest details are hard to edit once imported."]];
+var WEAK=/\s(a|an|the|to|of|for|with|in|on|at|by|and|or|from|is|are|who|that)$/i,REF=100;
+var D=LIS.map(function(li){var d=document.createElement('span');d.className='lt10';d.innerHTML='<span></span><span></span><span></span>';li.appendChild(d);return d;});
+var ms=document.createElement('span');ms.style.cssText='position:absolute;visibility:hidden;white-space:nowrap;display:inline-block;left:0;top:0';
+function on(){return innerWidth>=1001&&(window.__bw?__bw():innerWidth)<1600;}
+function layout(){
+ LIS.forEach(function(li){li.classList.remove('lt10on');});if(!on())return;
+ var src=LIS.map(function(li){var a=[].slice.call(li.querySelectorAll(':scope > .r3lt, :scope > .lt')).filter(function(e){return e.getClientRects().length;});return a[0]||null;});
+ if(src.some(function(e){return !e;}))return;
+ var cs=getComputedStyle(src[0]),f0=parseFloat(cs.fontSize),lh=(parseFloat(cs.lineHeight)/f0)||1.55,ls=(parseFloat(cs.letterSpacing)||0)/f0;
+ var W=LIS.map(function(li,i){return li.getBoundingClientRect().right-src[i].getBoundingClientRect().left-1;});
+ LIS.forEach(function(li){li.classList.add('lt10on');});
+ D.forEach(function(d){d.style.letterSpacing=ls+'em';d.style.lineHeight=lh;d.style.color=cs.color;d.style.fontWeight=cs.fontWeight;d.style.fontFamily=cs.fontFamily;});
+ D[0].style.fontSize=REF+'px';D[0].appendChild(ms);var cache={};function wd(t){if(cache[t]==null){ms.textContent=t;cache[t]=ms.getBoundingClientRect().width;}return cache[t];}
+ var pick=null;
+ for(var f=f0;f>=f0*.95-1e-6;f-=.25){var k=f/REF,res=[],ok=true,tot=0;
+  for(var i=0;i<LIS.length;i++){var Wr=W[i]/k,best=null;
+   C[i].forEach(function(T){var w0=T.split(' '),n=w0.length;for(var x=1;x<n-1;x++)for(var y=x+1;y<n;y++){
+    var L=[w0.slice(0,x).join(' '),w0.slice(x,y).join(' '),w0.slice(y).join(' ')];if(WEAK.test(' '+L[0])||WEAK.test(' '+L[1]))continue;
+    var w=L.map(wd),mn=Math.min.apply(null,w),mx=Math.max.apply(null,w);if(mx>Wr)continue;var full=mn/Wr,ev=mn/mx,sc=full*3+ev;
+    if(!best||sc>best.sc)best={sc:sc,L:L,full:full};}});
+   if(!best){ok=false;break;}res.push(best);tot+=best.sc;}
+  if(!ok)continue;var mnF=Math.min.apply(null,res.map(function(r){return r.full;}));var score=tot/LIS.length+mnF*4-(f0-f)/f0*30;
+  if(!pick||score>pick.score)pick={score:score,res:res,f:f};}
+ ms.remove();
+ if(!pick){LIS.forEach(function(li){li.classList.remove('lt10on');});return;}
+ D.forEach(function(d,i){d.style.fontSize=pick.f.toFixed(2)+'px';for(var j=0;j<3;j++){if(d.children[j].textContent!==pick.res[i].L[j])d.children[j].textContent=pick.res[i].L[j];}});
+}
+window.__r10comp=layout;
+var tm;function sch(t){clearTimeout(tm);tm=setTimeout(layout,t||0);}
+layout();addEventListener('resize',function(){sch(60);});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(layout);
+addEventListener('load',function(){layout();[500,1300,2700,4200,5600].forEach(function(t){setTimeout(layout,t);});});
+}catch(e){if(window.console)console.warn('r10 competitors',e);}})();
+</script>
+<script id="r10-ev-ov">
+/* round 10: the overview paragraph never ends on a short fourth line (only where it did: four even lines of the same length instead) */
+(function(){try{
+var g=document.querySelector('section.idea .grid');if(!g)return;var col=g.querySelector(':scope > div:not(.lab)');if(!col)return;
+var src0=col.querySelector(':scope > p:not(.mo2)');if(!src0)return;
+var OV=[];(function(){var A=["I created tech solutions for complex human operations, turning them into","I created tech solutions for complex operations, turning them into","I turned complex human operations into","I turned complex operations into"],
+B=[" a simple, effortless experience with a clear solution for each one,"," a simple, effortless experience, with a clear solution for each one,"," a simple, effortless experience with a clear solution for every operation,"," a simple, effortless experience with a clear, simple solution for each one,"," a simple and effortless experience with a clear solution for each one,"],
+C=[" all in one clear and smooth system."," all in one clearly defined, smooth system."," all living in one clearly defined system that is simple and smooth to use."," all in one clearly defined system that is smooth to use."," all in one clear system that is simple and smooth to use."," all gathered in one clearly defined and smooth system."," all in one clearly defined system that is simple and smooth to use."," all living together in one clear and smooth system."," all in a single, clearly defined and smooth system."," all in one clear, well-defined system that is smooth to use."];
+A.forEach(function(a){B.forEach(function(b){C.forEach(function(c){OV.push(a+b+c);});});});})();
+var d=document.createElement('div');d.className='ov10';src0.parentNode.insertBefore(d,src0.nextSibling);
+var ms=document.createElement('span');ms.style.cssText='position:absolute;visibility:hidden;white-space:nowrap;display:inline-block;left:0;top:0';
+function lines(e){var r=document.createRange();r.selectNodeContents(e);var m=[];[].forEach.call(r.getClientRects(),function(x){if(x.width<1)return;var f=m[m.length-1];if(f&&Math.abs(f.t-x.top)<6){f.l=Math.min(f.l,x.left);f.r=Math.max(f.r,x.right);}else m.push({l:x.left,r:x.right,t:x.top});});return m.map(function(x){return x.r-x.l;});}
+function wrap(words,W,wd){var L=[],cur=[];for(var i=0;i<words.length;i++){var t=cur.length?cur.join(' ')+' '+words[i]:words[i];if(wd(t)>W&&cur.length){L.push(cur.join(' '));cur=[words[i]];}else cur.push(words[i]);}if(cur.length)L.push(cur.join(' '));return L;}
+function layout(){
+ g.classList.remove('ov10on');d.style.marginBottom='';
+ if(!(innerWidth>=1001&&(window.__bw?__bw():innerWidth)<1600))return;
+ var src=[].slice.call(col.querySelectorAll(':scope > p:not(.mo2), :scope > .r3ov')).filter(function(e){return e.getClientRects().length;}).pop();if(!src)return;
+ var Lw=lines(src);if(Lw.length<2)return;var mx0=Math.max.apply(null,Lw);if(Lw[Lw.length-1]>=mx0*.8)return; /* already even: nothing to do */
+ var ro=col.querySelector(':scope > .readon'),gap0=ro?ro.getBoundingClientRect().top-src.getBoundingClientRect().bottom:null;
+ var cs=getComputedStyle(src),W=src.getBoundingClientRect().width-(parseFloat(cs.paddingLeft)||0)-(parseFloat(cs.paddingRight)||0);
+ ['fontSize','letterSpacing','lineHeight','color','fontWeight','fontFamily','wordSpacing','marginTop','textAlign'].forEach(function(k){d.style[k]=cs[k];});
+ d.style.maxWidth=W.toFixed(1)+'px';g.classList.add('ov10on');
+ d.appendChild(ms);var cache={};function wd0(t){if(cache[t]==null){ms.textContent=t;cache[t]=ms.getBoundingClientRect().width;}return cache[t];}
+ var SP=wd0('x x')-wd0('xx');function wd(t){var ws=t.split(' '),w=0;for(var q=0;q<ws.length;q++)w+=wd0(ws[q]);return w+SP*(ws.length-1);}
+ var best=null;
+ OV.forEach(function(T){var words=T.split(' ');for(var Wp=W;Wp>=W*.8;Wp-=1.5){var L=wrap(words,Wp,wd);if(L.length!==4)continue;var ws=L.map(wd);
+  var bad=L.slice(0,3).some(function(l){return /\s(a|an|of|to|the|by|and|in|with)$/.test(l);});var mn=Math.min.apply(null,ws),mx=Math.max.apply(null,ws);
+  var sc=(mn/mx>=.9?10:0)+(bad?0:5)+(mn/mx)*4-Math.abs(mx/W-.96)*4-Math.max(0,mx/W-1)*40;if(!best||sc>best.sc)best={sc:sc,L:L};}});
+ ms.remove();if(!best){g.classList.remove('ov10on');return;}
+ var html=best.L.map(function(l){var s=document.createElement('span');s.textContent=l;return s.outerHTML;}).join('');if(d.innerHTML!==html)d.innerHTML=html;
+ if(ro&&gap0!=null){var g1=ro.getBoundingClientRect().top-d.getBoundingClientRect().bottom;d.style.marginBottom=(gap0-g1).toFixed(1)+'px';}
+}
+window.__r10ov=layout;
+var tm;function sch(t){clearTimeout(tm);tm=setTimeout(layout,t||0);}
+layout();addEventListener('resize',function(){sch(70);});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(layout);
+addEventListener('load',function(){layout();[500,1300,2700,4200,5600].forEach(function(t){setTimeout(layout,t);});});
+}catch(e){if(window.console)console.warn('r10 overview',e);}})();
+</script>
+
+<style id="r10-contact">
+/* round 10, Let's work together (16-inch laptops and desktop windows of that size, 1400-1728px): same text size, a little less room inside each button */
+@media (min-width:1400px) and (max-width:1728px){
+  html:root body #contact.contact.contact .links a{padding:8.5px 21px!important}
 }
 </style>
