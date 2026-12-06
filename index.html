@@ -1,52 +1,4 @@
-<!doctype html><html><head><script id="r12-fit">/* round 12: computers with a mouse - a window narrower than the screen shows the very design this screen shows at full width
-   (the 16-inch design on big monitors), scaled down to fit the window, never the tablet or phone design.
-   Phones and tablets (touch) are not affected. Browser zoom (Ctrl +/-) still works. */
-(function(){try{
-var d=document.documentElement,CAP=1728,TOL=30,nmm=window.matchMedia.bind(window);
-var desk=nmm('(hover:hover) and (pointer:fine)');
-var dW=Object.getOwnPropertyDescriptor(window,'innerWidth')||Object.getOwnPropertyDescriptor(Window.prototype,'innerWidth');
-var dH=Object.getOwnPropertyDescriptor(window,'innerHeight')||Object.getOwnPropertyDescriptor(Window.prototype,'innerHeight');
-if(!dW||!dW.get||!dH||!dH.get)return;
-var rW=function(){return dW.get.call(window);},rH=function(){return dH.get.call(window);};
-var S={W:0,Z:1,H:0,realW:rW};window.__r12=S;
-function target(){var bz=(window.outerWidth&&rW())?outerWidth/rW():1;if(bz<1.07)bz=1;return Math.min(CAP,Math.round((screen.width||0)/bz));}
-function calc(){var rw=rW(),t=target();if(!desk.matches||t<1001||rw>=t-TOL)return null;return {W:t,Z:rw/t};}
-/* width/height conditions are answered for the design width, not the window */
-function rq(q,W,H){return q.replace(/\(\s*(min|max)-(width|height)\s*:\s*([\d.]+)px\s*\)/g,function(m,k,dim,n){n=+n;var v=dim==='width'?W:H,ok=k==='min'?v>=n:v<=n;return ok?'(min-width:0px)':'(min-width:99999px)';});}
-var KEY='',done=[];
-function walk(list,fn){if(!list)return;for(var i=0;i<list.length;i++){var r=list[i];if(r.media&&r.cssRules&&typeof r.conditionText==='string'&&r.type===4)fn(r);if(r.cssRules)walk(r.cssRules,fn);}}
-function rulesOf(sh){try{return sh.cssRules;}catch(e){return null;}}
-function fixSheet(sh){if(!sh||sh.ownerNode&&sh.ownerNode.id==='r12-fit-css')return;walk(rulesOf(sh),function(r){if(r.__r12o===undefined)r.__r12o=r.media.mediaText;var t=S.W?rq(r.__r12o,S.W,S.H):r.__r12o;if(r.media.mediaText!==t)r.media.mediaText=t;});}
-function fixAll(){var ss=document.styleSheets;for(var i=0;i<ss.length;i++)fixSheet(ss[i]);}
-var st=document.createElement('style');st.id='r12-fit-css';
-function apply(){var c=calc(),was=S.W;
- if(c){S.W=c.W;S.Z=c.Z;S.H=Math.round(rH()/c.Z);d.classList.add('r12fit');
-   st.textContent='html.r12fit{zoom:'+c.Z.toFixed(5)+'!important;--vw1:'+(c.W/100)+'px!important}';if(!st.parentNode)(document.head||d).appendChild(st);}
- else{S.W=0;S.Z=1;S.H=0;d.classList.remove('r12fit');st.textContent='';}
- var k=S.W?S.W+'|'+[340,349,375,380,400,480,600,680,700,760,768].map(function(n){return S.H>=n?1:0;}).join(''):'';
- if(k!==KEY||was!==S.W){KEY=k;fixAll();}}
-/* the page's own scripts measure the design width, as on the computer at full width */
-Object.defineProperty(window,'innerWidth',{configurable:true,get:function(){return S.W||rW();}});
-Object.defineProperty(window,'innerHeight',{configurable:true,get:function(){return S.W?Math.round(rH()/S.Z):rH();}});
-try{var dC=Object.getOwnPropertyDescriptor(Element.prototype,'clientWidth');Object.defineProperty(d,'clientWidth',{configurable:true,get:function(){return S.W?S.W:dC.get.call(d);}});}catch(e){}
-try{var dCH=Object.getOwnPropertyDescriptor(Element.prototype,'clientHeight');Object.defineProperty(d,'clientHeight',{configurable:true,get:function(){return S.W?Math.round(rH()/S.Z):dCH.get.call(d);}});}catch(e){}
-/* positions and sizes on screen are given in the design's own pixels (the scaling is undone), so every fitting script measures as at full width */
-function un(r){var z=S.Z;return new DOMRect(r.x/z,r.y/z,r.width/z,r.height/z);}
-function unL(l){var a=[];for(var i=0;i<l.length;i++)a.push(un(l[i]));a.item=function(i){return a[i]||null;};return a;}
-[Element.prototype,Range.prototype].forEach(function(P){var g=P.getBoundingClientRect,c=P.getClientRects;
- P.getBoundingClientRect=function(){var r=g.call(this);return S.W?un(r):r;};
- P.getClientRects=function(){var l=c.call(this);return S.W?unL(l):l;};});
-['scrollX','scrollY','pageXOffset','pageYOffset'].forEach(function(k){var ds=Object.getOwnPropertyDescriptor(window,k)||Object.getOwnPropertyDescriptor(Window.prototype,k);if(ds&&ds.get)Object.defineProperty(window,k,{configurable:true,get:function(){var v=ds.get.call(window);return S.W?v/S.Z:v;}});});
-['scrollTo','scroll','scrollBy'].forEach(function(k){var f=window[k];if(!f)return;window[k]=function(a,b){if(S.W){if(a&&typeof a==='object'){a=Object.assign({},a);if(typeof a.top==='number')a.top*=S.Z;if(typeof a.left==='number')a.left*=S.Z;return f.call(window,a);}if(typeof a==='number')return f.call(window,a*S.Z,(+b||0)*S.Z);}return f.apply(window,arguments);};});
-['clientX','clientY','pageX','pageY','x','y'].forEach(function(k){var ds=Object.getOwnPropertyDescriptor(MouseEvent.prototype,k);if(ds&&ds.get)Object.defineProperty(MouseEvent.prototype,k,{configurable:true,get:function(){var v=ds.get.call(this);return S.W?v/S.Z:v;}});});
-window.matchMedia=function(q){if(S.W&&typeof q==='string')q=rq(q,S.W,S.H);return nmm(q);};
-apply();
-/* style sheets are fixed as soon as the parser adds them, before the next script runs */
-new MutationObserver(function(ms){if(!S.W&&!KEY)return;ms.forEach(function(m){[].forEach.call(m.addedNodes,function(n){if(n.nodeName==='STYLE')fixSheet(n.sheet);else if(n.nodeName==='LINK'){fixSheet(n.sheet);n.addEventListener('load',function(){fixSheet(n.sheet);});}});});}).observe(d,{childList:true,subtree:true});
-document.addEventListener('DOMContentLoaded',function(){apply();fixAll();});
-addEventListener('load',function(){fixAll();});
-addEventListener('resize',apply,true);
-}catch(e){if(window.console)console.warn('r12 fit',e);}})();</script><script id="r3-quick-resize">/* laptops and desktops: while the window is being resized, every re-fit waits at most 60ms (not up to 3s), so texts follow the drag instead of jumping afterwards */
+<!doctype html><html><head><script id="r3-quick-resize">/* laptops and desktops: while the window is being resized, every re-fit waits at most 60ms (not up to 3s), so texts follow the drag instead of jumping afterwards */
 (function(){try{var inR=false,oT=window.setTimeout;
 addEventListener('resize',function(){if(innerWidth<=768)return;inR=true;oT.call(window,function(){inR=false;},0);},true);
 window.setTimeout=function(fn,ms){if(inR&&typeof ms==='number'&&ms>60){arguments[1]=60;}return oT.apply(window,arguments);};
@@ -1739,7 +1691,7 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){set
 (function(){try{if(!/[?&](check|dbg)\b/.test(location.search))return;
 function show(){var b=document.getElementById('r11dbg');if(!b){b=document.createElement('div');b.id='r11dbg';b.style.cssText='position:fixed;left:10px;bottom:10px;z-index:2147483647;background:#111;color:#fff;font:13px/1.5 monospace;padding:10px 12px;border-radius:8px;opacity:.92;pointer-events:none;white-space:pre';document.body.appendChild(b);}
  var rw=window.__r3realW?__r3realW():innerWidth,ua=navigator.userAgent,br=/Edg\//.test(ua)?'Edge':/Chrome\//.test(ua)?'Chrome':/Firefox\//.test(ua)?'Firefox':/Safari\//.test(ua)?'Safari':'other';
- b.textContent=(window.__r12&&__r12.W?'computer window '+__r12.realW()+'px wide: showing the '+__r12.W+'px design at '+Math.round(__r12.Z*100)+'%\n':'')+'window width: '+rw+'px\nlayout width: '+innerWidth+'px (page '+document.documentElement.clientWidth+'px)\nlayout used: '+(rw>1728?'desktop (wider than 16-inch)':rw>=1400?'16-inch laptop':rw>=1001?'laptop':rw>=769?'tablet':'phone')+'\npixel ratio: '+devicePixelRatio+'\nbrowser zoom: '+(outerWidth&&innerWidth?Math.round(outerWidth/rw*100)+'% (approx.)':'?')+'\nscroll bar takes room: '+(document.documentElement.classList.contains('sb-classic')?'yes (hidden up to 1728px)':'no')+'\nbrowser: '+br+'\nfonts: '+(document.fonts?document.fonts.status:'?');}
+ b.textContent='window width: '+rw+'px\nlayout width: '+innerWidth+'px (page '+document.documentElement.clientWidth+'px)\nlayout used: '+(rw>1728?'desktop (wider than 16-inch)':rw>=1400?'16-inch laptop':rw>=1001?'laptop':rw>=769?'tablet':'phone')+'\npixel ratio: '+devicePixelRatio+'\nbrowser zoom: '+(outerWidth&&innerWidth?Math.round(outerWidth/rw*100)+'% (approx.)':'?')+'\nscroll bar takes room: '+(document.documentElement.classList.contains('sb-classic')?'yes (hidden up to 1728px)':'no')+'\nbrowser: '+br+'\nfonts: '+(document.fonts?document.fonts.status:'?');}
 addEventListener('load',show);addEventListener('resize',show);setInterval(show,1500);
 }catch(e){}})();
 </script>
