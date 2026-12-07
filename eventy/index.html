@@ -2513,7 +2513,7 @@ function ctx(){if(!WIDE())return;var h=q('#story .sec.ctx h2'),u=q('#story .sec.
 /* ---------- 07: airier letters, and a "Try it yourself" button under each flow, its arrow toward the screen ---------- */
 var ARW='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>';
 var NOTCH='<svg class="r3t-n" viewBox="0 0 30 56" preserveAspectRatio="none" aria-hidden="true"><path d="M0 5.2C6 9.4 10 19 15 19S24 9.4 30 5.2V50.8C24 46.6 20 37 15 37S6 46.6 0 50.8Z"/></svg>';
-var WORDS=['Try it yourself','Give it a try','Take a spin','Try it for real','Try the last one'];
+var WORDS=['Try it yourself','Have a go at it','See it in action','Open and try it','Walk through it'];
 qa('.decs .dc').forEach(function(dc,i){var t=q(':scope > div:not(.frame)',dc),f=q(':scope > .frame',dc);if(!t||!f||q('.r3try',t))return;
  var a=document.createElement('a'),wd=WORDS[i%WORDS.length];a.className='r3try k'+(i+1);a.setAttribute('role','link');a.setAttribute('aria-disabled','true');a.setAttribute('aria-label',wd);
  a.innerHTML='<span class="r3t-t">'+wd+'</span>'+NOTCH+'<span class="r3t-c">'+ARW+'</span>';t.appendChild(a);});
@@ -3990,3 +3990,54 @@ html:root body .r3try.r3try .r3t-c svg{width:22px;height:22px}
   html:root body #contact.contact.contact .links{gap:10px!important}
 }
 </style>
+
+
+<style id="r13-try">
+/* round 13: the "Try it" buttons on every screen (phones and tablets too), all the same size, with more room before and after the words */
+html:root body .fts .ft .r3try,html:root body .decs .dc .r3try{display:inline-flex}
+html:root body .r3try.r3try .r3t-t{width:var(--r13w,212px)!important;padding:0!important;justify-content:center}
+/* phones, and any place too narrow for the full size: the same button, a little smaller */
+html:root body .r3try.r3try.r13s{height:44px!important;font-size:17px}
+html:root body .r3try.r3try.r13s .r3t-t{height:44px!important}
+html:root body .r3try.r3try.r13s .r3t-c{width:44px!important;height:44px!important}
+html:root body .r3try.r3try.r13s .r3t-n{width:24px!important;height:44px!important;margin:0 -9px!important}
+html:root body .r3try.r3try.r13s .r3t-c svg{width:20px;height:20px}
+/* when the text sits above the video, the button goes under the video, centred */
+.r13w{display:flex;justify-content:center;grid-column:1/-1;margin-top:32px;min-width:0}
+html:root body .r13w .r3try.r3try{margin:0!important}
+html:root body .r13w .r3try.r3l{flex-direction:row}
+html:root body .r13w .r3try.r3l .r3t-c svg{transform:none}
+html:root body .r13w .r3try.r3l:hover .r3t-c svg{transform:translateX(5px)}
+</style>
+<script id="r13-try-js">
+/* round 13: one width for every button (the longest label plus the same room on each side); under the video when the text is above it */
+(function(){try{
+var G=!!document.querySelector('.fts > article.ft');
+var items=[].slice.call(document.querySelectorAll(G?'.fts > article.ft':'.decs .dc')).map(function(el){
+ return {el:el,t:el.querySelector(G?'.ft-txt':':scope > div:not(.frame)'),v:el.querySelector(G?'.ft-vis':':scope > .frame'),b:el.querySelector('.r3try'),w:null};}).filter(function(x){return x.t&&x.v&&x.b;});
+if(!items.length)return;
+function lw(b){var t=b.querySelector('.r3t-t');if(!t)return 0;var s=document.createElement('span');s.style.cssText='position:absolute;visibility:hidden;white-space:nowrap;left:0;top:0';s.textContent=t.textContent;t.appendChild(s);var w=s.getBoundingClientRect().width;s.remove();return w;}
+function home(x){if(x.b.parentNode!==x.t){x.t.appendChild(x.b);}if(x.w){x.w.remove();x.w=null;}}
+function below(x){if(!x.w){x.w=document.createElement('div');x.w.className='r13w';}if(x.w.parentNode!==x.el||x.w.previousElementSibling!==x.v)x.v.parentNode.insertBefore(x.w,x.v.nextSibling);if(x.b.parentNode!==x.w)x.w.appendChild(x.b);x.b.style.removeProperty('margin-top');}
+function size(small){items.forEach(function(x){x.b.classList.toggle('r13s',small);});
+ var m=0;items.forEach(function(x){m=Math.max(m,lw(x.b));});var pad=small?28:34;var W=Math.ceil(m+2*pad);
+ items.forEach(function(x){x.b.style.setProperty('--r13w',W+'px');});}
+function run(){
+ var phone=innerWidth<769;
+ /* where is the text: above the video (stacked) or beside it */
+ items.forEach(function(x){home(x);});
+ var stacked=innerWidth<1001&&items.every(function(x){var tr=x.t.getBoundingClientRect(),vr=x.v.getBoundingClientRect();return vr.top>=tr.bottom-4;});
+ items.forEach(function(x){if(stacked)below(x);});
+ size(phone);
+ /* the same calm gap between the bottom of the screen in the video and the button, on every flow */
+ if(stacked){var gap=phone?36:44;items.forEach(function(x){if(!x.w)return;x.w.style.marginTop='0px';var ref=x.v.querySelector(G?'.ph':'video')||x.v;var d=x.w.getBoundingClientRect().top-ref.getBoundingClientRect().bottom;x.w.style.marginTop=Math.round(gap-d)+'px';});}
+ /* never wider than the room it has */
+ if(!phone){var tight=items.some(function(x){var box=stacked?x.el:x.t;var cw=box.clientWidth||box.getBoundingClientRect().width;return x.b.getBoundingClientRect().width>cw+1;});if(tight)size(true);}
+}
+window.__r13try=run;
+var tm;function sch(t){clearTimeout(tm);tm=setTimeout(run,t||0);}
+run();addEventListener('resize',function(){sch(120);});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){sch(0);});
+addEventListener('load',function(){run();[600,1600,3000].forEach(function(t){setTimeout(run,t);});});
+}catch(e){if(window.console)console.warn('r13 try',e);}})();
+</script>
