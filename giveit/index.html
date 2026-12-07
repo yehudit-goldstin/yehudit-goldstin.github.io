@@ -1864,7 +1864,7 @@ function featsFit(){if(!WIDE()||!FV.length)return;var F=window.__r4fit,A=1e9,nar
  FV.forEach(function(x){var t=x.el.parentElement;unlock(t);x.el.style.maxWidth='none';x.el.style.whiteSpace='';x.el.innerHTML='';x.right=t.getBoundingClientRect().left>t.parentElement.getBoundingClientRect().left+20;
   A=Math.min(A,narrow?t.getBoundingClientRect().width-inset-10:x.el.clientWidth-2);});A=Math.min(A,470);
  function sc(W){if(W[0]>A||W[1]>A||W[2]>A)return Infinity;return (A-W[0])+(A-W[1])*.8+Math.max(0,W[2]-W[0])*4+Math.max(0,.86*W[0]-W[2])*1.6+Math.max(0,W[1]-W[2])*.5;}
- FV.forEach(function(x){var c=getComputedStyle(x.src);x.el.style.fontSize='23px';x.el.style.lineHeight=c.lineHeight;x.el.style.color=c.color;x.el.style.letterSpacing='.035em';
+ FV.forEach(function(x){var c=getComputedStyle(x.src);x.el.style.fontSize='23px';x.el.style.lineHeight=c.lineHeight;x.el.style.color=c.color;x.el.style.letterSpacing='.05em';/* round 13: a little airier between the letters (was .035em) */
   /* three long lines at the wide screen's spacing; the last one longer than the middle one, never longer than the first */
   var r=F&&F(x.el,x.C,{n:3,score:sc});if(!r){x.el.style.maxWidth=A+'px';x.el.innerHTML=nb(x.C[0]);}
   /* laptops: every text the same line length, set in from the page edge by the same amount on both sides */
@@ -2927,6 +2927,12 @@ html:root body .r3try.r3try.r13s .r3t-t{height:50px!important}
 html:root body .r3try.r3try.r13s .r3t-c{width:50px!important;height:50px!important}
 html:root body .r3try.r3try.r13s .r3t-n{width:27px!important;height:50px!important;margin:0 -11px!important}
 html:root body .r3try.r3try.r13s .r3t-c svg{width:21px;height:21px}
+/* GiveIt on laptops and desktops: back to the earlier button, a touch larger */
+html:root body .r3try.r3try.r13g{height:50px!important}
+html:root body .r3try.r3try.r13g .r3t-t{height:50px!important}
+html:root body .r3try.r3try.r13g .r3t-c{width:50px!important;height:50px!important}
+html:root body .r3try.r3try.r13g .r3t-n{width:27px!important;height:50px!important;margin:0 -11px!important}
+html:root body .r3try.r3try.r13g .r3t-c svg{width:22px;height:22px}
 /* under the text: twice the room between the text and the button that there was before */
 html:root body .fts .ft .ft-txt > .r3try{margin-top:56px!important}
 html:root body .decs .dc .r3try{margin-top:56px}
@@ -2948,6 +2954,10 @@ function nat(b){var t=b.querySelector('.r3t-t');if(!t)return {w:0,n:1};var s=doc
 function home(x){if(x.b.parentNode!==x.t){x.t.appendChild(x.b);}if(x.w){x.w.remove();x.w=null;}}
 function below(x){if(!x.w){x.w=document.createElement('div');x.w.className='r13w';}if(x.w.parentNode!==x.el||x.w.previousElementSibling!==x.v)x.v.parentNode.insertBefore(x.w,x.v.nextSibling);if(x.b.parentNode!==x.w)x.w.appendChild(x.b);x.b.style.removeProperty('margin-top');}
 function size(small){items.forEach(function(x){x.b.classList.toggle('r13s',small);});
+ /* GiveIt on laptops and desktops: the words as they were (no extra space between the letters), the same small room on each side, every pill the same length */
+ var plain=G&&!small&&innerWidth>=1001;items.forEach(function(x){x.b.classList.toggle('r13g',plain);});
+ if(plain){var MW=0;items.forEach(function(x){x.b.querySelector('.r3t-t').style.removeProperty('letter-spacing');x.b.style.setProperty('--r13p','0px');MW=Math.max(MW,nat(x.b).w);});
+  items.forEach(function(x){x.b.style.setProperty('--r13w',Math.ceil(MW+44)+'px');});return;}
  var fs=parseFloat(getComputedStyle(items[0].b).fontSize)||20,B=.04*fs,pad=small?17:20;
  var M=items.map(function(x){return nat(x.b);}),T=0;M.forEach(function(m){T=Math.max(T,m.w+m.n*B);});
  items.forEach(function(x,i){var ls=(T-M[i].w)/M[i].n,t=x.b.querySelector('.r3t-t');
