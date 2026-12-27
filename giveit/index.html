@@ -2474,6 +2474,8 @@ go();addEventListener('load',go);addEventListener('resize',go);if(document.fonts
 :root{--s31c:#3c4a7d;--s31m:15px}
 .s31{display:none}
 @media (min-width:1001px){:root{--s31:1}}
+@media (min-width:1280px){:root{--s34:1}}
+@media (min-width:1729px){:root{--s34:2}}
 /* computers: the case studies' texts from the s31 script */
 @media (min-width:1001px){
 html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .hero .lede2:not(.s31){display:none!important}
@@ -2518,10 +2520,11 @@ html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:
 /* computers, every width: one scale for the running text of the case studies. Each text has a fuller and a shorter wording;
    the widest one that fits at the chosen size is used, so lines never run past their box and cards always keep two lines */
 (function(){try{
-var C={"hero": "A <span class=\"hl\">mobile app<\/span> that finds the<br><span class=\"hl\">right gift<\/span> from what the recipient<br>loves, bought <span class=\"hl\">together or alone<\/span>.", "title": "Personalized gifts, together or alone.", "over": "Give It finds a personalized gift for the recipient<br>by connecting to the social networks they use.<br>It also makes buying as a large group, like a class<br>or a team at work, simple and all in one place.", "names": ["Problem", "Solution", "Value", "Buying together", "Personal ideas", "Animated greetings"], "cards": [["A fitting gift is guesswork;<br>group gifts are hard to run.", "A joint purchase, plus gift<br>ideas from social media.", "Less organizing, faster<br>choices, a gift that fits.", "A joint purchase becomes<br>a shared experience.", "Ideas from social media<br>or a get-to-know-you quiz.", "Animated videos, solo<br>or together, for every gift."], ["A good gift is a guess,<br>group gifts are harder.", "Group buying, plus gift<br>ideas from social media.", "Less organizing, faster<br>choices, better gifts.", "A joint purchase turns<br>into a shared moment.", "Ideas from social media<br>or a short, fun quiz.", "Animated videos, made<br>solo or all together."], ["Gifts are guesswork,<br>groups are harder.", "Group buying, plus<br>social media ideas.", "Less hassle, faster<br>and better gifts.", "Everyone shares<br>in one group gift.", "Ideas from social<br>media or a quiz.", "Animated greetings<br>sent with the gift."]], "ledes": [["#story .sec h2 + p.body", 0, "after", ["Mid-development, a competitor launched a group gift option,<br>so I added features for large groups.", "Mid-way, a competitor launched a group gift<br>option, so I added features for large groups."]], ["#story .sec h2 + p.body", 1, "after", ["Three personas who give gifts as a group, and their pain points.", "Three personas who give gifts as a group."]], ["#story .sec h2 + p.body", 2, "after", ["Two gift apps: what to keep and what to fix.", "Two gift apps: what to keep and fix."]]], "table": [["A greeting goes with the gift<br>as video, photo or voice.", "Generic results that ignore<br>interests, location or age.", "Automatic reminders for all<br>and smart money tracking.", "The recipient scrolls a long<br>list that rarely suits them."], ["A greeting comes with<br>it: video or voice.", "Generic results that<br>ignore interests.", "Automatic reminders<br>and money tracking.", "A long list to scroll<br>that rarely suits."]], "feat": [["Finding personalized gifts by connecting<br>to the social networks the gift recipient<br>is active on, where access is permitted.", "Group buying is easy and fun: everyone<br>is involved, and the whole purchase<br>becomes a shared, joyful experience.", "Create a digital greeting card easily,<br>or send your greeting as a video,<br>an audio recording or an image.", "When the recipient isn’t on social media,<br>a short questionnaire about them<br>still leads to a personalized gift.", "The purchase feels light and enjoyable,<br>right from choosing the gift through<br>the shipping details to payment."], ["Personal gifts, found through<br>the social networks where<br>the recipient is active.", "Group buying is easy and fun:<br>everyone is involved, so it<br>becomes a shared experience.", "Create a digital greeting card,<br>or send your greeting as<br>a video, voice or photo.", "If they don’t use social media,<br>a short, friendly quiz still<br>leads to a personal gift.", "The purchase feels light<br>and easy, from choosing<br>the gift to the payment."]]},on=false,made={},H=[];
+var C={"hero": "A <span class=\"hl\">mobile app<\/span> that finds the<br><span class=\"hl\">right gift<\/span> from what the recipient<br>loves, bought <span class=\"hl\">together or alone<\/span>.", "title": "Personalized gifts, together or alone.", "over": "Give It finds a personalized gift for the recipient<br>by connecting to the social networks they use.<br>It also makes buying as a large group, like a class<br>or a team at work, simple and all in one place.", "names": ["Problem", "Solution", "Value", "Buying together", "Personal ideas", "Animated greetings"], "cards": [["A fitting gift is guesswork;<br>group gifts are hard to run.", "A joint purchase, plus gift<br>ideas from social media.", "Less organizing, faster<br>choices, a gift that fits.", "A joint purchase becomes<br>a shared experience.", "Ideas from social media<br>or a get-to-know-you quiz.", "Animated videos, solo<br>or together, for every gift."], ["A good gift is a guess,<br>group gifts are harder.", "Group buying, plus gift<br>ideas from social media.", "Less organizing, faster<br>choices, better gifts.", "A joint purchase turns<br>into a shared moment.", "Ideas from social media<br>or a short, fun quiz.", "Animated videos, made<br>solo or all together."], ["Gifts are guesswork,<br>groups are harder.", "Group buying, plus<br>social media ideas.", "Less hassle, faster<br>and better gifts.", "Everyone shares<br>in one group gift.", "Ideas from social<br>media or a quiz.", "Animated greetings<br>sent with the gift."]], "ledes": [["#story .sec h2 + p.body", 0, "after", ["Mid-development, a competitor launched a group gift option,<br>so I added features for large groups.", "Mid-way, a competitor launched a group gift<br>option, so I added features for large groups."], ["Mid-development, a competitor launched<br>a group gift option, so I added features<br>for large groups."]], ["#story .sec h2 + p.body", 1, "after", ["Three personas who give gifts as a group, and their pain points.", "Three personas who give gifts as a group."]], ["#story .sec h2 + p.body", 2, "after", ["Two gift apps: what to keep and what to fix.", "Two gift apps: what to keep and fix."]]], "table": [["A greeting goes with the gift<br>as video, photo or voice.", "Generic results that ignore<br>interests, location or age.", "Automatic reminders for all<br>and smart money tracking.", "The recipient scrolls a long<br>list that rarely suits them."], ["A greeting comes with<br>it: video or voice.", "Generic results that<br>ignore interests.", "Automatic reminders<br>and money tracking.", "A long list to scroll<br>that rarely suits."]], "feat": [["Finding personalized gifts by connecting<br>to the social networks the gift recipient<br>is active on, where access is permitted.", "Group buying is easy and fun: everyone<br>is involved, and the whole purchase<br>becomes a shared, joyful experience.", "Create a digital greeting card easily,<br>or send your greeting as a video,<br>an audio recording or an image.", "When the recipient isn’t on social media,<br>a short questionnaire about them<br>still leads to a personalized gift.", "The purchase feels light and enjoyable,<br>right from choosing the gift through<br>the shipping details to payment."], ["Personal gifts, found through<br>the social networks where<br>the recipient is active.", "Group buying is easy and fun:<br>everyone is involved, so it<br>becomes a shared experience.", "Create a digital greeting card,<br>or send your greeting as<br>a video, voice or photo.", "If they don’t use social media,<br>a short, friendly quiz still<br>leads to a personal gift.", "The purchase feels light<br>and easy, from choosing<br>the gift to the payment."]]},on=false,made={},H=[];
 var root=document.documentElement;
 function live(){return getComputedStyle(root).getPropertyValue('--s31').trim()==='1';}
-function I(p){var w=innerWidth;if(w<=p[0][0])return p[0][1];for(var i=1;i<p.length;i++)if(w<=p[i][0]){var a=p[i-1],b=p[i];return a[1]+(b[1]-a[1])*(w-a[0])/(b[0]-a[0]);}return p[p.length-1][1];}
+function WD(n){return(parseFloat(getComputedStyle(root).getPropertyValue('--s34'))||0)>=(n||1);}
+function I(p){var w=innerWidth;if(p.w&&WD(2))return p.w;if(w<=p[0][0])return p[0][1];for(var i=1;i<p.length;i++)if(w<=p[i][0]){var a=p[i-1],b=p[i];return a[1]+(b[1]-a[1])*(w-a[0])/(b[0]-a[0]);}return p[p.length-1][1];}
 var cv=document.createElement('canvas').getContext('2d');
 function plain(s){return s.replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').replace(/&nbsp;/g,' ');}
 function lw(html,wt,ls){cv.font=wt+' 100px Raleway,system-ui,sans-serif';var m=0;html.split('<br>').forEach(function(l){l=plain(l);m=Math.max(m,cv.measureText(l).width/100+ls*l.length);});return m;}
@@ -2534,15 +2537,17 @@ function q(s){return [].slice.call(document.querySelectorAll(s));}
 /* picks a wording: the first set whose lines all fit at size F; else the last one, a little smaller */
 function pick(sets,avail,F,wt,ls){var best=null;for(var i=0;i<sets.length;i++){var k=1;sets[i].forEach(function(h,j){k=Math.min(k,avail[j]/(lw(h,wt,ls)*F));});if(k>=.955)return{i:i,f:F*Math.min(1,k)};if(!best||k>best.k)best={i:i,k:k};}return{i:best.i,f:F*best.k};}
 var RUN=[[1001,21],[1110,22.6],[1215,23],[1400,24.4],[1515,25],[1720,26]];
-var HERO=[[1001,22.5],[1110,24],[1215,24.8],[1400,27],[1515,27.4],[1720,27.6]];
-var CARD=[[1001,19],[1110,20.4],[1215,21],[1400,21.4],[1720,21.8]];
-var CHK=[[1001,22],[1110,23.4],[1215,24],[1400,25.4],[1515,26],[1720,28]];
-var FLOW=[[1001,21],[1110,22.4],[1215,23.4],[1515,25],[1720,25.6]];
-var FEAT=[[1001,19.5],[1110,20.6],[1215,21.4],[1515,22.6],[1720,23]];
+var HERO=[[1001,22.5],[1110,24],[1215,24.8],[1290,25.6],[1400,25.4],[1720,25.4]];
+var CARD=[[1001,19],[1110,20.4],[1215,21],[1279,21.1],[1280,20.7],[1720,20.6]];
+var CHK=[[1001,22],[1110,23.4],[1215,24],[1290,24.5],[1400,24.3],[1720,24.3]];
+var FLOW=[[1001,21],[1110,22.4],[1215,23.4],[1290,23.6],[1400,23.4],[1720,23.4]];
+var FEAT=[[1001,19.5],[1110,20.6],[1215,21.4],[1290,21.75],[1330,21.4],[1400,21.2],[1720,21.2]];
 var TAB=[[1001,18.5],[1110,19],[1215,19.4],[1515,20.6],[1720,21]];
 var COMP=[[1001,18],[1215,17.6],[1400,18.6],[1515,19.4],[1720,21]];
+/* from 1280px up: between the first sizes and the larger ones; .w = very wide screens, before their zoom */
+var OVR=[[1001,21],[1110,22.6],[1215,23],[1290,23.57],[1400,23.8],[1515,23.9],[1720,24.3]];OVR.w=24.3;HERO.w=24.6;CARD.w=20.5;CHK.w=24;FLOW.w=23;FEAT.w=20.8;
 function apply(){
-var W=innerWidth,LS=.034,wt=W<1400?460:W<1600?430:400;
+var W=innerWidth,LS=.034,LC=WD()?.05:LS,wt=W<1400?460:W<1600?430:400;
 root.style.setProperty('--s31w',wt);
 /* the line under the name */
 var h=q('.hero .lede2')[0];if(h&&C.hero){var n=node('hero',h,'after','p','s31h lede2');txt(n,C.hero);S(n,{'font-size':I(HERO).toFixed(2)+'px'});}
@@ -2550,14 +2555,14 @@ var h=q('.hero .lede2')[0];if(h&&C.hero){var n=node('hero',h,'after','p','s31h l
 var h2=q('section.idea .grid h2')[0],ro=q('section.idea .grid .readon')[0];
 if(h2&&ro){var col=inner(h2)*Z(h2),hf=Math.min(I([[1001,30],[1215,33],[1400,35.5],[1515,36.5],[1720,38]]),col*.985/Math.max(lw('Personalized gifts, together or alone.',700,.012),lw('One system for many event operations.',700,.012)));
 if(C.ownTitle)S(h2,{'font-size':(hf/Z(h2)).toFixed(2)+'px','letter-spacing':'.012em','white-space':'nowrap'});else{var t=node('h2',h2,'end','span','s31t2');txt(t,C.title);S(t,{'font-size':(hf/Z(h2)).toFixed(2)+'px'});}
-var o=node('ov',ro,'before','div','s31r s31o');txt(o,C.over);var lim=lw(C.title,700,.012)*hf*.99;S(o,{'font-size':(Math.min(I(RUN),lim/lw(C.over,400,LS))).toFixed(2)+'px'});}
+var o=node('ov',ro,'before','div','s31r s31o');txt(o,C.over);var lim=lw(C.title,700,.012)*hf*.99;S(o,{'font-size':(Math.min(I(OVR),lim/lw(C.over,400,LS))).toFixed(2)+'px'});}
 /* the three-card rows */
-var sc=q('.summary .sc');if(sc.length&&C.cards){var av=sc.map(function(e){return inner(e)-1;}),r=pick(C.cards,av,I(CARD),wt,LS);
-sc.forEach(function(e,i){var a=node('ct'+i,e,'end','div','s31t'),b=node('cp'+i,e,'end','div','s31p');txt(a,C.names[i]);txt(b,C.cards[r.i][i]);S(a,{'font-size':(r.f*1.06).toFixed(2)+'px'});S(b,{'font-size':r.f.toFixed(2)+'px'});});}
+var sc=q('.summary .sc');if(sc.length&&C.cards){var av=sc.map(function(e){return inner(e)-1;}),r=pick(C.cards,av,I(CARD),wt,LC);
+sc.forEach(function(e,i){var a=node('ct'+i,e,'end','div','s31t'),b=node('cp'+i,e,'end','div','s31p');txt(a,C.names[i]);txt(b,C.cards[r.i][i]);S(a,{'font-size':(r.f*(WD()?1.1:1.06)).toFixed(2)+'px'});S(b,{'font-size':r.f.toFixed(2)+'px'});});}
 /* the lines under the section titles */
-var LF=1e9,L=[];(C.ledes||[]).forEach(function(d,i){var p=q(d[0])[d[1]||0];if(!p)return;var par=p.parentElement,w=inner(par),r=pick(d[3].map(function(x){return[x];}),[w-2],I(RUN),400,LS);L.push([p,d,i,r]);});
-L.forEach(function(x){var p=x[0],d=x[1],n=node('ld'+x[2],p,d[2],d[2]==='start'?'span':'div','s31r s31b');txt(n,d[3][x[3].i]);S(n,{'font-size':(x[3].f/(d[2]==='start'?Z(p):1)).toFixed(2)+'px'});});
-var u=q('#story .sec.ctx .uniq')[0];if(u)S(u,{'font-size':(Math.min(I(RUN),(inner(u.closest('.sec.ctx').querySelector('h2'))-4)/lw(plain(u.textContent),600,.05))/Z(u)).toFixed(2)+'px'});
+var LF=1e9,L=[];(C.ledes||[]).forEach(function(d,i){var p=q(d[0])[d[1]||0];if(!p)return;var par=p.parentElement,w=inner(par),T3=WD()&&d[4]||d[3],r=pick(T3.map(function(x){return[x];}),[w-2],I(d[2]==='start'?OVR:RUN),400,LS);L.push([p,d,i,r,T3]);});
+L.forEach(function(x){var p=x[0],d=x[1],n=node('ld'+x[2],p,d[2],d[2]==='start'?'span':'div','s31r s31b');txt(n,x[4][x[3].i]);S(n,{'font-size':(x[3].f/(d[2]==='start'?Z(p):1)).toFixed(2)+'px'});});
+var u=q('#story .sec.ctx .uniq')[0];if(u)S(u,{'font-size':(Math.min(I(OVR),(inner(u.closest('.sec.ctx').querySelector('h2'))-4)/lw(plain(u.textContent),600,.05))/Z(u)).toFixed(2)+'px'});
 /* the comparison table */
 var rows=q('.rt-row:not(.rt-h)');if(rows.length&&C.table){var ps=[],av2=[];rows.forEach(function(row,i){['ok','no'].forEach(function(k){var n=node('tb'+i+k,row,'end','div','s31c '+k);ps.push(n);});});
 var c0=parseFloat(getComputedStyle(ps[0]).width),c1=parseFloat(getComputedStyle(ps[1]).width);ps.forEach(function(n,j){av2.push(inner(n)-(j%2?18:14));});
@@ -2685,6 +2690,23 @@ fetch(URL_,{method:'POST',headers:{'Content-Type':'application/json','Accept':'a
 .then(function(ok){if(!ok)throw 0;end();f.reset();note(f,'Thank you! Your message was sent.');})
 .catch(function(){end();note(f,'Not sent. Please write to: <a href="mailto:'+TO+'">'+TO+'</a>');});
 },true);})();</script>
+<style id="s34">
+/* from 1280px up: the three-card rows - twice the room between a card's title and its text, airier letters */
+@media (min-width:1280px){
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .summary .sc>.s31t.s31t{letter-spacing:.05em!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .summary .sc>.s31p.s31p{letter-spacing:.05em!important;margin-top:24px!important}
+}
+</style>
+<style id="s34-head">
+/* computers: EN / HE smaller than the menu; the menu and its plus a little larger */
+@media (min-width:700.02px){
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body header .lgs{font-size:13.5px!important}
+}
+@media (min-width:1001px){
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body header .dmenu{font-size:18px!important;gap:9px!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body header .dmenu svg{width:19px!important;height:19px!important}
+}
+</style>
 </body></html>
 
 <style id="d80-common">

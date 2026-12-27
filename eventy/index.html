@@ -2525,12 +2525,13 @@ function rr(el){var r=document.createRange();r.selectNodeContents(el);return r.g
 function capTop(el){var r=rr(el),m=met(el);return r.top+(r.height-(m.asc+m.des))/2+(m.asc-m.cap);}
 function baseLine(el){var r=rr(el),m=met(el);return r.top+(r.height-(m.asc+m.des))/2+m.asc;}
 function dsAlign(){var d=q('.ds1');if(!d)return;var ics=q('.ics',d),ty=q('.ty-scale',d),rows=qa('.ty-scale .ty-r',d),sw=qa('.sw-c',d);
- if((parseFloat(getComputedStyle(q('main')).zoom)||1)>1.01){if(d.__al){[ics,ty].concat(rows).forEach(unlock);d.__al=0;if(window.__TY_AFTER)__TY_AFTER(true);}dsHeads();return;}
- d.__al=1; [ics,ty].concat(rows).forEach(unlock);if(!WIDE()||!ics||!ty||rows.length<2||sw.length<2)return;
+ if((parseFloat(getComputedStyle(q('main')).zoom)||1)>1.01){if(d.__al){[ics,ty].concat(rows,qa('.ic-t',ics)).forEach(unlock);d.__al=0;if(window.__TY_AFTER)__TY_AFTER(true);}dsHeads();return;}
+ d.__al=1; [ics,ty].concat(rows,qa('.ic-t',ics)).forEach(unlock);if(!WIDE()||!ics||!ty||rows.length<2||sw.length<2)return;
  var A=sw[0].getBoundingClientRect().top,B=sw[sw.length-1].getBoundingClientRect().bottom,H=B-A;if(!(H>100))return;
  /* icons: four rows of tiles exactly from A to B */
- var n=qa('.ic-t',ics).length,cols=5,rws=Math.ceil(n/cols),s=H/(rws+(rws-1)*.2),g=s*.2;
+ var n=qa('.ic-t',ics).length,cols=5,rws=Math.ceil(n/cols),gk=innerWidth>=1280?.12:.2,s=H/(rws+(rws-1)*gk),g=s*gk;
  lock(ics,{'grid-template-columns':'repeat('+cols+','+s.toFixed(2)+'px)','grid-auto-rows':s.toFixed(2)+'px','gap':g.toFixed(2)+'px','padding':'0px','height':'auto','align-content':'start'});
+ qa('.ic-t',ics).forEach(function(t){lock(t,{'width':s.toFixed(2)+'px','height':s.toFixed(2)+'px'});});
  var t0=q('.ic-t',ics);if(t0){var mt=parseFloat(getComputedStyle(ics).marginTop)||0;lock(ics,{'margin-top':(mt+A-t0.getBoundingClientRect().top).toFixed(2)+'px'});}
  /* type scale: H1 cap top on A, Caption baseline on B, even steps between */
  rows.forEach(function(r){lock(r,{'padding-top':'0px','padding-bottom':'0px'});});
@@ -3182,7 +3183,7 @@ html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:
 html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .comp .cc .li{gap:11px!important}
 html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .summary .m8sc,html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .summary .m8sc .text-mobile,html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .summary .m8sc .l{font-size:min(19.5px,5vw)!important;letter-spacing:.06em!important;font-weight:500!important}
 html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .ds.ds1 .ic-t.m8a.m8a.m8a.m8a.go{animation-duration:.3s!important}
-html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body #story .decs .dc.dc small{color:#7b62d6!important;margin-bottom:4px!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body #story .decs .dc.dc small{color:#4d72d6!important;margin-bottom:4px!important}
 html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .decs .dc h3{margin-top:14px!important;margin-bottom:0!important}
 html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .decs .dc .m8flow{letter-spacing:.055em!important;padding-top:8px!important}
 }
@@ -3263,6 +3264,8 @@ go();addEventListener('load',go);addEventListener('resize',go);if(document.fonts
 :root{--s31c:#41496b;--s31m:8px}
 .s31{display:none}
 @media (min-width:1001px){:root{--s31:1}}
+@media (min-width:1280px){:root{--s34:1}}
+@media (min-width:1729px){:root{--s34:2}}
 /* computers: the case studies' texts from the s31 script */
 @media (min-width:1001px){
 html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .hero .lede2:not(.s31){display:none!important}
@@ -3284,7 +3287,7 @@ html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:
 html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .decs .dc>div>.s31f{display:block!important;line-height:1.5!important;letter-spacing:.034em!important;color:#41496b!important;white-space:nowrap!important;margin:14px 0 0!important}
 html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .checks li>span:not(.s31){display:none!important}
 html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .checks li>.s31k{display:block!important;line-height:1.7!important;letter-spacing:.036em!important;white-space:nowrap!important}
-html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .tk-l{font-weight:650!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .tk-l{font-weight:500!important}
 html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .rt-row>p,html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .rt-row>.w14{display:none!important}
 html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .rt-row>.s31c{display:block!important;line-height:1.62!important;letter-spacing:.012em!important;font-weight:400!important;color:#3c4a7d!important;white-space:nowrap!important;padding:20px 0 26px!important;background:linear-gradient(#e4e6ee,#e4e6ee) 0 0/calc(100% - 14px) 1px no-repeat!important;box-sizing:border-box!important;min-width:0!important}
 html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .rt-row>.s31c.ok{padding-left:var(--s31k,58px)!important;background-position:var(--s31k,58px) 0!important;background-size:100% 1px!important}
@@ -3320,7 +3323,8 @@ html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:
 var C={"ds": 1, "ownTitle": 1, "title": "One system for many event operations.", "hero": "One <span class=\"hl\">system<\/span> for hosts and suppliers that turns<br>every manual event task, like <span class=\"hl hp\">RSVPs, invitations,<\/span><br>seating, shuttles and gifts, into <span class=\"hl\">one guided flow<\/span>.", "over": "I turned complex human operations into a simple,<br>effortless experience, with a clear solution for<br>each one, all living in one well-defined system<br>that is simple and smooth to use.", "names": ["Problem", "Solution", "Value", "Supplier sync", "Beyond RSVPs", "Always in order"], "cards": [["Events juggle guests, food,<br>seats and rides, all at once.", "A fast, tech-driven flow,<br>step by step, automated.", "All event tasks in one place,<br>synced with all providers.", "Every piece of info syncs<br>with suppliers in real time.", "Eventy adds extra services,<br>all together in one place.", "Every detail is organized<br>and ready to view and edit."], ["Events juggle guests,<br>food, seats and rides.", "One fast, guided flow,<br>automated step by step.", "All event tasks in one<br>place, synced for all.", "Every detail syncs with<br>suppliers in real time.", "All the extra services,<br>together in one place.", "Every detail in order,<br>ready to view or edit."], ["Guests, food, seats<br>and rides, at once.", "One guided flow,<br>fully automated.", "Every event task<br>in one live place.", "All info syncs live<br>with suppliers.", "Every extra service<br>an event needs.", "Every detail stays<br>ready to edit."]], "ledes": [["#story .sec.ctx p.w10h", 0, "start", ["Planning an event means juggling invites, RSVPs,<br>menus, seating, transport and gifts. Eventy<br>brings it all into one clear, smooth system.", "Planning an event means juggling invites,<br>menus, seating, transport and gifts. Eventy<br>brings it all into one clear, smooth system."]], ["#story .sec p.w10h.p1", 0, "after", ["Three research-based personas: two hosts and their supplier.", "Three personas: two hosts and their supplier."]], ["#story .sec p.w10h.p-rs", 0, "after", ["Three leading event platforms: what to keep, and what to fix.", "Three event platforms: what to keep and fix."]], ["#story .sec p.w10h.ds-lede", 0, "after", ["Uniform buttons, type scales, one palette and custom icons.", "Uniform buttons, type, colors and icons."]]], "comp": [["Imports the guest<br>list from Excel<br>or phone contacts.", "The overloaded<br>interface buries<br>what matters most.", "A live event page<br>that stays current<br>for every guest.", "Adding guests<br>not on the list<br>takes a long time.", "Guests confirm<br>and send a cash gift<br>at the same time.", "Guest details<br>are hard to edit<br>once imported."], ["Imports guests<br>from Excel<br>or the phone.", "Busy screens<br>bury the most<br>important info.", "A live page,<br>always kept<br>up to date.", "Adding guests<br>off the list<br>takes time.", "Guests RSVP<br>and give a gift<br>at once.", "Imported info<br>is hard to edit<br>afterwards."]], "flows": ["Reminders go out<br>right on schedule.", "Guests pick a meal<br>and a shuttle seat.", "Import a list in one<br>go, or add by hand.", "Your event details<br>go in step by step.", "Gifts and blessings<br>on a single screen."], "checks": [["Make data entry feel experiential, not a form.", "Let technology do all the work for the user.", "Never block progress: every step can wait.", "Every operation in one clear, simple system."], ["Make data entry feel like play.", "Let technology do the work.", "Never block: any step can wait.", "One clear, simple system for all."]]},on=false,made={},H=[];
 var root=document.documentElement;
 function live(){return getComputedStyle(root).getPropertyValue('--s31').trim()==='1';}
-function I(p){var w=innerWidth;if(w<=p[0][0])return p[0][1];for(var i=1;i<p.length;i++)if(w<=p[i][0]){var a=p[i-1],b=p[i];return a[1]+(b[1]-a[1])*(w-a[0])/(b[0]-a[0]);}return p[p.length-1][1];}
+function WD(n){return(parseFloat(getComputedStyle(root).getPropertyValue('--s34'))||0)>=(n||1);}
+function I(p){var w=innerWidth;if(p.w&&WD(2))return p.w;if(w<=p[0][0])return p[0][1];for(var i=1;i<p.length;i++)if(w<=p[i][0]){var a=p[i-1],b=p[i];return a[1]+(b[1]-a[1])*(w-a[0])/(b[0]-a[0]);}return p[p.length-1][1];}
 var cv=document.createElement('canvas').getContext('2d');
 function plain(s){return s.replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').replace(/&nbsp;/g,' ');}
 function lw(html,wt,ls){cv.font=wt+' 100px Raleway,system-ui,sans-serif';var m=0;html.split('<br>').forEach(function(l){l=plain(l);m=Math.max(m,cv.measureText(l).width/100+ls*l.length);});return m;}
@@ -3333,15 +3337,17 @@ function q(s){return [].slice.call(document.querySelectorAll(s));}
 /* picks a wording: the first set whose lines all fit at size F; else the last one, a little smaller */
 function pick(sets,avail,F,wt,ls){var best=null;for(var i=0;i<sets.length;i++){var k=1;sets[i].forEach(function(h,j){k=Math.min(k,avail[j]/(lw(h,wt,ls)*F));});if(k>=.955)return{i:i,f:F*Math.min(1,k)};if(!best||k>best.k)best={i:i,k:k};}return{i:best.i,f:F*best.k};}
 var RUN=[[1001,21],[1110,22.6],[1215,23],[1400,24.4],[1515,25],[1720,26]];
-var HERO=[[1001,22.5],[1110,24],[1215,24.8],[1400,27],[1515,27.4],[1720,27.6]];
-var CARD=[[1001,19],[1110,20.4],[1215,21],[1400,21.4],[1720,21.8]];
-var CHK=[[1001,22],[1110,23.4],[1215,24],[1400,25.4],[1515,26],[1720,28]];
-var FLOW=[[1001,21],[1110,22.4],[1215,23.4],[1515,25],[1720,25.6]];
-var FEAT=[[1001,19.5],[1110,20.6],[1215,21.4],[1515,22.6],[1720,23]];
+var HERO=[[1001,22.5],[1110,24],[1215,24.8],[1290,25.6],[1400,25.4],[1720,25.4]];
+var CARD=[[1001,19],[1110,20.4],[1215,21],[1279,21.1],[1280,20.7],[1720,20.6]];
+var CHK=[[1001,22],[1110,23.4],[1215,24],[1290,24.5],[1400,24.3],[1720,24.3]];
+var FLOW=[[1001,21],[1110,22.4],[1215,23.4],[1290,23.6],[1400,23.4],[1720,23.4]];
+var FEAT=[[1001,19.5],[1110,20.6],[1215,21.4],[1290,21.75],[1330,21.4],[1400,21.2],[1720,21.2]];
 var TAB=[[1001,18.5],[1110,19],[1215,19.4],[1515,20.6],[1720,21]];
 var COMP=[[1001,18],[1215,17.6],[1400,18.6],[1515,19.4],[1720,21]];
+/* from 1280px up: between the first sizes and the larger ones; .w = very wide screens, before their zoom */
+var OVR=[[1001,21],[1110,22.6],[1215,23],[1290,23.57],[1400,23.8],[1515,23.9],[1720,24.3]];OVR.w=24.3;HERO.w=24.6;CARD.w=20.5;CHK.w=24;FLOW.w=23;FEAT.w=20.8;
 function apply(){
-var W=innerWidth,LS=.034,wt=W<1400?460:W<1600?430:400;
+var W=innerWidth,LS=.034,LC=WD()?.05:LS,wt=W<1400?460:W<1600?430:400;
 root.style.setProperty('--s31w',wt);
 /* the line under the name */
 var h=q('.hero .lede2')[0];if(h&&C.hero){var n=node('hero',h,'after','p','s31h lede2');txt(n,C.hero);S(n,{'font-size':I(HERO).toFixed(2)+'px'});}
@@ -3349,14 +3355,14 @@ var h=q('.hero .lede2')[0];if(h&&C.hero){var n=node('hero',h,'after','p','s31h l
 var h2=q('section.idea .grid h2')[0],ro=q('section.idea .grid .readon')[0];
 if(h2&&ro){var col=inner(h2)*Z(h2),hf=Math.min(I([[1001,30],[1215,33],[1400,35.5],[1515,36.5],[1720,38]]),col*.985/Math.max(lw('Personalized gifts, together or alone.',700,.012),lw('One system for many event operations.',700,.012)));
 if(C.ownTitle)S(h2,{'font-size':(hf/Z(h2)).toFixed(2)+'px','letter-spacing':'.012em','white-space':'nowrap'});else{var t=node('h2',h2,'end','span','s31t2');txt(t,C.title);S(t,{'font-size':(hf/Z(h2)).toFixed(2)+'px'});}
-var o=node('ov',ro,'before','div','s31r s31o');txt(o,C.over);var lim=lw(C.title,700,.012)*hf*.99;S(o,{'font-size':(Math.min(I(RUN),lim/lw(C.over,400,LS))).toFixed(2)+'px'});}
+var o=node('ov',ro,'before','div','s31r s31o');txt(o,C.over);var lim=lw(C.title,700,.012)*hf*.99;S(o,{'font-size':(Math.min(I(OVR),lim/lw(C.over,400,LS))).toFixed(2)+'px'});}
 /* the three-card rows */
-var sc=q('.summary .sc');if(sc.length&&C.cards){var av=sc.map(function(e){return inner(e)-1;}),r=pick(C.cards,av,I(CARD),wt,LS);
-sc.forEach(function(e,i){var a=node('ct'+i,e,'end','div','s31t'),b=node('cp'+i,e,'end','div','s31p');txt(a,C.names[i]);txt(b,C.cards[r.i][i]);S(a,{'font-size':(r.f*1.06).toFixed(2)+'px'});S(b,{'font-size':r.f.toFixed(2)+'px'});});}
+var sc=q('.summary .sc');if(sc.length&&C.cards){var av=sc.map(function(e){return inner(e)-1;}),r=pick(C.cards,av,I(CARD),wt,LC);
+sc.forEach(function(e,i){var a=node('ct'+i,e,'end','div','s31t'),b=node('cp'+i,e,'end','div','s31p');txt(a,C.names[i]);txt(b,C.cards[r.i][i]);S(a,{'font-size':(r.f*(WD()?1.1:1.06)).toFixed(2)+'px'});S(b,{'font-size':r.f.toFixed(2)+'px'});});}
 /* the lines under the section titles */
-var LF=1e9,L=[];(C.ledes||[]).forEach(function(d,i){var p=q(d[0])[d[1]||0];if(!p)return;var par=p.parentElement,w=inner(par),r=pick(d[3].map(function(x){return[x];}),[w-2],I(RUN),400,LS);L.push([p,d,i,r]);});
-L.forEach(function(x){var p=x[0],d=x[1],n=node('ld'+x[2],p,d[2],d[2]==='start'?'span':'div','s31r s31b');txt(n,d[3][x[3].i]);S(n,{'font-size':(x[3].f/(d[2]==='start'?Z(p):1)).toFixed(2)+'px'});});
-var u=q('#story .sec.ctx .uniq')[0];if(u)S(u,{'font-size':(Math.min(I(RUN),(inner(u.closest('.sec.ctx').querySelector('h2'))-4)/lw(plain(u.textContent),600,.05))/Z(u)).toFixed(2)+'px'});
+var LF=1e9,L=[];(C.ledes||[]).forEach(function(d,i){var p=q(d[0])[d[1]||0];if(!p)return;var par=p.parentElement,w=inner(par),T3=WD()&&d[4]||d[3],r=pick(T3.map(function(x){return[x];}),[w-2],I(d[2]==='start'?OVR:RUN),400,LS);L.push([p,d,i,r,T3]);});
+L.forEach(function(x){var p=x[0],d=x[1],n=node('ld'+x[2],p,d[2],d[2]==='start'?'span':'div','s31r s31b');txt(n,x[4][x[3].i]);S(n,{'font-size':(x[3].f/(d[2]==='start'?Z(p):1)).toFixed(2)+'px'});});
+var u=q('#story .sec.ctx .uniq')[0];if(u)S(u,{'font-size':(Math.min(I(OVR),(inner(u.closest('.sec.ctx').querySelector('h2'))-4)/lw(plain(u.textContent),600,.05))/Z(u)).toFixed(2)+'px'});
 /* the comparison table */
 var rows=q('.rt-row:not(.rt-h)');if(rows.length&&C.table){var ps=[],av2=[];rows.forEach(function(row,i){['ok','no'].forEach(function(k){var n=node('tb'+i+k,row,'end','div','s31c '+k);ps.push(n);});});
 var c0=parseFloat(getComputedStyle(ps[0]).width),c1=parseFloat(getComputedStyle(ps[1]).width);ps.forEach(function(n,j){av2.push(inner(n)-(j%2?18:14));});
@@ -3484,6 +3490,39 @@ fetch(URL_,{method:'POST',headers:{'Content-Type':'application/json','Accept':'a
 .then(function(ok){if(!ok)throw 0;end();f.reset();note(f,'Thank you! Your message was sent.');})
 .catch(function(){end();note(f,'Not sent. Please write to: <a href="mailto:'+TO+'">'+TO+'</a>');});
 },true);})();</script>
+<style id="s34">
+/* from 1280px up: the three-card rows - twice the room between a card's title and its text, airier letters */
+@media (min-width:1280px){
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .summary .sc>.s31t.s31t{letter-spacing:.05em!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .summary .sc>.s31p.s31p{letter-spacing:.05em!important;margin-top:24px!important}
+}
+/* computers: the labels under the six icons are thinner */
+@media (min-width:1001px){
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .sec.ctx .tasks .tk-l,html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .sec.ctx .tasks .tk-l span{font-weight:500!important}
+}
+</style>
+<style id="s34-flow">
+/* every width: "Flow 1-5" carries the blue of the title under it */
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body #story .decs .dc.dc small,html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body #story .decs .dc.dc h3{color:#4d72d6!important}
+/* phones: the title stands closer to its text */
+@media (max-width:700px){
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .decs .dc h3{margin-bottom:0!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .decs .dc .m8flow{padding-top:2px!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body #story .sec h2~p.m8t.m8sub{margin-top:-12px!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body #story .sec.ctx h2~p.m8t.m8big{margin-top:-14px!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body section.idea .grid h2~p.m8t.m8big{margin-top:-6px!important}
+}
+</style>
+<style id="s34-head">
+/* computers: EN / HE smaller than the menu; the menu and its plus a little larger */
+@media (min-width:700.02px){
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body header .lgs{font-size:13.5px!important}
+}
+@media (min-width:1001px){
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body header .dmenu{font-size:18px!important;gap:9px!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body header .dmenu svg{width:19px!important;height:19px!important}
+}
+</style>
 </body></html>
 
 <style id="m50-ev">
@@ -4172,7 +4211,7 @@ function dsFix(on){if(!on||!LP())return;
   var K=5,s=(B-T-(rN-1)*G)/rN;
   if(cols.length===3&&cols.every(isFinite)){var pad=parseFloat(cs.paddingLeft)||30,inner=d.getBoundingClientRect().width-2*pad,maxW=inner-cols[0]-cols[1]-2*34,best=0;
    [5,4].forEach(function(k){var rn=Math.ceil(tiles.length/k),sk=Math.min((B-T-(rn-1)*G)/rn,(maxW-(k-1)*G)/k,62);if(sk>best+.5){best=sk;K=k;}});
-   s=best;rN=Math.ceil(tiles.length/K);if(HX){s=66;G=(B-T-rN*s)/(rN-1);}
+   s=best;rN=Math.ceil(tiles.length/K);if(HX){G=12;s=(B-T-(rN-1)*G)/rN;}
    var w3=K*s+(K-1)*G,gap=(inner-cols[0]-cols[1]-w3)/2;S(d,'grid-template-columns',cols[0].toFixed(1)+'px '+cols[1].toFixed(1)+'px '+w3.toFixed(1)+'px');S(d,'column-gap',gap.toFixed(1)+'px');
    S(ics,'grid-template-columns','repeat('+K+','+s.toFixed(1)+'px)');S(ics,'grid-auto-rows',s.toFixed(1)+'px');S(ics,'width',w3.toFixed(1)+'px');if(HX){S(ics,'gap',G.toFixed(2)+'px');S(ics,'column-gap',G.toFixed(2)+'px');S(ics,'row-gap',G.toFixed(2)+'px');}
    /* the icon column's note: the short wording when the long one would wrap */
