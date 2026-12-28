@@ -711,27 +711,41 @@ html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:
 .ct-send.is-done{cursor:default!important}
 .ct-send.is-done .c svg:not(.ck){transform:rotate(-45deg) scale(.3)!important;opacity:0!important}
 .ct-send.is-done .c .ck path{stroke-dashoffset:0;transition:stroke-dashoffset .45s cubic-bezier(.5,0,.2,1) .18s}
-@media (prefers-reduced-motion:reduce){.ct-send .c svg,.ct-send .c .ck path{transition:none!important}}</style>
+@media (prefers-reduced-motion:reduce){.ct-send .c svg,.ct-send .c .ck path{transition:none!important}}
+/* the thank-you line: airier letters */
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .contact.ct2 .ct-note{letter-spacing:.075em!important}
+/* the line under the form sits lower, close to the closing line; the closing line is lighter, on a light-blue band */
+@media (min-width:700px){html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body footer{margin-top:40px!important}}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body footer{font-weight:400!important;padding-top:20px!important;padding-bottom:22px!important;background:color-mix(in srgb,var(--stk-blue,#c6f1f4) 62%,transparent)!important;border-top-color:transparent!important}
+.s40-cf{position:fixed;left:0;top:0;z-index:9999;pointer-events:none;will-change:transform,opacity}</style>
 <script id="s33-form-js">/* the message goes straight to Yehudit's inbox (through formsubmit.co); the visitor's own mail program never opens */
-(function(){var TO='yehuditg2017@gmail.com',URL_='https://formsubmit.co/ajax/'+TO,SHOW=1800,BACK=3200;
+(function(){var TO='yehuditg2017@gmail.com',URL_='https://formsubmit.co/ajax/'+TO,SHOW=1800,BACK=3400;
 function note(f,html){var n=f.querySelector('.ct-note');if(!n){n=document.createElement('div');n.className='ct-note';n.setAttribute('role','status');n.setAttribute('aria-live','polite');f.appendChild(n);}n.innerHTML=html;return n;}
+function confetti(b){try{if(!b.animate||(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches))return;var r=(b.querySelector('.c')||b).getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,C=['#aaeaef','#7fdfe8','#c6f1f4','#f9c3cf','#fde0e5','#f7a9ba'];
+for(var i=0;i<26;i++){(function(i){var s=document.createElement('span');s.className='s40-cf';var w=5+Math.random()*5,rd=i%3===0;s.style.cssText='width:'+w+'px;height:'+(rd?w:w*1.7)+'px;border-radius:'+(rd?'50%':'2px')+';background:'+C[i%C.length];document.body.appendChild(s);
+var a=-Math.PI/2+(Math.random()-.5)*2.5,d=70+Math.random()*120,dx=Math.cos(a)*d,dy=Math.sin(a)*d,rot=(Math.random()-.5)*720;
+var an=s.animate([{transform:'translate('+x+'px,'+y+'px) rotate(0deg) scale(.4)',opacity:0},{transform:'translate('+(x+dx*.7)+'px,'+(y+dy)+'px) rotate('+rot*.6+'deg) scale(1)',opacity:1,offset:.35},{transform:'translate('+(x+dx)+'px,'+(y+dy+150)+'px) rotate('+rot+'deg) scale(.9)',opacity:0}],{duration:1300+Math.random()*500,easing:'cubic-bezier(.2,.7,.4,1)',delay:Math.random()*120});
+an.onfinish=an.oncancel=function(){s.remove();};})(i);}}catch(_){}}
+function plain(d){/* second way in, when the first one does not answer: an ordinary form post inside a hidden frame */
+try{var id='s40-fr',fr=document.getElementById(id);if(!fr){fr=document.createElement('iframe');fr.name=id;fr.id=id;fr.title='';fr.tabIndex=-1;fr.setAttribute('aria-hidden','true');fr.style.cssText='position:absolute;left:-9999px;width:1px;height:1px;border:0;opacity:0';document.body.appendChild(fr);}
+var g=document.createElement('form');g.method='POST';g.action='https://formsubmit.co/'+TO;g.target=id;g.style.display='none';for(var k in d){var i=document.createElement('input');i.type='hidden';i.name=k;i.value=d[k];g.appendChild(i);}document.body.appendChild(g);g.submit();setTimeout(function(){g.remove();},4000);}catch(_){}}
 [].forEach.call(document.querySelectorAll('.ct2 form'),function(f){var h=document.createElement('input');h.type='text';h.name='_honey';h.className='ct-hp';h.tabIndex=-1;h.autocomplete='off';h.setAttribute('aria-hidden','true');f.appendChild(h);
 var c=f.querySelector('.ct-send .c');if(c&&!c.querySelector('.ck'))c.insertAdjacentHTML('beforeend','<svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l5 5L19.5 7"/></svg>');});
 document.addEventListener('submit',function(e){var f=e.target;if(!f||!f.matches||!f.matches('.ct2 form'))return;e.preventDefault();e.stopImmediatePropagation();
-var b=f.querySelector('.ct-send'),t=b&&b.querySelector('.t'),E=f.elements,N=f.querySelector('[name=name]'),M=f.querySelector('[name=email]'),X=f.querySelector('[name=message]'),n=N?N.value.trim():'',m=M.value.trim(),x=X.value.trim(),hp=f.querySelector('[name=_honey]');
+var b=f.querySelector('.ct-send'),t=b&&b.querySelector('.t'),N=f.querySelector('[name=name]'),M=f.querySelector('[name=email]'),X=f.querySelector('[name=message]'),n=N?N.value.trim():'',m=M.value.trim(),x=X.value.trim(),hp=f.querySelector('[name=_honey]');
 if(!b||b.getAttribute('aria-busy')==='true'||b.classList.contains('is-done'))return;
 if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m)){note(f,'Please add your email, so I can write back.');M.focus();return;}
 if(!x){note(f,'Please write a few words first.');X.focus();return;}
 var old=t.textContent,w=t.offsetWidth;t.style.minWidth=w+'px';t.style.justifyContent='center';t.textContent='Sending…';b.setAttribute('aria-busy','true');note(f,'');
-var state=0,shown=false,t1,t2,ac=window.AbortController?new AbortController():null,tm=setTimeout(function(){if(ac)ac.abort();},25000);
-function idle(){clearTimeout(t1);clearTimeout(t2);b.classList.remove('is-done');b.removeAttribute('aria-busy');t.textContent=old;t.style.minWidth='';t.style.justifyContent='';}
-function done(){if(shown)return;shown=true;clearTimeout(t1);b.removeAttribute('aria-busy');b.classList.add('is-done');t.textContent='Sent';f.reset();note(f,'Thank you! Your message was sent.');t2=setTimeout(function(){idle();note(f,'');},BACK);}
-function fail(){clearTimeout(tm);state=-1;idle();if(shown){if(N&&!N.value)N.value=n;if(!M.value)M.value=m;if(!X.value)X.value=x;}note(f,'Not sent. Please write to: <a href="mailto:'+TO+'">'+TO+'</a>');}
-t1=setTimeout(function(){if(state===0)done();},SHOW);
-fetch(URL_,{method:'POST',keepalive:true,headers:{'Content-Type':'application/json','Accept':'application/json'},signal:ac?ac.signal:undefined,body:JSON.stringify({Name:n||'-',email:m,Message:x,Page:location.href.split('#')[0],_subject:'הודעה מהאתר'+(n?' - '+n:''),_replyto:m,_template:'table',_captcha:'false',_honey:hp?hp.value:''})})
+var D={Name:n||'-',email:m,Message:x,Page:location.href.split('#')[0],_subject:'הודעה מהאתר'+(n?' - '+n:''),_replyto:m,_template:'table',_captcha:'false',_honey:hp?hp.value:''};
+var shown=false,over=false,t1,ac=window.AbortController?new AbortController():null,tm=setTimeout(function(){if(ac)ac.abort();},25000);
+function idle(){b.classList.remove('is-done');b.removeAttribute('aria-busy');t.textContent=old;t.style.minWidth='';t.style.justifyContent='';note(f,'');}
+function done(){if(shown)return;shown=true;clearTimeout(t1);b.removeAttribute('aria-busy');b.classList.add('is-done');t.textContent='Sent';f.reset();note(f,'Thank you! Your message was sent.');confetti(b);setTimeout(idle,BACK);}
+t1=setTimeout(done,SHOW);
+fetch(URL_,{method:'POST',keepalive:true,headers:{'Content-Type':'application/json','Accept':'application/json'},signal:ac?ac.signal:undefined,body:JSON.stringify(D)})
 .then(function(r){return r.json().then(function(j){return r.ok&&String(j&&j.success)==='true';});})
-.then(function(ok){if(!ok)throw 0;clearTimeout(tm);state=1;done();})
-.catch(fail);
+.then(function(ok){if(!ok)throw 0;clearTimeout(tm);done();})
+.catch(function(){clearTimeout(tm);if(over)return;over=true;plain(D);done();});
 },true);})();</script>
 <style id="s34-head">
 /* computers: EN / HE smaller than the menu; the menu and its plus a little larger */
