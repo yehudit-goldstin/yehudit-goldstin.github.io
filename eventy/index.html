@@ -3474,22 +3474,34 @@ html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:
 html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .contact.ct2 .ct-send[aria-busy=true]{opacity:.65!important;cursor:default!important}
 html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .contact.ct2 .ct-hp{position:absolute!important;left:-9999px!important;width:1px!important;height:1px!important;min-height:0!important;opacity:0!important;pointer-events:none!important}
 </style>
+<style id="s39-sent">.ct-send .c{position:relative}
+.ct-send .c .ck{position:absolute;inset:0;margin:auto;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transform:none!important;transition:none!important;pointer-events:none}
+.ct-send .c .ck path{stroke-dasharray:22;stroke-dashoffset:22;transition:stroke-dashoffset .2s ease}
+.ct-send .c svg:not(.ck){transition:transform .4s cubic-bezier(.3,1.4,.5,1),opacity .25s ease!important}
+.ct-send.is-done{cursor:default!important}
+.ct-send.is-done .c svg:not(.ck){transform:rotate(-45deg) scale(.3)!important;opacity:0!important}
+.ct-send.is-done .c .ck path{stroke-dashoffset:0;transition:stroke-dashoffset .45s cubic-bezier(.5,0,.2,1) .18s}
+@media (prefers-reduced-motion:reduce){.ct-send .c svg,.ct-send .c .ck path{transition:none!important}}</style>
 <script id="s33-form-js">/* the message goes straight to Yehudit's inbox (through formsubmit.co); the visitor's own mail program never opens */
-(function(){var TO='yehuditg2017@gmail.com',URL_='https://formsubmit.co/ajax/'+TO;
+(function(){var TO='yehuditg2017@gmail.com',URL_='https://formsubmit.co/ajax/'+TO,SHOW=1800,BACK=3200;
 function note(f,html){var n=f.querySelector('.ct-note');if(!n){n=document.createElement('div');n.className='ct-note';n.setAttribute('role','status');n.setAttribute('aria-live','polite');f.appendChild(n);}n.innerHTML=html;return n;}
-[].forEach.call(document.querySelectorAll('.ct2 form'),function(f){var h=document.createElement('input');h.type='text';h.name='_honey';h.className='ct-hp';h.tabIndex=-1;h.autocomplete='off';h.setAttribute('aria-hidden','true');f.appendChild(h);});
+[].forEach.call(document.querySelectorAll('.ct2 form'),function(f){var h=document.createElement('input');h.type='text';h.name='_honey';h.className='ct-hp';h.tabIndex=-1;h.autocomplete='off';h.setAttribute('aria-hidden','true');f.appendChild(h);
+var c=f.querySelector('.ct-send .c');if(c&&!c.querySelector('.ck'))c.insertAdjacentHTML('beforeend','<svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l5 5L19.5 7"/></svg>');});
 document.addEventListener('submit',function(e){var f=e.target;if(!f||!f.matches||!f.matches('.ct2 form'))return;e.preventDefault();e.stopImmediatePropagation();
-var b=f.querySelector('.ct-send'),t=b&&b.querySelector('.t'),E=f.elements,n=E.name?f.querySelector('[name=name]').value.trim():'',m=f.querySelector('[name=email]').value.trim(),x=f.querySelector('[name=message]').value.trim(),hp=f.querySelector('[name=_honey]');
-if(!b||b.getAttribute('aria-busy')==='true')return;
-if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m)){note(f,'Please add your email, so I can write back.');f.querySelector('[name=email]').focus();return;}
-if(!x){note(f,'Please write a few words first.');f.querySelector('[name=message]').focus();return;}
+var b=f.querySelector('.ct-send'),t=b&&b.querySelector('.t'),E=f.elements,N=f.querySelector('[name=name]'),M=f.querySelector('[name=email]'),X=f.querySelector('[name=message]'),n=N?N.value.trim():'',m=M.value.trim(),x=X.value.trim(),hp=f.querySelector('[name=_honey]');
+if(!b||b.getAttribute('aria-busy')==='true'||b.classList.contains('is-done'))return;
+if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m)){note(f,'Please add your email, so I can write back.');M.focus();return;}
+if(!x){note(f,'Please write a few words first.');X.focus();return;}
 var old=t.textContent,w=t.offsetWidth;t.style.minWidth=w+'px';t.style.justifyContent='center';t.textContent='Sending…';b.setAttribute('aria-busy','true');note(f,'');
-var ac=window.AbortController?new AbortController():null,tm=setTimeout(function(){if(ac)ac.abort();},20000);
-function end(){clearTimeout(tm);t.textContent=old;t.style.minWidth='';t.style.justifyContent='';b.removeAttribute('aria-busy');}
-fetch(URL_,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},signal:ac?ac.signal:undefined,body:JSON.stringify({Name:n||'-',email:m,Message:x,Page:location.href.split('#')[0],_subject:'הודעה חדשה מהאתר'+(n?' - '+n:''),_replyto:m,_template:'table',_captcha:'false',_honey:hp?hp.value:''})})
+var state=0,shown=false,t1,t2,ac=window.AbortController?new AbortController():null,tm=setTimeout(function(){if(ac)ac.abort();},25000);
+function idle(){clearTimeout(t1);clearTimeout(t2);b.classList.remove('is-done');b.removeAttribute('aria-busy');t.textContent=old;t.style.minWidth='';t.style.justifyContent='';}
+function done(){if(shown)return;shown=true;clearTimeout(t1);b.removeAttribute('aria-busy');b.classList.add('is-done');t.textContent='Sent';f.reset();note(f,'Thank you! Your message was sent.');t2=setTimeout(function(){idle();note(f,'');},BACK);}
+function fail(){clearTimeout(tm);state=-1;idle();if(shown){if(N&&!N.value)N.value=n;if(!M.value)M.value=m;if(!X.value)X.value=x;}note(f,'Not sent. Please write to: <a href="mailto:'+TO+'">'+TO+'</a>');}
+t1=setTimeout(function(){if(state===0)done();},SHOW);
+fetch(URL_,{method:'POST',keepalive:true,headers:{'Content-Type':'application/json','Accept':'application/json'},signal:ac?ac.signal:undefined,body:JSON.stringify({Name:n||'-',email:m,Message:x,Page:location.href.split('#')[0],_subject:'הודעה מהאתר'+(n?' - '+n:''),_replyto:m,_template:'table',_captcha:'false',_honey:hp?hp.value:''})})
 .then(function(r){return r.json().then(function(j){return r.ok&&String(j&&j.success)==='true';});})
-.then(function(ok){if(!ok)throw 0;end();f.reset();note(f,'Thank you! Your message was sent.');})
-.catch(function(){end();note(f,'Not sent. Please write to: <a href="mailto:'+TO+'">'+TO+'</a>');});
+.then(function(ok){if(!ok)throw 0;clearTimeout(tm);state=1;done();})
+.catch(fail);
 },true);})();</script>
 <style id="s34">
 /* from 1280px up: the three-card rows - twice the room between a card's title and its text, airier letters */
