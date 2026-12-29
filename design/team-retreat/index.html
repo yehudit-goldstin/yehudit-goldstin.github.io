@@ -1081,5 +1081,27 @@ html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:
 <style id="s36-film">
 html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .tr-film .td-media{background:#123f3a url(../img/team-retreat/film-first.webp) 50% 50%/cover no-repeat!important}
 </style>
+<style id="s41-phone">
+/* phones: the colour arches open on the third one, with a neighbour cut at each side, so the row reads as one that slides; a second round arrow, on the left, leads back. Both arrows stand at mid-height of the row */
+@media (max-width:760px){
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .u3-ar .u3-h{top:50%!important;margin-top:-21px!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .u3-ar .u3-h.pv{right:auto!important;left:calc(12px - var(--pm))!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .u3-ar .u3-h.pv svg{scale:-1 1}
+}
+</style>
+<script id="s41-arches">/* phones: the row of colour arches opens with the third arch in the middle (until it is touched), and gets a second arrow that slides it back */
+(function(){try{
+var row=document.querySelector('.u3-ar .arches'),box=row&&row.parentNode,nx=box&&box.querySelector('.u3-h');if(!row||!nx)return;
+var mq=matchMedia('(max-width:760px)'),moved=false,pv=document.createElement('button');
+pv.type='button';pv.className='u3-h pv end';pv.setAttribute('aria-label','Slide back');pv.innerHTML=nx.innerHTML;box.appendChild(pv);
+function ends(){pv.classList.toggle('end',row.scrollLeft<=8);}
+function place(){if(mq.matches&&!moved){var c=row.children[2],r=row.getBoundingClientRect(),k=c&&c.getBoundingClientRect();if(k&&r.width&&k.width)row.scrollLeft+=k.left+k.width/2-r.left-r.width/2;}ends();}
+['touchstart','pointerdown','wheel','keydown'].forEach(function(n){row.addEventListener(n,function(){moved=true;},{passive:true});});
+nx.addEventListener('click',function(){moved=true;});
+pv.addEventListener('click',function(){moved=true;row.scrollBy({left:-row.clientWidth*.8,behavior:'smooth'});});
+row.addEventListener('scroll',ends,{passive:true});addEventListener('resize',place);addEventListener('load',place);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(place);
+place();
+}catch(e){}})();</script>
 <script id="s36-warm" src="../../ready.js" defer></script>
 </body></html>
