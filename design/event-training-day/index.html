@@ -957,5 +957,16 @@ html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:
 html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .td-film.fa .td-media{background:#22382b url(../img/training-day/film-first.webp) 50% 42%/cover no-repeat!important}
 @media (max-width:700px){html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .td-film.fa .td-media{background-position:50% 50%!important}}
 </style>
+<style id="s37-film">
+/* the film now carries the client's logo in its top left corner */
+/* phones and narrow screens, where the whole frame shows: the title stands on the right, level with the logo */
+@media (max-width:760px){html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .td-film.fa h2{left:auto!important;right:16px!important;top:8.98vw!important;translate:0 -50%!important;text-align:right!important}}
+/* upright tablets and tall windows: the film is held by its top left corner, so the logo is whole, and the title stands on the right */
+@media (min-width:761px) and (max-aspect-ratio:4/5){
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .td-film.fa .td-media{background-position:0 0!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .td-film.fa .td-media video{object-position:0 0!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .td-film.fa h2{left:auto!important;right:var(--pm)!important;top:8.98vw!important;translate:0 -50%!important;text-align:right!important}
+}
+</style>
 <script id="s36-warm" src="../../ready.js" defer></script>
 </body></html>
