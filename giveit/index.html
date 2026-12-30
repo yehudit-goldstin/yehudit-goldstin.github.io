@@ -29,7 +29,10 @@ var mm=window.matchMedia;window.matchMedia=function(q){if(on()&&typeof q==='stri
 /* wider than 1728px: the page is laid out at 1728px and centred; fixed bars line up with it */
 @media (min-width:1729px){
   html.r3cap{max-width:1728px;margin-left:auto;margin-right:auto}
-  html.r3cap body header,html.r3cap body #mainnav{left:calc(50% - 864px)!important;right:calc(50% - 864px)!important;width:auto!important;max-width:1728px}
+  html.r3cap body header{left:calc(50% - 864px)!important;right:calc(50% - 864px)!important;width:auto!important;max-width:1728px}
+  /* the menu panel stays a panel on the right edge of the screen, as on narrower screens; its Close button moves out to it */
+  html.r3cap body header .dmenu{transition:color .25s,transform .45s cubic-bezier(.2,.7,.2,1)}
+  html.r3cap body header.open .dmenu{transform:translateX(calc(50vw - 864px))}
 }
 </style><script id="r2-noresize">/* phones: scrolling makes the browser bar slide in and out, which reports a "resize" with the same width; ignore those so no text is re-fitted mid-scroll */
 (function(){try{var w=innerWidth,mq=matchMedia('(max-width:768px)');addEventListener('resize',function(e){var nw=innerWidth;if(e.isTrusted&&nw===w&&mq.matches){e.stopImmediatePropagation();return;}w=nw;},true);}catch(e){}})();</script>
@@ -3079,7 +3082,7 @@ fit();addEventListener('resize',function(){fit();setTimeout(fit,500);});addEvent
 html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .contact.ct2 .ct-note{letter-spacing:.075em!important}
 /* the line under the form sits lower, close to the closing line; the closing line is lighter, on a light-blue band */
 @media (min-width:700px){html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body footer{margin-top:66px!important}}
-html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body footer{font-weight:600!important;padding-top:18px!important;padding-bottom:12px!important;background:color-mix(in srgb,var(--stk-blue,#c6f1f4) 62%,transparent)!important;border-top-color:transparent!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body footer{font-weight:600!important;padding-top:18px!important;padding-bottom:12px!important;background:#dbf4f4!important;color:#1a2a5e!important;border-top-color:transparent!important}
 .s40-cf{position:fixed;left:0;top:0;z-index:9999;pointer-events:none;will-change:transform,opacity}</style>
 <script id="s33-form-js">/* the message goes straight to Yehudit's inbox (through formsubmit.co); the visitor's own mail program never opens */
 (function(){var TO='yehuditg2017@gmail.com',URL_='https://formsubmit.co/ajax/'+TO,SHOW=1800,BACK=3400;
@@ -3846,3 +3849,4 @@ addEventListener('load',function(){run();[600,1600,3000].forEach(function(t){set
 
 
 <script id="tune-g2js">(function(){var l=document.querySelector('header .logo');if(!l||l.children.length)return;l.innerHTML=l.textContent.trim().replace(/i/g,'<span class="yi">i</span>');})();</script>
+<style id="btn-track">/* pill buttons: the same letter-spacing on every button, as on phones */@media (min-width:701px){html body .cs .cs-t,html body .ebk .t,html body .ct-send .t{letter-spacing:.045em!important}}</style>
