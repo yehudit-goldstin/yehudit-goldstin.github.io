@@ -41,7 +41,7 @@ button{font:inherit;color:inherit}
 <link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="../../favicon-192.png">
 <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
-<link rel="stylesheet" href="../../he/fonts.css"><style id="he8-m">.h8m{display:none!important}@media (max-width:768px){html{-webkit-text-size-adjust:100%!important;text-size-adjust:100%!important}.h8d{display:none!important}.h8m{display:inline!important}}@media (max-width:768px){html body#heb#heb#heb#heb#heb#heb#heb .td-intro h1{font-size:min(74px,19vw)!important;line-height:1.03!important;margin-top:-8px!important}html body#heb#heb#heb#heb#heb#heb#heb .td-intro .td-lead .l9 i,html body#heb#heb#heb#heb#heb#heb#heb .td-intro .td-lead .l9 i span{font-size:min(21px,5.4vw)!important}html body#heb#heb#heb#heb#heb#heb#heb .ct2 .ct-p{margin-top:2px!important}}</style>
+<link rel="stylesheet" href="../../he/fonts.css"><style id="he8-m">.h8m{display:none!important}@media (max-width:768px){html{-webkit-text-size-adjust:100%!important;text-size-adjust:100%!important}.h8d{display:none!important}.h8m{display:inline!important}}@media (max-width:768px){html body#heb#heb#heb#heb#heb#heb#heb .td-intro h1{font-size:min(74px,19vw)!important;line-height:1.03!important;margin-top:-8px!important}html body#heb#heb#heb#heb#heb#heb#heb .td-intro .td-lead .l9 i,html body#heb#heb#heb#heb#heb#heb#heb .td-intro .td-lead .l9 i span{font-size:min(21px,5.4vw)!important}html body#heb#heb#heb#heb#heb#heb#heb .ct2 .ct-p{margin-top:2px!important}html body#heb#heb#heb#heb#heb#heb#heb a.enx small{display:block;letter-spacing:.09em!important;margin-bottom:-5px!important}html body#heb#heb#heb#heb#heb#heb#heb .td-intro .td-lead,html body#heb#heb#heb#heb#heb#heb#heb .td-intro .td-lead .l9 i{text-align:center!important}}</style>
 </head>
 <body id="heb">
 
@@ -1049,6 +1049,17 @@ function run(){
   st.style.animation=an;
 }
 function later(){clearTimeout(t);t=setTimeout(run,250)}
+run();addEventListener('load',later);addEventListener('resize',later);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(later);setTimeout(run,1500);
+})();
+
+(function(){
+/* project pages on phones: the opening text starts on the same right edge as the page name above it */
+if(!matchMedia('(max-width:768px)').matches)return;var t;
+function run(){var h=document.querySelector('.td-intro h1'),l=document.querySelector('.td-intro .td-lead');if(!h||!l||getComputedStyle(l).textAlign==='center')return;
+  l.style.removeProperty('padding-right');var r=document.createRange();r.selectNodeContents(h);var hb=r.getBoundingClientRect(),R=-1e9;
+  [].forEach.call(l.querySelectorAll('.l9 i'),function(i){var g=document.createRange();g.selectNodeContents(i);var b=g.getBoundingClientRect();if(b.width)R=Math.max(R,b.right)});
+  var d=R-Math.min(hb.right,h.getBoundingClientRect().right);if(d>2&&d<80)l.style.setProperty('padding-right',d.toFixed(1)+'px','important')}
+function later(){clearTimeout(t);t=setTimeout(run,300)}
 run();addEventListener('load',later);addEventListener('resize',later);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(later);setTimeout(run,1500);
 })();</script>
 </body></html>

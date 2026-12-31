@@ -3883,3 +3883,22 @@ addEventListener('load',function(){run();[600,1600,3000].forEach(function(t){set
 
 <script id="tune-g2js">(function(){var l=document.querySelector('header .logo');if(!l||l.children.length)return;l.innerHTML=l.textContent.trim().replace(/i/g,'<span class="yi">i</span>');})();</script>
 <style id="btn-track">/* pill buttons: the same letter-spacing on every button, as on phones */@media (min-width:701px){html body .cs .cs-t,html body .ebk .t,html body .ct-send .t{letter-spacing:.045em!important}}</style>
+<script id="en8-m-js">(function(){
+/* a film inside a phone or tablet frame takes exactly the shape of its own picture, so no band can show above, below or beside it */
+if(!matchMedia('(max-width:768px)').matches)return;
+function fix(v){if(v.videoWidth&&v.videoHeight&&v.offsetWidth){v.style.setProperty('aspect-ratio',v.videoWidth+' / '+v.videoHeight,'important');v.style.setProperty('height','auto','important');v.style.setProperty('object-fit','cover','important')}}
+[].forEach.call(document.querySelectorAll('video'),function(v){v.style.setProperty('background-color','#fff','important');fix(v);v.addEventListener('loadedmetadata',function(){fix(v)})});
+})();
+
+(function(){
+/* phones: a few inline values written by the page's layout scripts are held at the value asked for */
+var PIN=[[".r3try .r3t-t", "letter-spacing", "0.4px"]];if(!matchMedia('(max-width:768px)').matches)return;var busy=0,mo=null;
+function run(){if(busy)return;busy=1;
+  PIN.forEach(function(p){[].forEach.call(document.querySelectorAll(p[0]),function(e){
+    if(e.style.getPropertyValue(p[1])!==p[2]||e.style.getPropertyPriority(p[1])!=='important')e.style.setProperty(p[1],p[2],'important');
+    if(mo&&!e.__h8p){e.__h8p=1;mo.observe(e,{attributes:true,attributeFilter:['style']})}})});
+  setTimeout(function(){busy=0},0)}
+if(window.MutationObserver)mo=new MutationObserver(run);
+run();addEventListener('load',function(){run();setTimeout(run,400)});addEventListener('resize',function(){setTimeout(run,300)});
+[800,1800,3600,6500].forEach(function(t){setTimeout(run,t)});
+})();</script>
