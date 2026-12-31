@@ -42,7 +42,7 @@ button{font:inherit;color:inherit}
 <link rel="icon" type="image/png" sizes="192x192" href="../../favicon-192.png">
 <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
 <!--s36-pre--><link rel="preload" as="image" href="../../design/img/w/tc-marble.webp" media="(max-width:700px)" fetchpriority="high"><link rel="preload" as="image" href="../../design/img/w/tc-marble.webp" media="(min-width:700.02px)" fetchpriority="high"><!--/s36-pre-->
-<link rel="stylesheet" href="../../he/fonts.css"><style id="he8-m">.h8m{display:none!important}@media (max-width:768px){html{-webkit-text-size-adjust:100%!important;text-size-adjust:100%!important}.h8d{display:none!important}.h8m{display:inline!important}}</style>
+<link rel="stylesheet" href="../../he/fonts.css"><style id="he8-m">.h8m{display:none!important}@media (max-width:768px){html{-webkit-text-size-adjust:100%!important;text-size-adjust:100%!important}.h8d{display:none!important}.h8m{display:inline!important}}@media (max-width:768px){html body#heb#heb#heb#heb#heb#heb#heb .td-intro h1{font-size:min(74px,19vw)!important;line-height:1.03!important;margin-top:-8px!important}html body#heb#heb#heb#heb#heb#heb#heb .td-intro .td-lead .l9 i,html body#heb#heb#heb#heb#heb#heb#heb .td-intro .td-lead .l9 i span{font-size:min(21px,5.4vw)!important}html body#heb#heb#heb#heb#heb#heb#heb .ct2 .ct-p{margin-top:2px!important}}</style>
 </head>
 <body id="heb">
 
@@ -172,7 +172,7 @@ header{position:sticky;top:0;z-index:50;display:flex;justify-content:space-betwe
 <div><i aria-hidden="true"><svg viewbox="0 0 24 24"><rect height="15" rx="2.5" width="17" x="3.5" y="5"></rect><path d="M3.5 10h17M8 3v4M16 3v4"></path></svg></i><dt>פורמט</dt><dd>דפוס ודיגיטל · 2024</dd></div>
 <div><i aria-hidden="true"><svg viewbox="0 0 24 24"><path d="M12 19l7-7 3 3-7 7-3-3z"></path><path d="M18 13l-1.5-7.5L2 2l3.5 14.500L13 18l5-5z"></path><circle cx="11" cy="11" r="2"></circle></svg></i><dt>תפקיד</dt><dd>ארט דיירקשן ועימוד</dd></div>
 </dl>
-<div class="td-txt td-rev"><p class="td-lead"><span class="l9 p9"><i>הזמנה <span class="hl">דו־צדדית</span> ב<span class="hl">טרקוטה</span></i><i>ו<span class="hl">לבן</span>, בשתי שפות.</i></span><span class="ld">הזמנה <span class="hl">דו־צדדית</span> ב<span class="hl">טרקוטה ולבן</span>. עברית בצד אחד, ו<span class="hl">מונוגרמה</span>, שהיא החתימה שלה.</span></p><script class="u3-fit">/* the text runs on three lines at most: the fullest wording that fits is the one shown */
+<div class="td-txt td-rev"><p class="td-lead"><span class="l9 p9"><i>הזמנה <span class="hl">דו־צדדית</span> ב<span class="hl">טרקוטה</span></i><i>ו<span class="hl">לבן</span>, עם מונוגרמה.</i></span><span class="ld">הזמנה <span class="hl">דו־צדדית</span> ב<span class="hl">טרקוטה ולבן</span>. עברית בצד אחד, ו<span class="hl">מונוגרמה</span>, שהיא החתימה שלה.</span></p><script class="u3-fit">/* the text runs on three lines at most: the fullest wording that fits is the one shown */
 (function(){var p=document.currentScript.previousElementSibling,v=[].slice.call(p.querySelectorAll('.ld'));if(v.length<2)return;
 function lines(e){var r=document.createRange(),n=0,b=-1e9;r.selectNodeContents(e);[].forEach.call(r.getClientRects(),function(c){if(c.width<2)return;if(c.top>b+c.height*.5){n++;b=c.top;}});return n;}
 function fit(){for(var i=0;i<v.length;i++){v.forEach(function(x,k){x.hidden=k!==i;});if(lines(v[i])<=3)break;}}
@@ -332,7 +332,7 @@ addEventListener('scroll',function(){if(!raf)raf=requestAnimationFrame(run);},{p
 if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target);}});},{threshold:.3});s.forEach(function(x){io.observe(x);});}else s.forEach(function(x){x.classList.add('on');});
 [].forEach.call(document.querySelectorAll('.rp'),function(b){b.addEventListener('click',function(){var t=b.closest('[data-on]');t.classList.remove('on');void t.offsetWidth;setTimeout(function(){t.classList.add('on');t.dispatchEvent(new Event('replay'));},60);});});})();
 </script>
-<footer>עיצוב ובנייה <bdi>Yehudit Goldstin</bdi> · 2027</footer>
+<footer>עיצוב ובנייה <bdi>Yehudit Goldstin</bdi><span class="h8d"> · 2027</span></footer>
 <script>
 {const hd=document.getElementById('hd'),mb=hd.querySelector('.mbtn');
 function menu(o){hd.classList.toggle('open',o);mb.setAttribute('aria-expanded',o);}
@@ -975,4 +975,19 @@ fit();addEventListener('resize',fit);addEventListener('load',fit);if(document.fo
 }catch(e){}})();
 </script>
 <script id="s36-warm" src="../../he/ready.js" defer></script>
+<script id="he8-m-js">(function(){
+/* contact heading on phones: the floating circle with the arm sits over the first letter (the right end of the heading) */
+var R=(window.__real&&window.__real.rect)||function(e){return e.getBoundingClientRect()},t;
+function run(){
+  var st=document.querySelector('.ct2 .ct-h .ct-stk'),l1=document.querySelector('.ct2 .ct-h .ct-l1');if(!st||!l1)return;
+  if(!matchMedia('(max-width:768px)').matches){st.style.removeProperty('left');st.style.removeProperty('right');return}
+  var an=st.style.animation;st.style.animation='none';
+  st.style.setProperty('right','auto','important');st.style.setProperty('left','0px','important');var x0=R(st).left;
+  st.style.setProperty('left','20px','important');var k=(R(st).left-x0)/20;
+  if(k){var r=R(st),want=R(l1).right-14-r.width/2;st.style.setProperty('left',(20+(want-r.left)/k).toFixed(1)+'px','important')}
+  st.style.animation=an;
+}
+function later(){clearTimeout(t);t=setTimeout(run,250)}
+run();addEventListener('load',later);addEventListener('resize',later);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(later);setTimeout(run,1500);
+})();</script>
 </body></html>

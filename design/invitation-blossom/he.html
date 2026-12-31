@@ -42,7 +42,7 @@ button{font:inherit;color:inherit}
 <link rel="icon" type="image/png" sizes="192x192" href="../../favicon-192.png">
 <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
 <!--s36-pre--><link rel="preload" as="image" href="../../design/img/pages2/bl-sticker.webp" media="(min-width:700.02px)" fetchpriority="high"><link rel="preload" as="image" href="../../design/img/pages2/bl-sticker3.webp" media="(min-width:700.02px)" fetchpriority="high"><!--/s36-pre-->
-<link rel="stylesheet" href="../../he/fonts.css"><style id="he8-m">.h8m{display:none!important}@media (max-width:768px){html{-webkit-text-size-adjust:100%!important;text-size-adjust:100%!important}.h8d{display:none!important}.h8m{display:inline!important}}</style>
+<link rel="stylesheet" href="../../he/fonts.css"><style id="he8-m">.h8m{display:none!important}@media (max-width:768px){html{-webkit-text-size-adjust:100%!important;text-size-adjust:100%!important}.h8d{display:none!important}.h8m{display:inline!important}}@media (max-width:768px){html body#heb#heb#heb#heb#heb#heb#heb .td-intro h1{font-size:min(74px,19vw)!important;line-height:1.03!important;margin-top:-8px!important}html body#heb#heb#heb#heb#heb#heb#heb .td-intro .td-lead .l9 i,html body#heb#heb#heb#heb#heb#heb#heb .td-intro .td-lead .l9 i span{font-size:min(21px,5.4vw)!important}html body#heb#heb#heb#heb#heb#heb#heb .ct2 .ct-p{margin-top:2px!important}html body#heb#heb#heb#heb#heb#heb#heb .td-intro h1{scale:.9}}</style>
 </head>
 <body id="heb">
 
@@ -345,7 +345,7 @@ addEventListener('scroll',function(){if(!raf)raf=requestAnimationFrame(run);},{p
 if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target);}});},{threshold:.3});s.forEach(function(x){io.observe(x);});}else s.forEach(function(x){x.classList.add('on');});
 [].forEach.call(document.querySelectorAll('.rp'),function(b){b.addEventListener('click',function(){var t=b.closest('[data-on]');t.classList.remove('on');void t.offsetWidth;setTimeout(function(){t.classList.add('on');t.dispatchEvent(new Event('replay'));},60);});});})();
 </script>
-<footer>עיצוב ובנייה <bdi>Yehudit Goldstin</bdi> · 2027</footer>
+<footer>עיצוב ובנייה <bdi>Yehudit Goldstin</bdi><span class="h8d"> · 2027</span></footer>
 <script>
 {const hd=document.getElementById('hd'),mb=hd.querySelector('.mbtn');
 function menu(o){hd.classList.toggle('open',o);mb.setAttribute('aria-expanded',o);}
@@ -1095,4 +1095,19 @@ fit();addEventListener('resize',fit);addEventListener('load',fit);if(document.fo
 }catch(e){}})();
 </script>
 <script id="s36-warm" src="../../he/ready.js" defer></script>
+<script id="he8-m-js">(function(){
+/* contact heading on phones: the floating circle with the arm sits over the first letter (the right end of the heading) */
+var R=(window.__real&&window.__real.rect)||function(e){return e.getBoundingClientRect()},t;
+function run(){
+  var st=document.querySelector('.ct2 .ct-h .ct-stk'),l1=document.querySelector('.ct2 .ct-h .ct-l1');if(!st||!l1)return;
+  if(!matchMedia('(max-width:768px)').matches){st.style.removeProperty('left');st.style.removeProperty('right');return}
+  var an=st.style.animation;st.style.animation='none';
+  st.style.setProperty('right','auto','important');st.style.setProperty('left','0px','important');var x0=R(st).left;
+  st.style.setProperty('left','20px','important');var k=(R(st).left-x0)/20;
+  if(k){var r=R(st),want=R(l1).right-14-r.width/2;st.style.setProperty('left',(20+(want-r.left)/k).toFixed(1)+'px','important')}
+  st.style.animation=an;
+}
+function later(){clearTimeout(t);t=setTimeout(run,250)}
+run();addEventListener('load',later);addEventListener('resize',later);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(later);setTimeout(run,1500);
+})();</script>
 </body></html>
