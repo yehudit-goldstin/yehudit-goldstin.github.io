@@ -2,7 +2,7 @@
 
 <html dir="rtl" lang="he">
 <head>
-<meta charset="utf-8"/><script id="he-phone">/* Hebrew is offered on computers only (as the EN / HE switch): on a phone-width screen this address opens the English page */(function(){try{if(matchMedia("(max-width:768px)").matches)location.replace("index.html"+location.hash)}catch(e){}})();</script>
+<meta charset="utf-8"/><script id="he-phone">/* Hebrew on phones is a private preview for now: a phone-size screen opens the English page, unless this browser was given the preview key (open any Hebrew page once with ?hm=1 at the end of the address; ?hm=0 takes it away) */(function(){try{var k="he-m",m=/[?&]hm=([01])(?:&|$)/.exec(location.search),mine=false;try{if(m){if(m[1]==="1")localStorage.setItem(k,"1");else localStorage.removeItem(k)}mine=localStorage.getItem(k)==="1"}catch(e){mine=!!(m&&m[1]==="1")}var phone=matchMedia("(max-width:768px)").matches||(window.screen&&screen.width>0&&screen.width<=768);if(phone&&!mine)location.replace("index.html"+location.hash)}catch(e){}})();</script>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>הזמנה – Yehudit Goldstin</title>
 <style id="u5-vars">:root{--vw1:1vw;--pm:clamp(22px,9vw,180px)}</style>
@@ -42,7 +42,8 @@ button{font:inherit;color:inherit}
 <link rel="icon" type="image/png" sizes="192x192" href="../../favicon-192.png">
 <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
 <!--s36-pre--><link rel="preload" as="image" href="../../design/img/w/tc-marble.webp" media="(max-width:700px)" fetchpriority="high"><link rel="preload" as="image" href="../../design/img/w/tc-marble.webp" media="(min-width:700.02px)" fetchpriority="high"><!--/s36-pre-->
-<link rel="stylesheet" href="../../he/fonts.css"></head>
+<link rel="stylesheet" href="../../he/fonts.css"><style id="he8-m">.h8m{display:none!important}@media (max-width:768px){html{-webkit-text-size-adjust:100%!important;text-size-adjust:100%!important}.h8d{display:none!important}.h8m{display:inline!important}}</style>
+</head>
 <body id="heb">
 
 <style>
