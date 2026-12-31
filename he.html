@@ -2466,11 +2466,12 @@ html body#heb#heb#heb#heb#heb#heb#heb#heb#heb#heb#heb #graphic .gd-m{font-size:5
 html body#heb#heb#heb#heb#heb#heb#heb#heb#heb#heb#heb #projects .project .text .sub,html body#heb#heb#heb#heb#heb#heb#heb#heb#heb#heb#heb #projects .project .text .sub span{font-size:21px!important;letter-spacing:.5px!important;font-weight:320!important}
 /* the Give It line a little lower under its name */
 html body#heb#heb#heb#heb#heb#heb#heb#heb#heb#heb#heb #projects .project:nth-of-type(2) .text .sub{margin-top:4px!important}
-/* categories in the visual-design list a little lighter */
-html body#heb#heb#heb#heb#heb#heb#heb#heb#heb#heb#heb #vs-list .k{font-weight:320!important}
+/* visual-design list exactly as in the gallery */
+html body#heb#heb#heb#heb#heb#heb#heb#heb#heb#heb#heb #vs-list .k{font-weight:400!important;letter-spacing:.2px!important}
 /* contact: airier heading letters, larger sentence */
 html body#heb#heb#heb#heb#heb#heb#heb#heb#heb#heb#heb .ct2 .ct-h,html body#heb#heb#heb#heb#heb#heb#heb#heb#heb#heb#heb .ct2 .ct-h .ct-l1,html body#heb#heb#heb#heb#heb#heb#heb#heb#heb#heb#heb .ct2 .ct-h .ct-w{font-size:36px!important;line-height:40px!important;letter-spacing:2.2px!important}
-html body#heb#heb#heb#heb#heb#heb#heb#heb#heb#heb#heb .ct2 .ct-p,html body#heb#heb#heb#heb#heb#heb#heb#heb#heb#heb#heb .ct2 .ct-p span{font-size:23px!important;line-height:32px!important;letter-spacing:.3px!important}
+html body#heb#heb#heb#heb#heb#heb#heb#heb#heb#heb#heb .ct2 .ct-p,html body#heb#heb#heb#heb#heb#heb#heb#heb#heb#heb#heb .ct2 .ct-p span{font-size:23px!important;line-height:32px!important;letter-spacing:.6px!important}
+html body#heb#heb#heb#heb#heb#heb#heb#heb#heb#heb#heb .ct2 .ct-p{margin-top:5px!important}
 /* menu: the lines end halfway between the longest entry and where they ended */
 html body#heb#heb#heb#heb#heb#heb#heb#heb#heb#heb#heb #mainnav>a{width:218.5px!important;max-width:218.5px!important}
 /* ring arrow points the other way */
@@ -2482,7 +2483,7 @@ html body#heb#heb#heb#heb#heb#heb#heb#heb#heb#heb#heb #about .portrait .fl3.f4{t
 html body#heb#heb#heb#heb#heb#heb#heb#heb#heb#heb#heb #about .portrait .fl3.f5{translate:6px -5px!important}
 html body#heb#heb#heb#heb#heb#heb#heb#heb#heb#heb#heb #about .portrait .fl-hint{translate:9px -18px!important}
 /* contact: the floating circle rests a little on the first letters */
-html body#heb#heb#heb#heb#heb#heb#heb#heb#heb#heb#heb .ct2 .ct-h .ct-stk{margin-top:8px!important;margin-left:-12px!important}
+html body#heb#heb#heb#heb#heb#heb#heb#heb#heb#heb#heb .ct2 .ct-h .ct-stk{margin-top:12px!important;margin-left:-12px!important}
 }
 </style><script id="he11-m-js">
 (function(){try{
@@ -2493,6 +2494,12 @@ function close(){el.classList.remove('show');setTimeout(function(){el.style.disp
 var x=el.querySelector('.dt-x');if(x)x.addEventListener('click',close);
 setTimeout(function(){el.classList.add('show')},1000);setTimeout(function(){if(el.classList.contains('show'))close()},16000);
 }catch(e){}})();
+
+function he11inkx(e){var RR=(window.__real&&window.__real.rangeRect)||function(r){return r.getBoundingClientRect()};var w=document.createTreeWalker(e,NodeFilter.SHOW_TEXT),n;while((n=w.nextNode())){var t=n.nodeValue,i=t.search(/\S/);if(i<0)continue;var pe=n.parentElement;if(!pe)continue;var g=document.createRange();g.setStart(n,i);g.setEnd(n,i+1);var r=RR(g);if(!r.width)continue;var c=getComputedStyle(pe),cv=he11inkx.c||(he11inkx.c=document.createElement('canvas').getContext('2d'));cv.font=c.fontStyle+' '+c.fontWeight+' '+c.fontSize+' '+c.fontFamily;var m=cv.measureText(t.charAt(i));return r.right-(m.width-m.actualBoundingBoxRight)}return null}
+function he11ink(ref,el){if(!ref||!el)return;el.style.translate='0px 0px';var a=he11inkx(ref),b=he11inkx(el);if(a==null||b==null)return;var d=a-b;if(Math.abs(d)<.3||Math.abs(d)>40){el.style.translate='';return}el.style.translate=d.toFixed(2)+'px 0px';var b2=he11inkx(el);if(b2!=null&&Math.abs(a-b2)>Math.abs(d))el.style.translate=(-d).toFixed(2)+'px 0px'}
+function he11inkAll(pairs){function run(){pairs().forEach(function(p){he11ink(p[0],p[1])})}run();addEventListener('load',function(){setTimeout(run,300)});[900,2000,3500].forEach(function(t){setTimeout(run,t)});if(document.fonts&&document.fonts.ready)document.fonts.ready.then(run);var t;addEventListener('resize',function(){clearTimeout(t);t=setTimeout(run,300)})}
+
+(function(){try{if(!matchMedia('(max-width:768px)').matches)return;he11inkAll(function(){return [].map.call(document.querySelectorAll('#vs-list li'),function(l){return [l.querySelector('h3'),l.querySelector('.k')]})})}catch(e){}})();
 </script></body></html>
 
 <style id="d97-home">
