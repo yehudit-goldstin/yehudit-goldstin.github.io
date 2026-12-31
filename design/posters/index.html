@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Media Posts – Yehudit Goldstin</title>
+<title>Media Posts – Yehudit Goldstein</title>
 <style id="u5-vars">:root{--vw1:1vw;--pm:clamp(22px,9vw,180px)}</style>
 <meta name="claude:search" content="A graphic design project page from a designer's portfolio: Social Media Posts, three illustrated social posts for Breslev.com. A short introduction with icon facts, then the three posts one at a time on full-screen colour panels that stack as you scroll (sky blue, yellow, paper grey), each one animated: three masked dogs that sway and blink, a paper head that opens while white flowers rise out of it, and an ink-drawn eye that closes and opens. A closing wall with the three stills taped side by side.">
 <meta name="description" content="Three illustrated social posts for Breslev.com, each built on one clear visual idea, here set in motion.">
@@ -54,7 +54,7 @@ header{position:sticky;top:0;z-index:50;display:flex;justify-content:space-betwe
 @media (max-width:768px){header{border-bottom:0}#nav{width:100vw;border-radius:0;padding:104px 30px 40px;align-content:start}#nav a{font-size:32px;min-height:68px;display:flex;align-items:center}}
 </style>
 <header id="hd">
-  <a class="logo" href="../../index.html">Yehudit Goldstin</a>
+  <a class="logo" href="../../index.html">Yehudit Goldstein</a>
   <a class="bk" href="../index.html#index">Back<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
   <button class="mbtn" type="button" aria-expanded="false" aria-controls="nav"><span class="o">Menu</span><span class="c">Close</span><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
   <nav id="nav" aria-label="Main">
@@ -301,7 +301,7 @@ document.querySelectorAll('.mv').forEach(function(b){b.addEventListener('click',
 document.querySelectorAll('.st video.pv').forEach(function(v){var st=v.closest('.st'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;function sync(){if(st.classList.contains('on')&&!st.classList.contains('paused')&&!still){var p=v.play();if(p&&p.catch)p.catch(function(){});}else v.pause();}new MutationObserver(sync).observe(st,{attributes:true,attributeFilter:['class']});sync();});
 if(!('IntersectionObserver' in window)){rv.forEach(function(el){el.classList.add('in');});document.querySelectorAll('.st').forEach(function(s){s.classList.add('on');});}})();
 </script>
-<footer style="position:relative;z-index:2;background:var(--bg)">Design &amp; build by Yehudit Goldstin 2027</footer>
+<footer style="position:relative;z-index:2;background:var(--bg)"><span class="f-en">Design &amp; build by Yehudit Goldstein 2027</span><span class="f-he" lang="he" dir="rtl">עיצוב ובנייה <bdi lang="en">Yehudit Goldstein</bdi></span></footer>
 <script>
 {const hd=document.getElementById('hd'),mb=hd.querySelector('.mbtn');
 function menu(o){hd.classList.toggle('open',o);mb.setAttribute('aria-expanded',o);}
@@ -854,4 +854,19 @@ html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:
 }
 </style>
 <script id="s36-warm" src="../../ready.js" defer></script>
+<style id="s42-phone-en">/* phones: the closing line as on the Hebrew phone pages - the two Hebrew words, then the name in English, no year */
+@font-face{font-family:'Heebo Foot';font-style:normal;font-weight:100 900;font-display:swap;src:url(../../fonts/heebo-hebrew.woff2) format('woff2');unicode-range:U+20,U+5B0-5EA,U+5F0-5F4}
+html body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) footer .f-he{display:none}
+@media (max-width:768px){
+html body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) footer{direction:rtl!important;font-family:'Heebo Foot','Raleway',system-ui,sans-serif!important;font-size:17px!important;font-weight:500!important;letter-spacing:.02em!important}
+html body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) footer .f-en{display:none!important}
+html body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) footer .f-he{display:inline!important}
+html body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) footer .f-he bdi{font-family:'Raleway','Heebo Foot',sans-serif!important}
+}
+/* phones: the yellow and the white posts start higher on their fields (between a quarter and a third less room above the tape) */
+@media (max-width:700px){
+html body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .st.b{padding-top:50px!important}
+html body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .st.c{padding-top:46px!important}
+}
+</style>
 </body></html>

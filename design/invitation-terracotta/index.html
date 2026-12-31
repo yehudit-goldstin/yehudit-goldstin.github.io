@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Invitation – Yehudit Goldstin</title>
+<title>Invitation – Yehudit Goldstein</title>
 <style id="u5-vars">:root{--vw1:1vw;--pm:clamp(22px,9vw,180px)}</style>
 <meta name="claude:search" content="A graphic design project page from a designer's portfolio: a two-sided wedding invitation in terracotta and white. A short introduction with icon facts, then the card turning slowly between its English terracotta side and its Hebrew white side beside a large ampersand, while leaf shadows move, and the full mockup photo under it.">
 <meta name="description" content="A two-sided invitation in terracotta and white, with an E/S monogram as its signature.">
@@ -58,7 +58,7 @@ header{position:sticky;top:0;z-index:50;display:flex;justify-content:space-betwe
 @media (max-width:768px){header{border-bottom:0}#nav{width:100vw;border-radius:0;padding:104px 30px 40px;align-content:start}#nav a{font-size:32px;min-height:68px;display:flex;align-items:center}}
 </style>
 <header id="hd">
-  <a class="logo" href="../../index.html">Yehudit Goldstin</a>
+  <a class="logo" href="../../index.html">Yehudit Goldstein</a>
   <a class="bk" href="../index.html#index">Back<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
   <button class="mbtn" type="button" aria-expanded="false" aria-controls="nav"><span class="o">Menu</span><span class="c">Close</span><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
   <nav id="nav" aria-label="Main">
@@ -329,7 +329,7 @@ if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es
 [].forEach.call(document.querySelectorAll('.rp'),function(b){b.addEventListener('click',function(){var t=b.closest('[data-on]');t.classList.remove('on');void t.offsetWidth;setTimeout(function(){t.classList.add('on');t.dispatchEvent(new Event('replay'));},60);});});})();
 </script>
 
-<footer>Design &amp; build by Yehudit Goldstin 2027</footer>
+<footer><span class="f-en">Design &amp; build by Yehudit Goldstein 2027</span><span class="f-he" lang="he" dir="rtl">עיצוב ובנייה <bdi lang="en">Yehudit Goldstein</bdi></span></footer>
 <script>
 {const hd=document.getElementById('hd'),mb=hd.querySelector('.mbtn');
 function menu(o){hd.classList.toggle('open',o);mb.setAttribute('aria-expanded',o);}
@@ -833,4 +833,14 @@ html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:
 html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body :is(.td-intro,.ps-intro,.tr-intro) .td-rev{opacity:1!important;transform:none!important;transition:none!important}
 </style>
 <script id="s36-warm" src="../../ready.js" defer></script>
+<style id="s42-phone-en">/* phones: the closing line as on the Hebrew phone pages - the two Hebrew words, then the name in English, no year */
+@font-face{font-family:'Heebo Foot';font-style:normal;font-weight:100 900;font-display:swap;src:url(../../fonts/heebo-hebrew.woff2) format('woff2');unicode-range:U+20,U+5B0-5EA,U+5F0-5F4}
+html body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) footer .f-he{display:none}
+@media (max-width:768px){
+html body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) footer{direction:rtl!important;font-family:'Heebo Foot','Raleway',system-ui,sans-serif!important;font-size:17px!important;font-weight:500!important;letter-spacing:.02em!important}
+html body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) footer .f-en{display:none!important}
+html body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) footer .f-he{display:inline!important}
+html body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) footer .f-he bdi{font-family:'Raleway','Heebo Foot',sans-serif!important}
+}
+</style>
 </body></html>
