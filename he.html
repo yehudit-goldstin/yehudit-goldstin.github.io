@@ -940,7 +940,7 @@ body{overflow-x:clip}
         <a class="case cs cs-aq" href="giveit/he.html"><span class="cs-t">לצפייה בפרויקט</span><svg class="cs-n" viewBox="0 0 30 56" preserveAspectRatio="none" aria-hidden="true"><path d="M0 5.2C6 9.4 10 19 15 19S24 9.4 30 5.2V50.8C24 46.6 20 37 15 37S6 46.6 0 50.8Z"/></svg><span class="cs-c"><svg class="cs-a" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg><svg class="cs-a2 cs-a2-in m-only" viewBox="0 0 46 46" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.57 30.66A10 10 0 0 1 23 13M19.8 9.9L23 13L19.8 16.1"/></svg></span></a>
       </div>
       <div class="gi-stk" id="gistk" aria-hidden="true"><span class="stk gs1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="8.5" width="17" height="4" rx="1"/><path d="M5 12.5v7.5h14v-7.5"/><path d="M12 8.5V20"/><path d="M12 8.5C10.5 5 7 4.5 7 6.6 7 8.5 12 8.5 12 8.5zM12 8.5C13.5 5 17 4.5 17 6.6 17 8.5 12 8.5 12 8.5z"/></svg></span><span class="stk gs2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3.5c.6 4.3 1.9 5.6 6.2 6.2-4.3.6-5.6 1.9-6.2 6.2-.6-4.3-1.9-5.6-6.2-6.2 4.3-.6 5.6-1.9 6.2-6.2z"/><path d="M18.5 15.5c.25 1.6.8 2.15 2.4 2.4-1.6.25-2.15.8-2.4 2.4-.25-1.6-.8-2.15-2.4-2.4 1.6-.25 2.15-.8 2.4-2.4z"/></svg></span></div>
-      <div class="shot aqua pshot" id="gishot"><div class="gphone"><video src="giveit/img/giveit-gift-hq.mp4" poster="giveit/img/giveit-gift-poster-hq.webp" autoplay muted loop playsinline preload="auto" disablepictureinpicture aria-label="Give It: בחירת מתנה למקבל"></video><script>(function(){try{/* round 11 (speed): phones get the lighter copy of the same video */if(matchMedia('(max-width:600px)').matches){var v=document.querySelector('video[src="giveit/img/giveit-gift-hq.mp4"]');if(v){v.poster='giveit/img/giveit-single-poster.webp';v.setAttribute('aria-label','Give It app: finding a gift through the recipient’s social networks');v.src='giveit/img/giveit-single-hq.mp4';v.load();var p=v.play();if(p&&p.catch)p.catch(function(){});}}}catch(e){}})();</script></div></div>
+      <div class="shot aqua pshot" id="gishot"><div class="gphone"><video src="giveit/img/giveit-gift-hq.mp4" poster="giveit/img/giveit-gift-poster-hq.webp" autoplay muted loop playsinline preload="auto" disablepictureinpicture aria-label="Give It: בחירת מתנה למקבל"></video><script>(function(){try{/* round 11 (speed): phones get the lighter copy of the same video */if(matchMedia('(max-width:600px)').matches){var v=document.querySelector('video[src="giveit/img/giveit-gift-hq.mp4"]');if(v){v.poster='giveit/img/giveit-single-poster.webp';v.setAttribute('aria-label','Give It app: finding a gift through the recipient’s social networks');v.src='giveit/img/giveit-single-clean.mp4';v.load();var p=v.play();if(p&&p.catch)p.catch(function(){});}}}catch(e){}})();</script></div></div>
     </article>
   </section>
 
@@ -2450,7 +2450,41 @@ html body#heb#heb#heb#heb footer .en{font-family:var(--he-latin)}
 </style>
 <script id="he-home-js">/* Hebrew home: nothing to do after the page's own scripts for now */
 </script>
-</body></html>
+<style id="he11-m">
+@media (max-width:768px){
+/* menu button larger; the language switch moves left with it */
+html body#heb#heb#heb#heb#heb#heb#heb#heb#heb#heb#heb header .burger{scale:1.25!important;transform-origin:100% 50%!important}
+html body#heb#heb#heb#heb#heb#heb#heb#heb#heb#heb#heb header .lgs{translate:-9px 0!important}
+/* intro line: tighter letters; the Visual design line takes the same size and spacing, inside the margins */
+html body#heb#heb#heb#heb#heb#heb#heb#heb#heb#heb#heb .hero .lead .ld1,html body#heb#heb#heb#heb#heb#heb#heb#heb#heb#heb#heb .hero .lead .ld2{letter-spacing:.5px!important}
+html body#heb#heb#heb#heb#heb#heb#heb#heb#heb#heb#heb #graphic .gd-m{font-size:5.13vw!important;letter-spacing:.5px!important}
+/* project lines: a little larger and airier, both the same */
+html body#heb#heb#heb#heb#heb#heb#heb#heb#heb#heb#heb #projects .project .text .sub,html body#heb#heb#heb#heb#heb#heb#heb#heb#heb#heb#heb #projects .project .text .sub span{font-size:21px!important;letter-spacing:.5px!important}
+/* contact: airier heading letters, larger sentence */
+html body#heb#heb#heb#heb#heb#heb#heb#heb#heb#heb#heb .ct2 .ct-h,html body#heb#heb#heb#heb#heb#heb#heb#heb#heb#heb#heb .ct2 .ct-h .ct-l1,html body#heb#heb#heb#heb#heb#heb#heb#heb#heb#heb#heb .ct2 .ct-h .ct-w{letter-spacing:.2px!important}
+html body#heb#heb#heb#heb#heb#heb#heb#heb#heb#heb#heb .ct2 .ct-p,html body#heb#heb#heb#heb#heb#heb#heb#heb#heb#heb#heb .ct2 .ct-p span{font-size:23px!important;line-height:32px!important;letter-spacing:.3px!important}
+/* ring arrow points the other way */
+html body#heb#heb#heb#heb#heb#heb#heb#heb#heb#heb#heb #graphic .vs-ring .c svg{scale:1 1!important}
+/* flowers taller, the two small ones most; the hand button up and to the right */
+html body#heb#heb#heb#heb#heb#heb#heb#heb#heb#heb#heb #about .portrait .fl3.f1{translate:0 0!important}
+html body#heb#heb#heb#heb#heb#heb#heb#heb#heb#heb#heb #about .portrait .fl3.f2,html body#heb#heb#heb#heb#heb#heb#heb#heb#heb#heb#heb #about .portrait .fl3.f3{translate:0 16px!important}
+html body#heb#heb#heb#heb#heb#heb#heb#heb#heb#heb#heb #about .portrait .fl3.f4{translate:12px 1px!important}
+html body#heb#heb#heb#heb#heb#heb#heb#heb#heb#heb#heb #about .portrait .fl3.f5{translate:6px -5px!important}
+html body#heb#heb#heb#heb#heb#heb#heb#heb#heb#heb#heb #about .portrait .fl-hint{translate:9px -18px!important}
+/* contact: the floating circle rests a little on the first letters */
+html body#heb#heb#heb#heb#heb#heb#heb#heb#heb#heb#heb .ct2 .ct-h .ct-stk{margin-top:27px!important;margin-left:-12px!important}
+}
+</style><script id="he11-m-js">
+(function(){try{
+var el=document.getElementById('desk-tip'),css=document.getElementById('desk-tip-css');if(!el||!css)return;
+var mine=false;try{mine=localStorage.getItem('he-m')==='1'}catch(e){}
+if(!mine||!matchMedia('(min-width:769px) and (max-width:1366px) and (pointer:coarse)').matches)return;
+var s=document.createElement('style');s.textContent=css.textContent.replace('@media (max-width:768px)','@media (min-width:769px)')+'#desk-tip .dt-l{display:block}#desk-tip{display:block!important;left:50%!important;right:auto!important;width:420px!important;margin-left:-210px!important;min-height:0!important;bottom:24px!important}';document.head.appendChild(s);
+function close(){el.classList.remove('show');setTimeout(function(){el.style.display='none'},600)}
+var x=el.querySelector('.dt-x');if(x)x.addEventListener('click',close);
+setTimeout(function(){el.classList.add('show')},1000);setTimeout(function(){if(el.classList.contains('show'))close()},16000);
+}catch(e){}})();
+</script></body></html>
 
 <style id="d97-home">
 /* regular desktop (1001-1399px): Give It's title, subtitle and button, and the About heading and text, a little further right, all on one left line */
@@ -2585,11 +2619,11 @@ addEventListener('resize',later);setTimeout(run,1600);setTimeout(run,3200);
 var tip=document.getElementById('desk-tip');if(!tip)return;var busy=0;
 function tidy(){if(busy||!matchMedia('(max-width:768px)').matches)return;busy=1;
   [].forEach.call(tip.querySelectorAll('.dt-l'),function(l){if(getComputedStyle(l).letterSpacing!=='0.2px')l.style.setProperty('letter-spacing','0.2px','important');
-    if(l.style.getPropertyValue('line-height')!=='1.22')l.style.setProperty('line-height','1.22','important')});
+    if(l.style.getPropertyValue('line-height')!=='1.5')l.style.setProperty('line-height','1.5','important')});
   var b=tip.querySelector('.dt-b'),tt=tip.querySelector('.dt-t');
   if(b&&tt){var w=function(e){var r=document.createRange();r.selectNodeContents(e);return r.getBoundingClientRect().width},hw=w(tt),mx=0;
     [].forEach.call(tip.querySelectorAll('.dt-l'),function(l){mx=Math.max(mx,w(l))});
-    if(hw>0&&mx>0&&Math.abs(hw-mx)>3){var fs=Math.min(parseFloat(getComputedStyle(b).fontSize)*hw/mx,parseFloat(getComputedStyle(tt).fontSize)*.82);b.style.setProperty('font-size',fs.toFixed(2)+'px','important')}}
+    if(hw>0&&mx>0&&Math.abs(hw-mx)>3){var fs=21;b.style.setProperty('font-size',fs.toFixed(2)+'px','important')}}
   setTimeout(function(){busy=0},0);}
 tidy();addEventListener('load',function(){tidy();setTimeout(tidy,60)});addEventListener('resize',function(){setTimeout(tidy,60)});
 [200,950,1100,1600,2600].forEach(function(t){setTimeout(tidy,t)});

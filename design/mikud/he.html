@@ -1062,4 +1062,42 @@ var m=parseFloat(getComputedStyle(e).marginTop)||0;if(m>0){e.style.setProperty('
 fit();addEventListener('resize',function(){clearTimeout(t);t=setTimeout(fit,120);});addEventListener('load',fit);
 }catch(e){}})();
 </script>
-</body></html>
+<style id="he11-m">
+@keyframes he11ctf{0%,100%{translate:0 0}50%{translate:0 -7px}}
+@media (max-width:768px){
+/* "Let's work together" exactly as on the home page: large heading, tight letters, pink circle resting on the first letters */
+html body#heb#heb#heb#heb#heb#heb#heb#heb#heb#heb#heb .ct2 .ct-h{position:relative!important}
+html body#heb#heb#heb#heb#heb#heb#heb#heb#heb#heb#heb .ct2 .ct-h,html body#heb#heb#heb#heb#heb#heb#heb#heb#heb#heb#heb .ct2 .ct-h .ct-l1,html body#heb#heb#heb#heb#heb#heb#heb#heb#heb#heb#heb .ct2 .ct-h .ct-w{font-size:44px!important;line-height:49.28px!important;letter-spacing:.2px!important}
+html body#heb#heb#heb#heb#heb#heb#heb#heb#heb#heb#heb .ct2 .ct-p,html body#heb#heb#heb#heb#heb#heb#heb#heb#heb#heb#heb .ct2 .ct-p span{font-size:23px!important;line-height:32px!important;letter-spacing:.3px!important;color:#3c4a7d!important}
+html body#heb#heb#heb#heb#heb#heb#heb#heb#heb#heb#heb .ct2 .ct-h .ct-stk{display:none!important}
+html body#heb#heb#heb#heb#heb#heb#heb#heb#heb#heb#heb .ct2 .ct-h .ct-stk11{position:absolute!important;top:-32px;left:0;width:52px;height:52px;border-radius:50%;background:#fde6ea;box-shadow:0 0 0 3px #fcfaf5,0 12px 24px -10px rgba(26,42,94,.35);display:grid;place-items:center;color:#1a2a5e;rotate:8deg;animation:he11ctf 4.2s ease-in-out infinite;z-index:2;pointer-events:none;letter-spacing:0;line-height:0}
+html body#heb#heb#heb#heb#heb#heb#heb#heb#heb#heb#heb .ct2 .ct-h .ct-stk11 svg{width:28px!important;height:28px!important;stroke:#1a2a5e;stroke-width:1.6;fill:none;display:block}
+}
+</style><script id="he11-m-js">
+(function(){try{
+/* contact heading: the pink circle is placed over the first letters, as on the home page */
+var R=(window.__real&&window.__real.rect)||function(e){return e.getBoundingClientRect()},RR=(window.__real&&window.__real.rangeRect)||function(r){return r.getBoundingClientRect()},t,st;
+function run(){
+  var h=document.querySelector('.ct2 .ct-h'),l1=h&&h.querySelector('.ct-l1'),o=h&&h.querySelector('.ct-stk');if(!h||!l1||!o)return;
+  if(!matchMedia('(max-width:768px)').matches){if(st)st.style.display='none';return}
+  if(!st){st=document.createElement('span');st.className='ct-stk11';st.setAttribute('aria-hidden','true');st.innerHTML=o.innerHTML;h.appendChild(st)}
+  st.style.display='';var an=st.style.animation;st.style.animation='none';
+  st.style.left='0px';var x0=R(st).left;st.style.left='20px';var k=(R(st).left-x0)/20;
+  var rg=document.createRange();rg.selectNodeContents(l1);var tr=RR(rg);
+  if(k){var r=R(st),want=tr.right-26-r.width/2;st.style.left=(20+(want-r.left)/k).toFixed(1)+'px'}
+  st.style.animation=an;
+}
+function later(){clearTimeout(t);t=setTimeout(run,250)}
+run();addEventListener('load',later);addEventListener('resize',later);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(later);setTimeout(run,1500);setTimeout(run,3200);
+}catch(e){}})();
+
+(function(){try{
+var el=document.getElementById('desk-tip'),css=document.getElementById('desk-tip-css');if(!el||!css)return;
+var mine=false;try{mine=localStorage.getItem('he-m')==='1'}catch(e){}
+if(!mine||!matchMedia('(min-width:769px) and (max-width:1366px) and (pointer:coarse)').matches)return;
+var s=document.createElement('style');s.textContent=css.textContent.replace('@media (max-width:768px)','@media (min-width:769px)')+'#desk-tip .dt-l{display:block}#desk-tip{display:block!important;left:50%!important;right:auto!important;width:420px!important;margin-left:-210px!important;min-height:0!important;bottom:24px!important}';document.head.appendChild(s);
+function close(){el.classList.remove('show');setTimeout(function(){el.style.display='none'},600)}
+var x=el.querySelector('.dt-x');if(x)x.addEventListener('click',close);
+setTimeout(function(){el.classList.add('show')},1000);setTimeout(function(){if(el.classList.contains('show'))close()},16000);
+}catch(e){}})();
+</script></body></html>
