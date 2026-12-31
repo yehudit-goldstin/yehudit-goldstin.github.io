@@ -54,8 +54,8 @@ if(sl&&sl.get)Object.defineProperty(EP,'scrollLeft',{configurable:true,get:funct
 ['scrollTo','scrollBy','scroll'].forEach(function(k){var f=EP[k];if(!f)return;EP[k]=function(a,b){if(!rtl(this))return f.apply(this,arguments);if(a&&typeof a==='object'){var o={};for(var i in a)o[i]=a[i];if(o.left!=null)o.left=-o.left;return f.call(this,o);}return f.call(this,-a,b);};});
 [[window.MouseEvent,['clientX','pageX','x']],[window.Touch,['clientX','pageX']]].forEach(function(c){if(!c[0])return;c[1].forEach(function(k){var d=Object.getOwnPropertyDescriptor(c[0].prototype,k);if(d&&d.get)Object.defineProperty(c[0].prototype,k,{configurable:true,get:function(){return VW()-d.get.call(this);}});});});
 }catch(e){window.__mirErr=e;}})();
-</script><style id="m9-base">.p9{display:none!important}@media (max-width:700px){.p9{display:inline!important}.d9{display:none!important}}</style><style id="d10-base">.w10s,.ds10{display:none}</style><style id="d14-base">.w14{display:none!important}</style><style id="s15-base">.q15{display:none!important}</style><script id="d10-zoom">/* very wide screens: the page was drawn larger (zoom on main) - now it keeps its size, see ng-js; the page's own scripts go on measuring it at its regular size */
-(function(){try{var M=window.matchMedia.bind(window),q=[['(min-width:2000px)',1.2],['(min-width:1850px)',1.15],['(min-width:1729px)',1.1]].map(function(a){return[M(a[0]),a[1]];}),W=function(){/* the page is no longer drawn larger on very wide screens: its texts keep their size and the sides get the room */return 1;};
+</script><style id="m9-base">.p9{display:none!important}@media (max-width:700px){.p9{display:inline!important}.d9{display:none!important}}</style><style id="d10-base">.w10s,.ds10{display:none}</style><style id="d14-base">.w14{display:none!important}</style><style id="s15-base">.q15{display:none!important}</style><script id="d10-zoom">/* very wide screens: the page is drawn larger (zoom on main); the page's own scripts go on measuring it at its regular size */
+(function(){try{var M=window.matchMedia.bind(window),q=[['(min-width:2000px)',1.2],['(min-width:1850px)',1.15],['(min-width:1729px)',1.1]].map(function(a){return[M(a[0]),a[1]];}),W=function(){for(var i=0;i<3;i++)if(q[i][0].matches)return q[i][1];return 1;};
 function wrap(P,el){var o=P.getBoundingClientRect;P.getBoundingClientRect=function(){var r=o.call(this),z=W();if(z===1)return r;var e=el(this);if(!e||!e.closest||!e.closest('main'))return r;return new DOMRect(r.x/z,r.y/z,r.width/z,r.height/z);};}
 function wrapAll(P,el){var o=P.getClientRects;P.getClientRects=function(){var L=o.call(this),z=W();if(z===1)return L;var e=el(this);if(!e||!e.closest||!e.closest('main'))return L;var A=[].map.call(L,function(r){return new DOMRect(r.x/z,r.y/z,r.width/z,r.height/z);});A.item=function(i){return A[i]||null;};return A;};}
 wrapAll(Element.prototype,function(e){return e;});wrapAll(Range.prototype,function(r){var c=r.commonAncestorContainer;return c.nodeType===1?c:c.parentElement;});wrap(Element.prototype,function(e){return e;});wrap(Range.prototype,function(r){var c=r.commonAncestorContainer;return c.nodeType===1?c:c.parentElement;});
@@ -1240,7 +1240,7 @@ html body .wrap,html body main{padding-right:calc(calc(6*var(--vw1)) + 16px)!imp
 
   <section class="idea rv" aria-label="תובנה מרכזית">
     <div class="wrap">
-      <div class="grid"><div class="lab">Overview</div><div>
+      <div class="grid"><div class="lab">סקירה</div><div>
       <h2 class="fit1" data-alts="מערכת אחת לכל פעולות האירוע.">מערכת אחת לכל פעולות האירוע.</h2>
       <div class="w14">הפכתי פעולות אנושיות מורכבות לחוויה פשוטה<br>וקלילה, עם פתרון ברור לכל אחת מהן,<br>וכולן חיות יחד במערכת אחת מוגדרת היטב,<br>פשוטה ונעימה לשימוש.</div><p data-ln="4" data-fit="&lt;span class=&quot;text-mobile&quot;&gt;משימות מורכבות הופכות לפשוטות וקלילות, והכול בפלטפורמה אחת, ברורה וזורמת.&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&quot;text-desktop&quot;&gt;הפכתי פעולות אנושיות מורכבות לחוויה פשוטה וקלילה, עם פתרון ברור וחווייתי לכל אחת מהן. כולן במערכת אחת, מוגדרת היטב, חדשנית ונעימה לשימוש.&lt;/span&gt;"><span class="text-mobile">משימות מורכבות הופכות לפשוטות וקלילות, והכול בפלטפורמה אחת, ברורה וזורמת.</span></span></span><span class="text-desktop">הפכתי פעולות אנושיות מורכבות לחוויה פשוטה וקלילה, עם פתרון ברור וחווייתי לכל אחת מהן. כולן במערכת אחת, מוגדרת היטב, חדשנית ונעימה לשימוש.</span></p>
       <a class="readon" href="#story"><span><span class="he3-d">מזמינה אתכם להתרשם מהמערכת</span><span class="he3-m">מזמינה אתכם להתרשם</span></span><span class="ro-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M6 13l6 6 6-6"/></svg></span></a>
@@ -1254,7 +1254,7 @@ html body .wrap,html body main{padding-right:calc(calc(6*var(--vw1)) + 16px)!imp
       <div class="sc aq rv"><svg class="sci" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M15.1 14c.2-1 .7-1.7 1.4-2.5A5.9 5.9 0 0 0 18 7.6 6 6 0 0 0 6 7.6c0 1.5.5 2.8 1.5 3.9.7.8 1.2 1.5 1.4 2.5"/></svg><b>הפתרון</b><p data-ln="2" data-fit="&lt;span class=&quot;text-mobile&quot;&gt;פעולות אוטומטיות שחוסכות זמן ומאמץ.&lt;/span&gt;&lt;span class=&quot;text-desktop&quot;&gt;חדשנות טכנולוגית שמחליפה פעולות ידניות וחוסכת זמן.&lt;/span&gt;"><span class="text-mobile">פעולות אוטומטיות שחוסכות זמן ומאמץ.</span><span class="text-desktop">חדשנות טכנולוגית שמחליפה פעולות ידניות וחוסכת זמן.</span></p><div class="w14">תהליך מהיר ומבוסס טכנולוגיה.<br>שלב אחר שלב, ובאוטומציה.</div></div>
       <div class="sc yl rv"><svg class="sci" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 7 13.5 15.5 8.5 10.5 2 17"/><path d="M16 7h6v6"/></svg><b>הערך</b><p data-ln="2" data-fit="משימות רבות במערכת אחת, שמאגדת את כולן יחד.">משימות רבות במערכת אחת, שמאגדת את כולן יחד.</p><div class="w14">כל משימות האירוע במקום אחד,<br>בסנכרון עם כל ספק.</div></div>
     </div>    <section class="sec ctx">
-      <div class="lab rv">Context</div>
+      <div class="lab rv">הקשר</div>
       <div>
         <h2 class="rv one" data-alts="מערכת אחת, שירותים רבים." data-alts-m="שירותים רבים במקום אחד."><span class="text-desktop">מערכת אחת, שירותים רבים.</span><span class="text-mobile">שירותים רבים במקום אחד.</span></h2>
         <p class="w10h body rv"><span data-ln="3" data-fit="&lt;span class=&quot;text-desktop&quot;&gt;תכנון אירוע הוא להטוט בין הזמנות, אישורי הגעה, תפריטים, &lt;br class=&quot;cbr&quot;&gt;הושבה, הסעות ומתנות, בין טלפונים לטבלאות. &lt;br class=&quot;cbr&quot;&gt;Eventy מרכזת הכול במערכת אחת, ברורה וזורמת.&lt;/span&gt;&lt;span class=&quot;text-mobile&quot;&gt;מערכת אחת עם שירותים רבים ומסונכרנים, &lt;br&gt;בזרימה קלילה וחלקה.&lt;/span&gt;"><span class="text-desktop">תכנון אירוע הוא להטוט בין הזמנות, אישורי הגעה, תפריטים, <br class="cbr">הושבה, הסעות ומתנות, בין טלפונים לטבלאות. <br class="cbr">Eventy מרכזת הכול במערכת אחת, ברורה וזורמת.</span><span class="text-mobile">מערכת אחת עם שירותים רבים ומסונכרנים, <br>בזרימה קלילה וחלקה.</span></span><strong class="uniq" data-alts="מערכת נדירה שמאחדת את כל השירותים במקום אחד.">מערכת נדירה שמאחדת את כל השירותים במקום אחד.</strong></p><div class="w10s">תכנון אירוע הוא להטוט בין הזמנות,<br>תפריטים, הושבה, הסעות ומתנות.<br>Eventy מרכזת הכול במערכת אחת זורמת.<strong class="w10u">מערכת נדירה לכל שירות.</strong></div>
@@ -1264,7 +1264,7 @@ html body .wrap,html body main{padding-right:calc(calc(6*var(--vw1)) + 16px)!imp
 
 
     <section class="sec">
-      <div class="lab rv">Personas</div>
+      <div class="lab rv">פרסונות</div>
       <div>
         <h2 class="rv">למי עיצבתי.</h2>
         <p class="w10h body rv p1" data-alts="שלוש פרסונות מבוססות מחקר. שני מארחים שונים והספק שלהם.">שלוש פרסונות מבוססות מחקר. שני מארחים שונים והספק שלהם.</p><p class="w10s">שלוש פרסונות. שני מארחים והספק שלהם.</p>
@@ -1273,7 +1273,7 @@ html body .wrap,html body main{padding-right:calc(calc(6*var(--vw1)) + 16px)!imp
     </section>
 
     <section class="sec">
-      <div class="lab rv">Research</div>
+      <div class="lab rv">מחקר</div>
       <div>
         <h2 class="rv nw" data-alts="מה השוק עושה, ומה הוא מפספס.">מה השוק עושה, ומה הוא מפספס.</h2>
         <p class="w10h body rv p-rs" data-ln="1" data-fit="ניתחתי שלוש פלטפורמות אירועים מובילות, כדי להבין מה לשמר ומה לתקן.">ניתחתי שלוש פלטפורמות אירועים מובילות, כדי להבין מה לשמר ומה לתקן.</p><p class="w10s">שלוש פלטפורמות אירועים. מה לשמר ומה לתקן.</p>
@@ -1299,7 +1299,7 @@ html body .wrap,html body main{padding-right:calc(calc(6*var(--vw1)) + 16px)!imp
 
 
     <section class="sec">
-      <div class="lab rv">Differentiation</div>
+      <div class="lab rv">בידול</div>
       <div>
         <h2 class="rv"><span class="text-desktop">מה מייחד את Eventy?</span><span class="text-mobile">במה Eventy שונה?</span></h2>
         <div class="summary diffc">
@@ -1311,7 +1311,7 @@ html body .wrap,html body main{padding-right:calc(calc(6*var(--vw1)) + 16px)!imp
     </section>
 
     <section class="sec">
-      <div class="lab rv" id="flow">User flow</div>
+      <div class="lab rv" id="flow">תהליך המשתמש</div>
       <div>
         <h2 class="rv"><span class="text-desktop">שני מסלולים, מערכת אחת ברורה.</span><span class="text-mobile">שני מסלולים, מערכת אחת.</span></h2>
         <div class="uf rv" role="img" aria-label="User flow: from the system site, an existing event dashboard path (event details, guest list, menu planning, seating order, transportation, gifts and wishes) and a new event path (service selection, occasion, invitation details, event details, participants, payment), with choose later and enter later options along the way"><h3 class="uf-h-m mo">דשבורד של אירוע קיים</h3><span class="uf-dm uf-root">אתר המערכת</span><i class="uf-ar mo"></i><svg class="uf-split" viewBox="0 0 640 46" aria-hidden="true"><path d="M320 0V12Q320 21 311 21H166Q157 21 157 30V43M320 12Q320 21 329 21H474Q483 21 483 30V43"/><path d="M151 37l6 6 6-6M477 37l6 6 6-6"/></svg><div class="uf-cols"><div class="uf-col pk"><h3>דשבורד של אירוע קיים</h3><span class="uf-dm">האירוע שלי</span><i class="uf-ar mo"></i><ul class="uf-list"><li><span class="uf-pl">פרטי האירוע</span><svg class="uf-cn l" viewBox="0 0 18 54" aria-hidden="true"><path class="dk" d="M18 54H12Q6 54 6 48V6Q6 0 12 0H15M11-4l4 4-4 4"/><path class="mo" d="M18 54H12Q6 54 6 48V6Q6 0 12 0H17.4M13.4-4l4 4-4 4"/></svg><svg class="uf-cn r" viewBox="0 0 18 54" aria-hidden="true"><path class="dk" d="M0 0H6Q12 0 12 6V48Q12 54 6 54H3M7 50l-4 4 4 4"/><path class="mo" d="M0 0H6Q12 0 12 6V48Q12 54 6 54H.6M4.6 50l-4 4 4 4"/></svg></li><li><span class="uf-pl">רשימת אורחים</span><svg class="uf-cn l" viewBox="0 0 18 54" aria-hidden="true"><path class="dk" d="M18 54H12Q6 54 6 48V6Q6 0 12 0H15M11-4l4 4-4 4"/><path class="mo" d="M18 54H12Q6 54 6 48V6Q6 0 12 0H17.4M13.4-4l4 4-4 4"/></svg><svg class="uf-cn r" viewBox="0 0 18 54" aria-hidden="true"><path class="dk" d="M0 0H6Q12 0 12 6V48Q12 54 6 54H3M7 50l-4 4 4 4"/><path class="mo" d="M0 0H6Q12 0 12 6V48Q12 54 6 54H.6M4.6 50l-4 4 4 4"/></svg></li><li><span class="uf-pl">תכנון תפריט</span><svg class="uf-cn l" viewBox="0 0 18 54" aria-hidden="true"><path class="dk" d="M18 54H12Q6 54 6 48V6Q6 0 12 0H15M11-4l4 4-4 4"/><path class="mo" d="M18 54H12Q6 54 6 48V6Q6 0 12 0H17.4M13.4-4l4 4-4 4"/></svg><svg class="uf-cn r" viewBox="0 0 18 54" aria-hidden="true"><path class="dk" d="M0 0H6Q12 0 12 6V48Q12 54 6 54H3M7 50l-4 4 4 4"/><path class="mo" d="M0 0H6Q12 0 12 6V48Q12 54 6 54H.6M4.6 50l-4 4 4 4"/></svg></li><li><span class="uf-pl">סדר הושבה</span><svg class="uf-cn l" viewBox="0 0 18 54" aria-hidden="true"><path class="dk" d="M18 54H12Q6 54 6 48V6Q6 0 12 0H15M11-4l4 4-4 4"/><path class="mo" d="M18 54H12Q6 54 6 48V6Q6 0 12 0H17.4M13.4-4l4 4-4 4"/></svg><svg class="uf-cn r" viewBox="0 0 18 54" aria-hidden="true"><path class="dk" d="M0 0H6Q12 0 12 6V48Q12 54 6 54H3M7 50l-4 4 4 4"/><path class="mo" d="M0 0H6Q12 0 12 6V48Q12 54 6 54H.6M4.6 50l-4 4 4 4"/></svg></li><li><span class="uf-pl">הסעות</span><svg class="uf-cn l" viewBox="0 0 18 54" aria-hidden="true"><path class="dk" d="M18 54H12Q6 54 6 48V6Q6 0 12 0H15M11-4l4 4-4 4"/><path class="mo" d="M18 54H12Q6 54 6 48V6Q6 0 12 0H17.4M13.4-4l4 4-4 4"/></svg><svg class="uf-cn r" viewBox="0 0 18 54" aria-hidden="true"><path class="dk" d="M0 0H6Q12 0 12 6V48Q12 54 6 54H3M7 50l-4 4 4 4"/><path class="mo" d="M0 0H6Q12 0 12 6V48Q12 54 6 54H.6M4.6 50l-4 4 4 4"/></svg></li><li><span class="uf-pl">מתנות וברכות</span></li></ul></div><div class="uf-col aq"><h3>יצירת אירוע חדש</h3><span class="uf-pl">בחירת שירותים</span><i class="uf-ar"></i><span class="uf-dm">סוג האירוע</span><svg class="uf-fork" viewBox="0 0 240 32" aria-hidden="true"><path d="M120 0V6Q120 13 113 13H45Q38 13 38 20V29M120 6Q120 13 127 13H195Q202 13 202 20V29"/><path d="M33 24l5 5 5-5M197 24l5 5 5-5"/></svg><div class="uf-pair"><span class="uf-pl">בחירת הזמנה</span><span class="uf-pl ghost">לבחור אחר כך</span></div><i class="uf-ar"></i><span class="uf-dm">פרטי ההזמנה</span><svg class="uf-fork" viewBox="0 0 240 32" aria-hidden="true"><path d="M120 0V6Q120 13 113 13H45Q38 13 38 20V29M120 6Q120 13 127 13H195Q202 13 202 20V29"/><path d="M33 24l5 5 5-5M197 24l5 5 5-5"/></svg><div class="uf-pair"><span class="uf-pl">הזנת פרטים</span><span class="uf-pl ghost">להזין אחר כך</span></div><i class="uf-ar"></i><span class="uf-dm">פרטי האירוע</span><svg class="uf-fork" viewBox="0 0 240 32" aria-hidden="true"><path d="M120 0V6Q120 13 113 13H45Q38 13 38 20V29M120 6Q120 13 127 13H195Q202 13 202 20V29"/><path d="M33 24l5 5 5-5M197 24l5 5 5-5"/></svg><div class="uf-pair"><span class="uf-pl">הזנת פרטים</span><span class="uf-pl ghost">להזין אחר כך</span></div><i class="uf-ar"></i><span class="uf-pl">משתתפים</span><i class="uf-ar"></i><span class="uf-dm">תשלום</span><svg class="uf-fork" viewBox="0 0 240 32" aria-hidden="true"><path d="M120 0V6Q120 13 113 13H45Q38 13 38 20V29M120 6Q120 13 127 13H195Q202 13 202 20V29"/><path d="M33 24l5 5 5-5M197 24l5 5 5-5"/></svg><div class="uf-pair"><span class="uf-pl" style="background:var(--pink)">האירוע שלי</span><span class="uf-pl" style="background:#FFE8AD;color:#121A3E">סיום</span></div></div></div></div>
@@ -1319,7 +1319,7 @@ html body .wrap,html body main{padding-right:calc(calc(6*var(--vw1)) + 16px)!imp
     </section>
 
     <section class="sec sec-ds">
-      <div class="lab rv" id="ds">Design system</div>
+      <div class="lab rv" id="ds">מערכת העיצוב</div>
       <div>
         <h2 class="rv nw" data-alts="מערכת שנבנתה לעקביות.">מערכת שנבנתה לעקביות.</h2>
         <p class="w10h body rv ds-lede p1" data-alts="כפתורים אחידים, סולם טיפוגרפי, פלטה הרמונית ואייקונים ייחודיים לאורך כל המערכת.">כפתורים אחידים, סולם טיפוגרפי, פלטה הרמונית ואייקונים ייחודיים לאורך כל המערכת.</p><p class="w10s">כפתורים, טיפוגרפיה, צבעים ואייקונים ייחודיים.</p>
@@ -1332,7 +1332,7 @@ html body .wrap,html body main{padding-right:calc(calc(6*var(--vw1)) + 16px)!imp
     </section>
 
     <section class="sec">
-      <div class="lab rv">Final UI</div>
+      <div class="lab rv">ממשק סופי</div>
       <div>
         <h2 class="rv dk" data-ln="1" data-fit="המסכים הסופיים, תהליך אחר תהליך.">המסכים הסופיים, תהליך אחר תהליך.</h2><h2 class="rv mo">המהלכים במסכים הסופיים.</h2>
         <div class="decs">
@@ -1350,7 +1350,7 @@ html body .wrap,html body main{padding-right:calc(calc(6*var(--vw1)) + 16px)!imp
     </section>
 
     <section class="sec">
-      <div class="lab rv">Principles</div>
+      <div class="lab rv">עקרונות</div>
       <div>
         <h2 class="rv"><span class="text-desktop">מה הנחה כל מסך.</span><span class="text-mobile">מה הנחה את העיצוב.</span></h2>
         <ul class="checks rv">
@@ -3298,7 +3298,7 @@ go();M.addEventListener('change',go);}catch(e){}})();</script>
 <style id="d10-desk">
 /* desktop round: very wide screens (from 1729px), 13-inch screens (1001-1399px); phones and the 16-inch screen keep their own rules */
 @media (min-width:1729px){
-html:root:root:root:root:root:root:root:root:root:root:root body main{zoom:var(--dz)!important;--dz:1;--c10:#414b72}
+html:root:root:root:root:root:root:root:root:root:root:root body main{zoom:var(--dz)!important;--dz:1.1;--c10:#414b72}
 html:root:root:root:root:root:root:root:root:root:root:root body main .wrap{padding-right:calc((100% - 1113px)/2)!important;padding-left:calc((100% - 1113px)/2)!important}
 html:root:root:root:root:root:root:root:root:root:root:root body .marquee{width:calc(100vw/var(--dz))!important;margin-right:calc(50% - 50vw/var(--dz))!important}
 html:root:root:root:root:root:root:root:root:root:root:root body .w10s{display:block!important;margin:-6px 0 30px!important;font-size:25px!important;line-height:1.55!important;letter-spacing:.035em!important;font-weight:400!important;color:var(--c10)!important}
@@ -3306,10 +3306,10 @@ html:root:root:root:root:root:root:root:root:root:root:root body .w10h{display:n
 html:root:root:root:root:root:root:root:root:root:root:root body h2.rv{margin-bottom:20px!important}
 }
 @media (min-width:1850px){
-html:root:root:root:root:root:root:root:root:root:root:root body main{--dz:1}
+html:root:root:root:root:root:root:root:root:root:root:root body main{--dz:1.15}
 }
 @media (min-width:2000px){
-html:root:root:root:root:root:root:root:root:root:root:root body main{--dz:1}
+html:root:root:root:root:root:root:root:root:root:root:root body main{--dz:1.2}
 }
 @media (min-width:1729px){
 html:root:root:root:root:root:root:root:root:root:root:root body .hero .lede2{max-width:716px!important;text-wrap:pretty!important}
@@ -3903,6 +3903,68 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(sch);
 }catch(e){window.__he3e=e;}})();
 </script>
 <script id="s36-warm" src="../he/ready.js" defer></script>
+
+
+<style id="he10">
+/* ===== he10: Hebrew case studies, round 10 (computers) ===== */
+@media (min-width:1001px){
+/* the section labels are in Hebrew now: the letters stand closer than the Latin ones did */
+html body#heb#heb#heb#heb#heb#heb#heb#heb#heb .grid .lab,html body#heb#heb#heb#heb#heb#heb#heb#heb#heb #story .lab{letter-spacing:.02em!important}
+/* the lines under the big section headings: about 18px (three quarters of the size they had), in a light weight; the script below brings them a fifth closer to the heading */
+html body#heb#heb#heb#heb#heb#heb#heb#heb#heb #story .sec .s31b{zoom:.75;font-weight:300!important}
+html body#heb#heb#heb#heb#heb#heb#heb#heb#heb section.idea .grid .s31o{zoom:.79;font-weight:300!important}
+html body#heb#heb#heb#heb#heb#heb#heb#heb#heb #story .sec.ctx>div>p.w10h.body{zoom:.78;font-weight:300!important}
+}
+@media (min-width:1001px){
+/* "what sets Eventy apart": the three cards stand as far under the heading as they did before */
+html body#heb#heb#heb#heb#heb#heb#heb#heb#heb .summary.diffc{margin-top:88px!important}
+/* the three personas: the quotes in regular weight, and shorter cards */
+html body#heb#heb#heb#heb#heb#heb#heb#heb#heb .pcs .pc .pq7,html body#heb#heb#heb#heb#heb#heb#heb#heb#heb .pcs .pc .pq7 *{font-weight:400!important}
+html body#heb#heb#heb#heb#heb#heb#heb#heb#heb .pcs .pc{padding-bottom:21px!important}
+}
+</style><script id="he10-js">
+/* he10: the line under each big section heading stands a fifth closer to its heading (the size and the weight are set in the styles) */
+(function(){try{
+var mq=matchMedia('(min-width:1001px)'),t,SEL='#story .sec .s31b, section.idea .grid .s31o, #story .sec.ctx>div>p.w10h.body';
+var RR=window.__real&&window.__real.rangeRects?function(g){return window.__real.rangeRects(g);}:function(g){return g.getClientRects();};
+function box(e){var g=document.createRange();g.selectNodeContents(e);var a=[].filter.call(RR(g),function(c){return c.width>1&&c.height>1;});if(!a.length)return null;var tp=1e9,b=-1e9;a.forEach(function(c){tp=Math.min(tp,c.top);b=Math.max(b,c.bottom);});return{top:tp,bottom:b};}
+function run(){
+ var els=[].slice.call(document.querySelectorAll(SEL));
+ /* only a margin this script set itself is taken back */
+ els.forEach(function(e){if(e._he10m!=null&&e.style.getPropertyValue('margin-top')===e._he10m)e.style.removeProperty('margin-top');e._he10m=null;});
+ if(!mq.matches)return;
+ els.forEach(function(e){
+  if(!e.getClientRects().length)return;var h=e.parentElement&&e.parentElement.querySelector('h2');if(!h)return;
+  var c=getComputedStyle(e),z=parseFloat(c.zoom)||1;if(z>=.999)return;
+  var fs=parseFloat(c.fontSize),hf=parseFloat(getComputedStyle(h).fontSize);
+  e.style.setProperty('zoom','1','important');var a=box(e),hb=box(h);e.style.removeProperty('zoom');
+  if(!a||!hb)return;
+  /* what the eye sees: from the baseline of the heading to the top of the first letters */
+  var seen=.42*hf+(a.top-hb.bottom)+.47*fs,want=.8*seen-.42*hf-.47*fs*z;
+  /* the margin meets the heading's own margin, so it is found by trying: first none, then as much less or more as is missing */
+  var gap=function(){var b=box(e),k=box(h);return b&&k?b.top-k.bottom:null;},set=function(v){e.style.setProperty('margin-top',v.toFixed(2)+'px','important');e._he10m=e.style.getPropertyValue('margin-top');};
+  var mt=0;set(0);var g=gap();if(g===null)return;
+  for(var i=0;i<7&&Math.abs(want-g)>.25;i++){mt+=(want-g)/z;set(mt);g=gap();if(g===null)return;}
+ });
+}
+function later(ms){clearTimeout(t);t=setTimeout(run,ms||220);}
+if(document.readyState==='complete')later();else addEventListener('load',function(){later();});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){later();});
+addEventListener('resize',function(){later(420);});[1900,3800,6800].forEach(function(ms){setTimeout(run,ms);});
+}catch(e){}})();
+/* he10 (computers): the six services stand half as far from one another, and the row sits in the middle of the white card */
+(function(){try{var ul=document.querySelector('#story .sec.ctx ul.tasks');if(!ul)return;var mq=matchMedia('(min-width:1001px)'),t,mine=false;
+var R=window.__real&&window.__real.rect?window.__real.rect:function(e){return e.getBoundingClientRect();};
+function clear(){if(mine){ul.style.removeProperty('column-gap');ul.style.removeProperty('justify-content');mine=false;}}
+function fit(){clear();if(!mq.matches)return;var li=[].slice.call(ul.children).filter(function(e){return e.getClientRects().length;});if(li.length<3)return;
+ var xs=li.map(function(e){var r=R(e);return[r.left,r.right];}).sort(function(a,b){return a[0]-b[0];}),g=0;for(var i=1;i<xs.length;i++)g+=xs[i][0]-xs[i-1][1];g/=xs.length-1;if(!(g>8))return;
+ ul.style.setProperty('justify-content','center','important');ul.style.setProperty('column-gap',(g/2).toFixed(1)+'px','important');mine=true;}
+function later(ms){clearTimeout(t);t=setTimeout(fit,ms||240);}
+if(document.readyState==='complete')later();else addEventListener('load',function(){later();});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){later();});
+addEventListener('resize',function(){later(460);});[2000,4000,7000].forEach(function(ms){setTimeout(fit,ms);});
+}catch(e){}})();
+</script>
 </body></html>
 
 <style id="m50-ev">
@@ -5475,62 +5537,34 @@ if(window.MutationObserver)mo=new MutationObserver(run);
 run();addEventListener('load',function(){run();setTimeout(run,400)});addEventListener('resize',function(){setTimeout(run,300)});
 [800,1800,3600,6500].forEach(function(t){setTimeout(run,t)});
 })();</script>
-<script id="ng-js">/* Text sizes. RULES is a list of [selector, largest size in px as drawn on screen, window width above which it applies].
-   From a 1174px-wide window up every text keeps the size it has at 1174px: wider screens add room at the sides,
-   the letters do not grow. The page's own scripts go on fitting the texts; each size they set is held to its limit here. */
+<script id="ng-js">/* Running text. RULES is a list of [selector, largest size in px as drawn on screen, window width above which it applies].
+   Only the running text is held: from a 1174px-wide window up it keeps the size it has there. Headings, names, labels and
+   buttons grow with the screen as they did. The page's own scripts go on fitting the texts; each size they set for a held text is held to its limit here. */
 (function(){try{
 var RULES=[
-[".idea .grid .s31o",21,1000],
-["#story .sec.ctx p.body .s31b",21,1000],
-["#story .sec.ctx .uniq",21,1000],
-[".decs .dc .s31f",20.3,1000],
-[".pcs .pc>.w14",20.33,1174],
-[".ds-h .ds10,.ds-h .ds10 *",15.5,1174],
-[".contact .ct-h",57.8,1344],
-[".contact .ct-p .pd",23.1,1344],
-["div.wrap>section.hero>h1.rv",117.4,1174],
-["section.hero>h1.rv>em",117.4,1174],
 ["section.hero>div.lt>p.s31.s31h.lede2",24.49,1174],
 ["div.lt>p.s31.s31h.lede2>span.hl",24.49,1174],
-["div.lt>p.s31.s31h.lede2>span.hl.hp",24.49,1174],
-["div.grid>div>h2.fit1",32.43,1174],
-["div.summary>div.sc.rv>div.s31.s31t",22.3,1174],
-["div.summary>div.sc.rv>div.s31.s31p",21.03,1174],
-["div.summary>div.sc.aq.rv>div.s31.s31t",22.3,1174],
-["div.summary>div.sc.aq.rv>div.s31.s31p",21.03,1174],
-["div.summary>div.sc.yl.rv>div.s31.s31t",22.3,1174],
-["div.summary>div.sc.yl.rv>div.s31.s31p",21.03,1174],
-["section.sec.ctx>div>h2.rv.one",32.43,1174],
-["li>span.tk-l>span.text-desktop",20.35,1174],
-["section.sec>div>h2.rv",36.92,1174],
-["section.sec>div>div.s31.s31r.s31b",23.76,1174],
-["article.pc.rv.pc-yl>div.pq7>span",20.33,1174],
-["article.pc.rv>div.pq7>span",20.33,1174],
-["article.pc.rv.pc-pk>div.pq7>span",20.33,1174],
-["section.sec>div>h2.rv.nw",36.92,1174],
-["div.cc.rv>div.li>div.w14",19.09,1174],
-["div.cc.rv>div.li.x>div.w14",19.09,1174],
-["div.cc.aq.rv>div.li>div.w14",19.09,1174],
-["div.cc.aq.rv>div.li.x>div.w14",19.09,1174],
-["div>h2.rv>span.text-desktop",36.92,1174],
-["div.summary.diffc>div.sc.rv>div.s31.s31t",20.61,1174],
-["div.summary.diffc>div.sc.rv>div.s31.s31p",21.03,1174],
-["div.summary.diffc>div.sc.aq.rv>div.s31.s31t",20.61,1174],
-["div.summary.diffc>div.sc.aq.rv>div.s31.s31p",21.03,1174],
-["section.sec.sec-ds>div>h2.rv.nw",36.92,1174],
-["section.sec.sec-ds>div>div.s31.s31r.s31b",23.76,1174],
+[".idea .grid .s31o",18.1,1000],
+["#story .sec .s31b",18.1,1000],
+["#story .sec.ctx .uniq",21,1000],
+[".summary .sc .s31p",21.03,1174],
+["ul.tasks .tk-l .text-desktop",20.35,1174],
+[".pcs .pc .pq7>span",20.33,1174],
+[".pcs .pc>.w14",20.33,1174],
+[".comp .cc .w14",19.09,1174],
+[".ds-h .ds10,.ds-h .ds10 *",15.5,1174],
 ["div.ds-h>span.ds-k>span.he3-en",15,1174],
 ["div.ds-h>span.ds-s>span.he3-en",15.5,1174],
 ["div.swg>div.swg-h>span.he3-en",10.5,1174],
 ["div.sw>div.sw-i>span",13.5,1174],
 ["div.ds-h>span.ds-s.ds-font>b",15.5,1174],
 ["div.ty-r>div>span",13,1174],
-["section.sec>div>h2.rv.dk",36.92,1174],
-["ul.checks.rv>li>span.s31.s31k",20.09,1174],
-["div.wrap>a.he3np.rv>span.np-l",17,1174],
-["a.he3np.rv>span.np-r>b",43.67,1174],
-["a.he3np.rv>span.np-r>span",20.9,1174],
-["a#gdw.gdw>span.t>span.he3-en",27.59,1174]
+[".decs .dc .s31f",20.3,1000],
+["ul.checks>li>span.s31.s31k",20.09,1174],
+[".summary:not(.diffc) .s31t",22.84,1408,1],
+[".summary.diffc .s31t",20.35,1408,1],
+[".contact .ct-h",57.8,1344,1],
+[".contact .ct-p .pd",23.1,1344,1]
 ];
 var d=document,real=window.__real,CS=real&&real.style?real.style:function(e){return getComputedStyle(e);},mo=null,list=[],id=0,tm=0,zc=null;
 function zm(e){var z=1;for(var n=e;n&&n.nodeType===1;n=n.parentElement){var k=zc.get(n);if(k===undefined){k=parseFloat(CS(n).zoom)||1;zc.set(n,k);}z*=k;}return z;}
@@ -5543,8 +5577,9 @@ function run(){
   clearTimeout(tm);tm=0;if(mo){mo.takeRecords();mo.disconnect();}
   var W=innerWidth,i,j,els,e,seen=[];id++;zc=new Map();
   for(i=0;i<list.length;i++)undo(list[i]);
-  for(i=0;i<RULES.length;i++){var r=RULES[i];if(W<=r[2])continue;try{els=d.querySelectorAll(r[0]);}catch(x){continue;}
-    for(j=0;j<els.length;j++){e=els[j];if(e.__ngr!==id){e.__ngr=id;e.__ngl=r[1];seen.push(e);}else if(r[1]<e.__ngl)e.__ngl=r[1];}}
+  var mn=d.querySelector('main'),mz=mn?(parseFloat(CS(mn).zoom)||1):1;/* how much a very wide screen enlarges the page */
+  for(i=0;i<RULES.length;i++){var r=RULES[i];if(W<=r[2])continue;var L=r[3]?r[1]*mz:r[1];/* a fourth value: this text goes on growing with that enlargement, as it did */try{els=d.querySelectorAll(r[0]);}catch(x){continue;}
+    for(j=0;j<els.length;j++){e=els[j];if(e.__ngr!==id){e.__ngr=id;e.__ngl=L;seen.push(e);}else if(L<e.__ngl)e.__ngl=L;}}
   for(i=0;i<seen.length;i++)hold(seen[i]);
   list=seen;if(seen.length)watch();/* narrower windows and phones: nothing is held, nothing is watched */
 }

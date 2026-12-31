@@ -1042,4 +1042,22 @@ function run(){var h=document.querySelector('.td-intro h1'),l=document.querySele
 function later(){clearTimeout(t);t=setTimeout(run,300)}
 run();addEventListener('load',later);addEventListener('resize',later);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(later);setTimeout(run,1500);
 })();</script>
+
+<style id="he10">
+/* ===== he10: Hebrew, round 10 (computers only: nothing here applies on phone-size screens) ===== */
+@media (min-width:769px){
+/* the two ways back at the end of a project: the weight of the words and the thickness of the arrow of "send a message" */
+html body#heb#heb#heb#heb#heb#heb#heb#heb#heb .ebk,html body#heb#heb#heb#heb#heb#heb#heb#heb#heb .ebk .t{font-weight:500!important}
+html body#heb#heb#heb#heb#heb#heb#heb#heb#heb .ebk .c svg{stroke-width:2.07!important}
+/* the project facts: the values in regular weight, lighter than they were */
+html body#heb#heb#heb#heb#heb#heb#heb#heb#heb :is(.td-meta,.tr-meta,.ps-meta) dd,html body#heb#heb#heb#heb#heb#heb#heb#heb#heb :is(.td-meta,.tr-meta,.ps-meta) dd *{font-weight:400!important}
+}
+</style><script id="he10-js">
+/* he10 (computers): next project - 1.3 times the room above its top line */
+(function(){try{var e=document.querySelector('.enx');if(!e)return;var mq=matchMedia('(min-width:769px)'),t,mine=null;
+function fit(){if(mine!==null&&e.style.getPropertyValue('margin-top')===mine)e.style.removeProperty('margin-top');mine=null;if(!mq.matches)return;
+var m=parseFloat(getComputedStyle(e).marginTop)||0;if(m>0){e.style.setProperty('margin-top',(m*1.3).toFixed(1)+'px','important');mine=e.style.getPropertyValue('margin-top');}}
+fit();addEventListener('resize',function(){clearTimeout(t);t=setTimeout(fit,120);});addEventListener('load',fit);
+}catch(e){}})();
+</script>
 </body></html>

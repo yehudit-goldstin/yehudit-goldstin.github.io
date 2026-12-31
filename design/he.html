@@ -1180,4 +1180,27 @@ function run(){
 function later(){clearTimeout(t);t=setTimeout(run,250)}
 run();addEventListener('load',later);addEventListener('resize',later);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(later);setTimeout(run,1500);
 })();</script>
+
+<style id="he10">
+/* ===== he10: Hebrew gallery, round 10 (computers only) ===== */
+@media (min-width:861px){
+/* slides with the words on the right: twice the room between the right edge of the card and the words; the picture follows half of the way */
+html body#heb#heb#heb#heb#heb#heb#heb#heb#heb .slide.flip>div:not(.ph){translate:calc(-1*clamp(20px,calc(2.8*var(--vw1)),44px)) 0}
+html body#heb#heb#heb#heb#heb#heb#heb#heb#heb .slide.flip .ph{translate:calc(var(--tw,335px)*.1 - .5*clamp(20px,calc(2.8*var(--vw1)),44px)) 0!important}
+}
+@media (min-width:769px){
+/* the wedding invitation leans to the left, like the other pictures that stand on that side */
+html body#heb#heb#heb#heb#heb#heb#heb#heb#heb .slide:has(.ph img[src*="invitation-blossom"]) .ph img{transform:rotate(-2.5deg)!important}
+/* the round arrows under the gallery: the pink one gets a deeper pink ring (not the turquoise one) when it is in focus */
+html body#heb#heb#heb#heb#heb#heb#heb#heb#heb .rnav button:nth-child(3):focus-visible,html body#heb#heb#heb#heb#heb#heb#heb#heb#heb .rnav button:nth-child(3):focus{outline-color:#ee8ea4!important}
+}
+</style><script id="he10-js">
+/* he10 (computers): the New Year card is shown on a light-blue ground, a touch lighter than its slide, and the lavender line says how it was painted */
+(function(){try{var reel=document.getElementById('reel');if(!reel)return;var mq=matchMedia('(min-width:769px)');
+function fix(){if(!mq.matches)return;
+ [].forEach.call(reel.querySelectorAll('.ph img[src$="img/g/new-year-b.webp"]'),function(im){im.src='img/g/new-year-b-he.webp';});
+ [].forEach.call(reel.querySelectorAll('.slide p.d'),function(p){if(p.innerHTML.indexOf('לבנדר שצויר ביד.')>-1)p.innerHTML=p.innerHTML.replace('לבנדר שצויר ביד.','לבנדר שצויר ביד בצבעי מים.');});}
+fix();if(window.MutationObserver)new MutationObserver(fix).observe(reel,{childList:true});addEventListener('resize',fix);
+}catch(e){}})();
+</script>
 </body></html>

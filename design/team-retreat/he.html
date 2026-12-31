@@ -316,7 +316,7 @@ fit();addEventListener('resize',fit);addEventListener('load',fit);if(document.fo
 </section>
 <section aria-label="סרטון האירוע" class="td-film tr-film" data-mp4="../img/team-retreat/film.mp4" data-yt="" id="film">
 <div aria-hidden="true"></div>
-<div class="tr-vid"><div class="td-media"></div><span aria-hidden="true" class="badge"><svg class="r" viewbox="0 0 100 100"><defs><path d="M50 50m-34 0a34 34 0 1 1 68 0a34 34 0 1 1-68 0" id="bd1"></path></defs><text><textpath href="#bd1" lengthadjust="spacing" textlength="210">TEAM RETREAT · JUST A MOMENT · 2026 · </textpath></text></svg><svg class="c" viewbox="0 0 24 24"><circle cx="12" cy="9" r="3.200" stroke-width="1.300"></circle><path d="M4 17.300c2.200 0 2.200-1.600 4-1.600s1.800 1.600 4 1.600 2.200-1.600 4-1.600 1.800 1.600 4 1.600" stroke-width="1.300"></path></svg></span></div>
+<div class="tr-vid"><div class="td-media"></div><div class="td-ui"><button aria-pressed="false" class="td-snd" type="button"><svg class="off" viewbox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4z"></path><path d="m22 9-6 6M16 9l6 6"></path></svg><svg class="on" viewbox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"></path></svg><span>הפעלת קול</span></button></div><span aria-hidden="true" class="badge"><svg class="r" viewbox="0 0 100 100"><defs><path d="M50 50m-34 0a34 34 0 1 1 68 0a34 34 0 1 1-68 0" id="bd1"></path></defs><text><textpath href="#bd1" lengthadjust="spacing" textlength="210">TEAM RETREAT · JUST A MOMENT · 2026 · </textpath></text></svg><svg class="c" viewbox="0 0 24 24"><circle cx="12" cy="9" r="3.200" stroke-width="1.300"></circle><path d="M4 17.300c2.200 0 2.200-1.600 4-1.600s1.800 1.600 4 1.600 2.200-1.600 4-1.600 1.800 1.600 4 1.600" stroke-width="1.300"></path></svg></span></div>
 <div class="tr-fr"><h2>בימי הגיבוש</h2><p><span class="f16">מהדגלים בשבילים<br/>ועד ערכות בחדרים.</span><span class="wd">מהדגלים בשבילים<br/>ועד ערכות בחדרים.</span><span class="nr">מהדגלים בשבילים<br/>ועד ערכות בחדרים.</span></p></div>
 <div aria-hidden="true" class="td-media bgv"></div>
 <svg aria-hidden="true" class="tr-wave" preserveaspectratio="none" viewbox="0 0 1440 64"><path d="M0 40c120-22 240-22 360 0s240 22 360 0 240-22 360 0 240 22 360 0V64H0z"></path></svg>
@@ -1315,4 +1315,28 @@ function run(){var h=document.querySelector('.td-intro h1'),l=document.querySele
 function later(){clearTimeout(t);t=setTimeout(run,300)}
 run();addEventListener('load',later);addEventListener('resize',later);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(later);setTimeout(run,1500);
 })();</script>
+
+<style id="he10">
+/* ===== he10: Hebrew, round 10 (computers only: nothing here applies on phone-size screens) ===== */
+@media (min-width:769px){
+/* the two ways back at the end of a project: the weight of the words and the thickness of the arrow of "send a message" */
+html body#heb#heb#heb#heb#heb#heb#heb#heb#heb .ebk,html body#heb#heb#heb#heb#heb#heb#heb#heb#heb .ebk .t{font-weight:500!important}
+html body#heb#heb#heb#heb#heb#heb#heb#heb#heb .ebk .c svg{stroke-width:2.07!important}
+/* the project facts: the values in regular weight, lighter than they were */
+html body#heb#heb#heb#heb#heb#heb#heb#heb#heb :is(.td-meta,.tr-meta,.ps-meta) dd,html body#heb#heb#heb#heb#heb#heb#heb#heb#heb :is(.td-meta,.tr-meta,.ps-meta) dd *{font-weight:400!important}
+}
+/* ----- Team Retreat: the sound button, at the bottom right of the film (computers; phones stay as they were, without it) ----- */
+@media (max-width:768px){html body#heb#heb#heb#heb#heb#heb#heb#heb#heb .tr-vid .td-ui{display:none!important}}
+@media (min-width:769px){
+html body#heb#heb#heb#heb#heb#heb#heb#heb#heb .tr-vid .td-ui{left:auto!important;right:clamp(12px,calc(1.3*var(--vw1)),22px)!important;bottom:clamp(40px,calc(5*var(--vw1)),70px)!important;justify-content:flex-start!important;direction:rtl}
+html body#heb#heb#heb#heb#heb#heb#heb#heb#heb .tr-vid .td-ui button{font-family:'Heebo','Raleway',system-ui,sans-serif;font-weight:500;font-size:15px;letter-spacing:.012em}
+}
+</style><script id="he10-js">
+/* he10 (computers): next project - 1.3 times the room above its top line */
+(function(){try{var e=document.querySelector('.enx');if(!e)return;var mq=matchMedia('(min-width:769px)'),t,mine=null;
+function fit(){if(mine!==null&&e.style.getPropertyValue('margin-top')===mine)e.style.removeProperty('margin-top');mine=null;if(!mq.matches)return;
+var m=parseFloat(getComputedStyle(e).marginTop)||0;if(m>0){e.style.setProperty('margin-top',(m*1.3).toFixed(1)+'px','important');mine=e.style.getPropertyValue('margin-top');}}
+fit();addEventListener('resize',function(){clearTimeout(t);t=setTimeout(fit,120);});addEventListener('load',fit);
+}catch(e){}})();
+</script>
 </body></html>

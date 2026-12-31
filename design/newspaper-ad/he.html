@@ -1153,4 +1153,39 @@ function run(){var h=document.querySelector('.td-intro h1'),l=document.querySele
 function later(){clearTimeout(t);t=setTimeout(run,300)}
 run();addEventListener('load',later);addEventListener('resize',later);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(later);setTimeout(run,1500);
 })();</script>
+
+<style id="he10">
+/* ===== he10: Hebrew, round 10 (computers only: nothing here applies on phone-size screens) ===== */
+@media (min-width:769px){
+/* the two ways back at the end of a project: the weight of the words and the thickness of the arrow of "send a message" */
+html body#heb#heb#heb#heb#heb#heb#heb#heb#heb .ebk,html body#heb#heb#heb#heb#heb#heb#heb#heb#heb .ebk .t{font-weight:500!important}
+html body#heb#heb#heb#heb#heb#heb#heb#heb#heb .ebk .c svg{stroke-width:2.07!important}
+/* the project facts: the values in regular weight, lighter than they were */
+html body#heb#heb#heb#heb#heb#heb#heb#heb#heb :is(.td-meta,.tr-meta,.ps-meta) dd,html body#heb#heb#heb#heb#heb#heb#heb#heb#heb :is(.td-meta,.tr-meta,.ps-meta) dd *{font-weight:400!important}
+}
+</style><script id="he10-js">
+/* he10 (computers): next project - 1.3 times the room above its top line */
+(function(){try{var e=document.querySelector('.enx');if(!e)return;var mq=matchMedia('(min-width:769px)'),t,mine=null;
+function fit(){if(mine!==null&&e.style.getPropertyValue('margin-top')===mine)e.style.removeProperty('margin-top');mine=null;if(!mq.matches)return;
+var m=parseFloat(getComputedStyle(e).marginTop)||0;if(m>0){e.style.setProperty('margin-top',(m*1.3).toFixed(1)+'px','important');mine=e.style.getPropertyValue('margin-top');}}
+fit();addEventListener('resize',function(){clearTimeout(t);t=setTimeout(fit,120);});addEventListener('load',fit);
+}catch(e){}})();
+/* he10 (computers, 1001px and up): the three close-ups - the same room between the three pictures (the middle one sits lower and a little larger), and their right edges on one line */
+(function(){try{var np=document.querySelector('.stg.np');if(!np)return;
+var A=np.querySelector('.np-d figure.a img'),B=np.querySelector('.np-d figure.b img'),C=np.querySelector('.np-d figure.c img');if(!A||!B||!C)return;
+var mq=matchMedia('(min-width:1001px)'),t,K=1.1,on=false;
+function tr(e){var v=getComputedStyle(e).translate;if(!v||v==='none')return[0,0];var p=v.split(' ').map(parseFloat);return[p[0]||0,p[1]||0];}
+function clear(){if(!on)return;[A,B].forEach(function(e){e.style.removeProperty('translate');});B.style.removeProperty('scale');on=false;}
+function fit(){clear();if(!mq.matches)return;
+ var a0=A.getBoundingClientRect(),c0=C.getBoundingClientRect();if(!a0.height||!c0.height||!B.getBoundingClientRect().height)return;
+ on=true;B.style.setProperty('scale',String(K),'important');
+ var a=A.getBoundingClientRect(),b=B.getBoundingClientRect(),c=C.getBoundingClientRect();
+ var dy=(a.bottom+c.top)/2-(b.top+b.bottom)/2,R=c.right,ta=tr(A),tb=tr(B);
+ A.style.setProperty('translate',(ta[0]+R-a.right).toFixed(1)+'px '+ta[1].toFixed(1)+'px','important');
+ B.style.setProperty('translate',(tb[0]+R-b.right).toFixed(1)+'px '+(tb[1]+dy).toFixed(1)+'px','important');}
+function later(){clearTimeout(t);t=setTimeout(fit,160);}
+fit();addEventListener('resize',later);addEventListener('load',fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);[500,1400,3000].forEach(function(ms){setTimeout(fit,ms);});
+[A,B,C].forEach(function(e){if(!e.complete)e.addEventListener('load',fit);});
+}catch(e){}})();
+</script>
 </body></html>
