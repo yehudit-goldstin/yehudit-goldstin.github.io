@@ -54,8 +54,8 @@ if(sl&&sl.get)Object.defineProperty(EP,'scrollLeft',{configurable:true,get:funct
 ['scrollTo','scrollBy','scroll'].forEach(function(k){var f=EP[k];if(!f)return;EP[k]=function(a,b){if(!rtl(this))return f.apply(this,arguments);if(a&&typeof a==='object'){var o={};for(var i in a)o[i]=a[i];if(o.left!=null)o.left=-o.left;return f.call(this,o);}return f.call(this,-a,b);};});
 [[window.MouseEvent,['clientX','pageX','x']],[window.Touch,['clientX','pageX']]].forEach(function(c){if(!c[0])return;c[1].forEach(function(k){var d=Object.getOwnPropertyDescriptor(c[0].prototype,k);if(d&&d.get)Object.defineProperty(c[0].prototype,k,{configurable:true,get:function(){return VW()-d.get.call(this);}});});});
 }catch(e){window.__mirErr=e;}})();
-</script><style id="m9-base">.p9{display:none!important}@media (max-width:700px){.p9{display:inline!important}.d9{display:none!important}}</style><style id="d10-base">.w10s,.ds10{display:none}</style><style id="d14-base">.w14{display:none!important}</style><style id="s15-base">.q15{display:none!important}</style><script id="d10-zoom">/* very wide screens: the page is drawn larger (zoom on main); the page's own scripts go on measuring it at its regular size */
-(function(){try{var M=window.matchMedia.bind(window),q=[['(min-width:2000px)',1.2],['(min-width:1850px)',1.15],['(min-width:1729px)',1.1]].map(function(a){return[M(a[0]),a[1]];}),W=function(){for(var i=0;i<3;i++)if(q[i][0].matches)return q[i][1];return 1;};
+</script><style id="m9-base">.p9{display:none!important}@media (max-width:700px){.p9{display:inline!important}.d9{display:none!important}}</style><style id="d10-base">.w10s,.ds10{display:none}</style><style id="d14-base">.w14{display:none!important}</style><style id="s15-base">.q15{display:none!important}</style><script id="d10-zoom">/* very wide screens: the page was drawn larger (zoom on main) - now it keeps its size, see ng-js; the page's own scripts go on measuring it at its regular size */
+(function(){try{var M=window.matchMedia.bind(window),q=[['(min-width:2000px)',1.2],['(min-width:1850px)',1.15],['(min-width:1729px)',1.1]].map(function(a){return[M(a[0]),a[1]];}),W=function(){/* the page is no longer drawn larger on very wide screens: its texts keep their size and the sides get the room */return 1;};
 function wrap(P,el){var o=P.getBoundingClientRect;P.getBoundingClientRect=function(){var r=o.call(this),z=W();if(z===1)return r;var e=el(this);if(!e||!e.closest||!e.closest('main'))return r;return new DOMRect(r.x/z,r.y/z,r.width/z,r.height/z);};}
 function wrapAll(P,el){var o=P.getClientRects;P.getClientRects=function(){var L=o.call(this),z=W();if(z===1)return L;var e=el(this);if(!e||!e.closest||!e.closest('main'))return L;var A=[].map.call(L,function(r){return new DOMRect(r.x/z,r.y/z,r.width/z,r.height/z);});A.item=function(i){return A[i]||null;};return A;};}
 wrapAll(Element.prototype,function(e){return e;});wrapAll(Range.prototype,function(r){var c=r.commonAncestorContainer;return c.nodeType===1?c:c.parentElement;});wrap(Element.prototype,function(e){return e;});wrap(Range.prototype,function(r){var c=r.commonAncestorContainer;return c.nodeType===1?c:c.parentElement;});
@@ -300,6 +300,23 @@ html:root:root:root body .hero .tags>span[data-p="2"],html:root:root:root body .
 @media (min-width:769px){html:root body .hero .tags{padding-top:clamp(22px,2.4vw,36px)!important}}</style>
 <style id="he5-ct">#heb#heb#heb#heb #contact .ct-h,#heb#heb#heb#heb #contact .ct-h *{font-family:'IBM Plex Sans Hebrew','Raleway',system-ui,sans-serif!important}</style>
 <style id="he7">@media (min-width:769px){@media (min-width:1001px){html body#heb#heb#heb#heb#heb#heb .grid h2.fit1{margin-bottom:15px!important}html body#heb#heb#heb#heb#heb#heb .sec>div>h2~.s31.s31b{margin-top:-10px!important}html body#heb#heb#heb#heb#heb#heb .summary.diffc{margin-top:59px!important}html body#heb#heb#heb#heb#heb#heb .comp{margin-top:91px!important}}@media (max-width:1000px){html body#heb#heb#heb#heb#heb#heb .summary.diffc{margin-top:29px!important}html body#heb#heb#heb#heb#heb#heb .comp{margin-top:45px!important}}html body#heb#heb#heb#heb#heb#heb ul.tasks .tk-l::before{background:#41496b!important}}</style>
+<style id="he9">
+/* ===== he9: Hebrew, round 9 - Eventy, computers ===== */
+@media (min-width:1001px){
+/* the opening texts and the lines under the headings: a lighter weight (their sizes are held in ng-js) */
+html body#heb#heb#heb#heb#heb#heb#heb#heb .s31.s31r{font-weight:340!important}
+/* the three-card rows: less room inside each card (above, below and at the sides) and more room between the cards;
+   the row keeps its three equal columns and its two outer edges */
+html body#heb#heb#heb#heb#heb#heb#heb#heb #story .summary{column-gap:44px!important}
+html body#heb#heb#heb#heb#heb#heb#heb#heb #story .summary .sc{padding:24px 30px 18px 12px!important}
+/* the six services: lighter letters, the two lines of each name closer together */
+html body#heb#heb#heb#heb#heb#heb#heb#heb ul.tasks .tk-l .text-desktop{font-weight:450!important;line-height:1.14!important}
+/* competitors: the names a little smaller and closer to the text under them */
+html body#heb#heb#heb#heb#heb#heb#heb#heb .comp .cc h3{font-size:19.5px!important;line-height:1.45!important;margin-bottom:6px!important}
+/* final screens: titles the size of Give It's (their texts are held at Give It's size in ng-js) */
+html body#heb#heb#heb#heb#heb#heb#heb#heb .decs .dc h3{zoom:.93!important}
+}
+</style>
 <style id="he8-m">.h8m{display:none!important}@media (max-width:768px){html{-webkit-text-size-adjust:100%!important;text-size-adjust:100%!important}.h8d{display:none!important}.h8m{display:inline!important}}@media (max-width:768px){html body#heb#heb#heb#heb#heb#heb#heb .hero .m8lede .l{letter-spacing:.055em!important;font-size:min(21.8px,5.6vw)!important}html body#heb#heb#heb#heb#heb#heb#heb .idea .m8big{margin-bottom:12px!important}html body#heb#heb#heb#heb#heb#heb#heb #story>.summary .sc svg.sci,html body#heb#heb#heb#heb#heb#heb#heb .diffc .sc svg.sci{margin-bottom:5px!important}html body#heb#heb#heb#heb#heb#heb#heb #story>.summary .sc p.m8sc,html body#heb#heb#heb#heb#heb#heb#heb .diffc .sc p.m8sc{padding-top:5px!important}html body#heb#heb#heb#heb#heb#heb#heb .sec.ctx{padding-top:64px!important}html body#heb#heb#heb#heb#heb#heb#heb ul.tasks .tk-l::before{background:#41496b!important}html body#heb#heb#heb#heb#heb#heb#heb .sec:has(.pcs){padding-top:69px!important}html body#heb#heb#heb#heb#heb#heb#heb .sec:has(.comp){padding-top:83px!important}html body#heb#heb#heb#heb#heb#heb#heb .comp .cc:nth-child(n+2){margin-top:22px!important}html body#heb#heb#heb#heb#heb#heb#heb .comp .cc h3{padding-inline-start:29px!important}html body#heb#heb#heb#heb#heb#heb#heb .uf svg.uf-cn{scale:-1 1}html body#heb#heb#heb#heb#heb#heb#heb .ds{direction:ltr!important;text-align:left!important}html body#heb#heb#heb#heb#heb#heb#heb .ds .he3-he{display:none!important}html body#heb#heb#heb#heb#heb#heb#heb .ds .he3-en{display:inline!important}html body#heb#heb#heb#heb#heb#heb#heb .decs .m8flow .l{font-size:21px!important;letter-spacing:.012em!important}html body#heb#heb#heb#heb#heb#heb#heb .decs .dc h3{letter-spacing:.012em!important}html body#heb#heb#heb#heb#heb#heb#heb .decs .dc .frame{margin-top:-12px!important}html body#heb#heb#heb#heb#heb#heb#heb .decs i.m8ln{margin-top:18px!important;margin-bottom:20px!important}html body#heb#heb#heb#heb#heb#heb#heb .thanks{margin-top:70px!important}html body#heb#heb#heb#heb#heb#heb#heb a.nextp{padding-top:36px!important;padding-bottom:27px!important}html body#heb#heb#heb#heb#heb#heb#heb a.nextp small{display:block;font-size:18px!important;letter-spacing:.1em!important;translate:0 -6px}html body#heb#heb#heb#heb#heb#heb#heb .m8btn{width:100%!important}html body#heb#heb#heb#heb#heb#heb#heb .m8btn .t{flex:1 1 auto!important;letter-spacing:.01em!important}html body#heb#heb#heb#heb#heb#heb#heb .ct2 .ct-p{margin-top:2px!important}}</style>
 </head><body id="heb">
 <script>(function(){try{
@@ -3281,7 +3298,7 @@ go();M.addEventListener('change',go);}catch(e){}})();</script>
 <style id="d10-desk">
 /* desktop round: very wide screens (from 1729px), 13-inch screens (1001-1399px); phones and the 16-inch screen keep their own rules */
 @media (min-width:1729px){
-html:root:root:root:root:root:root:root:root:root:root:root body main{zoom:var(--dz)!important;--dz:1.1;--c10:#414b72}
+html:root:root:root:root:root:root:root:root:root:root:root body main{zoom:var(--dz)!important;--dz:1;--c10:#414b72}
 html:root:root:root:root:root:root:root:root:root:root:root body main .wrap{padding-right:calc((100% - 1113px)/2)!important;padding-left:calc((100% - 1113px)/2)!important}
 html:root:root:root:root:root:root:root:root:root:root:root body .marquee{width:calc(100vw/var(--dz))!important;margin-right:calc(50% - 50vw/var(--dz))!important}
 html:root:root:root:root:root:root:root:root:root:root:root body .w10s{display:block!important;margin:-6px 0 30px!important;font-size:25px!important;line-height:1.55!important;letter-spacing:.035em!important;font-weight:400!important;color:var(--c10)!important}
@@ -3289,10 +3306,10 @@ html:root:root:root:root:root:root:root:root:root:root:root body .w10h{display:n
 html:root:root:root:root:root:root:root:root:root:root:root body h2.rv{margin-bottom:20px!important}
 }
 @media (min-width:1850px){
-html:root:root:root:root:root:root:root:root:root:root:root body main{--dz:1.15}
+html:root:root:root:root:root:root:root:root:root:root:root body main{--dz:1}
 }
 @media (min-width:2000px){
-html:root:root:root:root:root:root:root:root:root:root:root body main{--dz:1.2}
+html:root:root:root:root:root:root:root:root:root:root:root body main{--dz:1}
 }
 @media (min-width:1729px){
 html:root:root:root:root:root:root:root:root:root:root:root body .hero .lede2{max-width:716px!important;text-wrap:pretty!important}
@@ -5407,63 +5424,6 @@ html:root:root body #story .sec.ctx .uniq{zoom:1.17}
 /* Let's Work Together, the line under it and the icons: a little further right, under "Graphic design work" (the form keeps its place) */
 @media (min-width:861px){html:root:root body section#contact.contact.ct2 .ct-l{translate:-clamp(10px,1vw,18px) 0}}
 </style>
-<script id="he7-js">(function(){
-/* texts that were growing on large screens stop at the size they have on a 1408px screen */
-var CAP=[[".summary:not(.diffc) .s31t", 22.84], [".summary .s31p", 20.76], [".summary.diffc .s31t", 20.35], ["ul.tasks .tk-l .text-desktop", 20], [".pcs .pq7 span", 26.73], [".comp .cc .w14", 18.47]],W=1408,mo=null,t;
-function cap(){
-  if(mo)mo.disconnect();
-  var wide=innerWidth>W,seen=[];
-  CAP.forEach(function(c){document.querySelectorAll(c[0]).forEach(function(e){
-    if(e.__h7c!==undefined&&e.style.getPropertyValue('font-size')===e.__h7c){
-      if(e.__h7v)e.style.setProperty('font-size',e.__h7v,e.__h7p);else e.style.removeProperty('font-size');
-    }
-    e.__h7c=undefined;seen.push(e);
-    if(!wide)return;
-    var fs=parseFloat(getComputedStyle(e).fontSize);
-    if(fs>c[1]+.05){
-      e.__h7v=e.style.getPropertyValue('font-size');e.__h7p=e.style.getPropertyPriority('font-size');
-      e.style.setProperty('font-size',c[1]+'px','important');e.__h7c=e.style.getPropertyValue('font-size');
-    }
-  })});
-  if(window.MutationObserver){
-    if(!mo)mo=new MutationObserver(function(){clearTimeout(t);t=setTimeout(cap,120)});
-    seen.forEach(function(e){mo.observe(e,{attributes:true,attributeFilter:['style']});if(e.parentElement)mo.observe(e.parentElement,{attributes:true,attributeFilter:['style']})});
-  }
-}
-function later(){clearTimeout(t);t=setTimeout(cap,300)}
-if(document.readyState==='complete')later();else addEventListener('load',later);
-if(document.fonts&&document.fonts.ready)document.fonts.ready.then(later);
-addEventListener('resize',later);setTimeout(cap,1600);setTimeout(cap,3500);
-})();
-
-(function(){
-/* texts that were growing on large screens stop at the size they have on a 1344px screen */
-var CAP=[[".contact .ct-h", 57.8], [".contact .ct-p .pd", 23.1]],W=1344,mo=null,t;
-function cap(){
-  if(mo)mo.disconnect();
-  var wide=innerWidth>W,seen=[];
-  CAP.forEach(function(c){document.querySelectorAll(c[0]).forEach(function(e){
-    if(e.__h7c!==undefined&&e.style.getPropertyValue('font-size')===e.__h7c){
-      if(e.__h7v)e.style.setProperty('font-size',e.__h7v,e.__h7p);else e.style.removeProperty('font-size');
-    }
-    e.__h7c=undefined;seen.push(e);
-    if(!wide)return;
-    var fs=parseFloat(getComputedStyle(e).fontSize);
-    if(fs>c[1]+.05){
-      e.__h7v=e.style.getPropertyValue('font-size');e.__h7p=e.style.getPropertyPriority('font-size');
-      e.style.setProperty('font-size',c[1]+'px','important');e.__h7c=e.style.getPropertyValue('font-size');
-    }
-  })});
-  if(window.MutationObserver){
-    if(!mo)mo=new MutationObserver(function(){clearTimeout(t);t=setTimeout(cap,120)});
-    seen.forEach(function(e){mo.observe(e,{attributes:true,attributeFilter:['style']});if(e.parentElement)mo.observe(e.parentElement,{attributes:true,attributeFilter:['style']})});
-  }
-}
-function later(){clearTimeout(t);t=setTimeout(cap,300)}
-if(document.readyState==='complete')later();else addEventListener('load',later);
-if(document.fonts&&document.fonts.ready)document.fonts.ready.then(later);
-addEventListener('resize',later);setTimeout(cap,1600);setTimeout(cap,3500);
-})();</script>
 <script id="he8-m-js">(function(){
 /* pop-up: the two lines of text keep ordinary letter spacing and sit closer together (the page's own script spreads them) */
 var tip=document.getElementById('desk-tip');if(!tip)return;var busy=0;
@@ -5515,3 +5475,90 @@ if(window.MutationObserver)mo=new MutationObserver(run);
 run();addEventListener('load',function(){run();setTimeout(run,400)});addEventListener('resize',function(){setTimeout(run,300)});
 [800,1800,3600,6500].forEach(function(t){setTimeout(run,t)});
 })();</script>
+<script id="ng-js">/* Text sizes. RULES is a list of [selector, largest size in px as drawn on screen, window width above which it applies].
+   From a 1174px-wide window up every text keeps the size it has at 1174px: wider screens add room at the sides,
+   the letters do not grow. The page's own scripts go on fitting the texts; each size they set is held to its limit here. */
+(function(){try{
+var RULES=[
+[".idea .grid .s31o",21,1000],
+["#story .sec.ctx p.body .s31b",21,1000],
+["#story .sec.ctx .uniq",21,1000],
+[".decs .dc .s31f",20.3,1000],
+[".pcs .pc>.w14",20.33,1174],
+[".ds-h .ds10,.ds-h .ds10 *",15.5,1174],
+[".contact .ct-h",57.8,1344],
+[".contact .ct-p .pd",23.1,1344],
+["div.wrap>section.hero>h1.rv",117.4,1174],
+["section.hero>h1.rv>em",117.4,1174],
+["section.hero>div.lt>p.s31.s31h.lede2",24.49,1174],
+["div.lt>p.s31.s31h.lede2>span.hl",24.49,1174],
+["div.lt>p.s31.s31h.lede2>span.hl.hp",24.49,1174],
+["div.grid>div>h2.fit1",32.43,1174],
+["div.summary>div.sc.rv>div.s31.s31t",22.3,1174],
+["div.summary>div.sc.rv>div.s31.s31p",21.03,1174],
+["div.summary>div.sc.aq.rv>div.s31.s31t",22.3,1174],
+["div.summary>div.sc.aq.rv>div.s31.s31p",21.03,1174],
+["div.summary>div.sc.yl.rv>div.s31.s31t",22.3,1174],
+["div.summary>div.sc.yl.rv>div.s31.s31p",21.03,1174],
+["section.sec.ctx>div>h2.rv.one",32.43,1174],
+["li>span.tk-l>span.text-desktop",20.35,1174],
+["section.sec>div>h2.rv",36.92,1174],
+["section.sec>div>div.s31.s31r.s31b",23.76,1174],
+["article.pc.rv.pc-yl>div.pq7>span",20.33,1174],
+["article.pc.rv>div.pq7>span",20.33,1174],
+["article.pc.rv.pc-pk>div.pq7>span",20.33,1174],
+["section.sec>div>h2.rv.nw",36.92,1174],
+["div.cc.rv>div.li>div.w14",19.09,1174],
+["div.cc.rv>div.li.x>div.w14",19.09,1174],
+["div.cc.aq.rv>div.li>div.w14",19.09,1174],
+["div.cc.aq.rv>div.li.x>div.w14",19.09,1174],
+["div>h2.rv>span.text-desktop",36.92,1174],
+["div.summary.diffc>div.sc.rv>div.s31.s31t",20.61,1174],
+["div.summary.diffc>div.sc.rv>div.s31.s31p",21.03,1174],
+["div.summary.diffc>div.sc.aq.rv>div.s31.s31t",20.61,1174],
+["div.summary.diffc>div.sc.aq.rv>div.s31.s31p",21.03,1174],
+["section.sec.sec-ds>div>h2.rv.nw",36.92,1174],
+["section.sec.sec-ds>div>div.s31.s31r.s31b",23.76,1174],
+["div.ds-h>span.ds-k>span.he3-en",15,1174],
+["div.ds-h>span.ds-s>span.he3-en",15.5,1174],
+["div.swg>div.swg-h>span.he3-en",10.5,1174],
+["div.sw>div.sw-i>span",13.5,1174],
+["div.ds-h>span.ds-s.ds-font>b",15.5,1174],
+["div.ty-r>div>span",13,1174],
+["section.sec>div>h2.rv.dk",36.92,1174],
+["ul.checks.rv>li>span.s31.s31k",20.09,1174],
+["div.wrap>a.he3np.rv>span.np-l",17,1174],
+["a.he3np.rv>span.np-r>b",43.67,1174],
+["a.he3np.rv>span.np-r>span",20.9,1174],
+["a#gdw.gdw>span.t>span.he3-en",27.59,1174]
+];
+var d=document,real=window.__real,CS=real&&real.style?real.style:function(e){return getComputedStyle(e);},mo=null,list=[],id=0,tm=0,zc=null;
+function zm(e){var z=1;for(var n=e;n&&n.nodeType===1;n=n.parentElement){var k=zc.get(n);if(k===undefined){k=parseFloat(CS(n).zoom)||1;zc.set(n,k);}z*=k;}return z;}
+function undo(e){var m=e.__ng;if(!m)return;e.__ng=null;var s=e.style;if(s.getPropertyValue('font-size')===m.v&&s.getPropertyPriority('font-size')==='important'){if(m.pv)s.setProperty('font-size',m.pv,m.pp);else s.removeProperty('font-size');}}
+function hold(e){var c=CS(e);if(c.display==='none')return;var fs=parseFloat(c.fontSize),z=zm(e);
+  if(fs*z>e.__ngl+.06){var s=e.style;e.__ng={pv:s.getPropertyValue('font-size'),pp:s.getPropertyPriority('font-size'),v:''};s.setProperty('font-size',(e.__ngl/z).toFixed(2)+'px','important');e.__ng.v=s.getPropertyValue('font-size');}}
+function watch(){if(!window.MutationObserver)return;if(!mo)mo=new MutationObserver(seenChange);
+  mo.observe(d.body,{childList:true,subtree:true,attributes:true,attributeFilter:['style']});}
+function run(){
+  clearTimeout(tm);tm=0;if(mo){mo.takeRecords();mo.disconnect();}
+  var W=innerWidth,i,j,els,e,seen=[];id++;zc=new Map();
+  for(i=0;i<list.length;i++)undo(list[i]);
+  for(i=0;i<RULES.length;i++){var r=RULES[i];if(W<=r[2])continue;try{els=d.querySelectorAll(r[0]);}catch(x){continue;}
+    for(j=0;j<els.length;j++){e=els[j];if(e.__ngr!==id){e.__ngr=id;e.__ngl=r[1];seen.push(e);}else if(r[1]<e.__ngl)e.__ngl=r[1];}}
+  for(i=0;i<seen.length;i++)hold(seen[i]);
+  list=seen;if(seen.length)watch();/* narrower windows and phones: nothing is held, nothing is watched */
+}
+/* a script set a size again: that one text is held at once (before the screen is drawn);
+   new texts, or a new size or zoom on a box around them, are picked up a moment later */
+function seenChange(recs){var again=false,todo=[],i,e,s,k,was;
+  for(i=0;i<recs.length;i++){var r=recs[i];if(r.type==='childList'){again=true;continue;}e=r.target;s=e.style;if(!s)continue;
+    if(e.__ngr===id){if(todo.indexOf(e)>=0)continue;if(e.__ng&&s.getPropertyValue('font-size')===e.__ng.v&&s.getPropertyPriority('font-size')==='important')continue;todo.push(e);}
+    else{k=s.zoom+'|'+s.fontSize;was=e.__ngs;if(was!==k){e.__ngs=k;if(k!=='|'||(was&&was!=='|'))again=true;}}}
+  if(todo.length){mo.disconnect();zc=new Map();for(i=0;i<todo.length;i++){todo[i].__ng=null;hold(todo[i]);}mo.takeRecords();watch();}
+  if(again&&!tm)tm=setTimeout(run,120);}
+run();
+var rf=0;addEventListener('resize',function(){if(!rf)rf=requestAnimationFrame(function(){rf=0;run();});if(!tm)tm=setTimeout(run,260);});
+addEventListener('load',function(){run();[400,1300,2700,4200,7000].forEach(function(t){setTimeout(run,t);});});
+if(d.fonts&&d.fonts.ready)d.fonts.ready.then(run);
+window.__ngRun=run;
+}catch(e){}})();</script>
