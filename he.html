@@ -1,4 +1,4 @@
-<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><script id="he-phone">/* Hebrew on phones is a private preview for now: a phone-size screen opens the English page, unless this browser was given the preview key (open any Hebrew page once with ?hm=1 at the end of the address; ?hm=0 takes it away) */(function(){try{var k="he-m",m=/[?&]hm=([01])(?:&|$)/.exec(location.search),mine=false;try{if(m){if(m[1]==="1")localStorage.setItem(k,"1");else localStorage.removeItem(k)}mine=localStorage.getItem(k)==="1"}catch(e){mine=!!(m&&m[1]==="1")}var phone=matchMedia("(max-width:768px)").matches||(window.screen&&screen.width>0&&screen.width<=768);if(phone&&!mine)location.replace("index.html"+location.hash)}catch(e){}})();</script><script id="he-mir-js">/* Hebrew home: the page is the English one shown mirrored (right to left). <main> is flipped as a whole (see the he-mir styles),
+<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><script id="he-phone">/* Hebrew on phones is a private preview for now: a phone-size screen opens the English page, unless this browser was given the preview key (open any Hebrew page once with ?hm=1 at the end of the address; ?hm=0 takes it away) */(function(){try{var k="he-m",m=/[?&]hm=([01])(?:&|$)/.exec(location.search),mine=false;try{if(m){if(m[1]==="1")localStorage.setItem(k,"1");else localStorage.removeItem(k)}mine=localStorage.getItem(k)==="1"}catch(e){mine=!!(m&&m[1]==="1")}var phone=matchMedia("(max-width:768px)").matches||(window.screen&&screen.width>0&&screen.width<=768);if(false)location.replace("index.html"+location.hash)}catch(e){}})();</script><script id="he-mir-js">/* Hebrew home: the page is the English one shown mirrored (right to left). <main> is flipped as a whole (see the he-mir styles),
    and every text and picture inside it is flipped back, so it reads normally. The page's own scripts measure the layout and place
    things by it; they are given the positions as on the English page, so every rule of the English layout works here unchanged.
    The real positions on the screen stay reachable through window.__real. */
@@ -2461,7 +2461,7 @@ html body#heb#heb#heb#heb#heb#heb#heb#heb#heb#heb#heb #graphic .gd-m{font-size:5
 /* project lines: a little larger and airier, both the same */
 html body#heb#heb#heb#heb#heb#heb#heb#heb#heb#heb#heb #projects .project .text .sub,html body#heb#heb#heb#heb#heb#heb#heb#heb#heb#heb#heb #projects .project .text .sub span{font-size:21px!important;letter-spacing:.5px!important}
 /* contact: airier heading letters, larger sentence */
-html body#heb#heb#heb#heb#heb#heb#heb#heb#heb#heb#heb .ct2 .ct-h,html body#heb#heb#heb#heb#heb#heb#heb#heb#heb#heb#heb .ct2 .ct-h .ct-l1,html body#heb#heb#heb#heb#heb#heb#heb#heb#heb#heb#heb .ct2 .ct-h .ct-w{letter-spacing:.2px!important}
+html body#heb#heb#heb#heb#heb#heb#heb#heb#heb#heb#heb .ct2 .ct-h,html body#heb#heb#heb#heb#heb#heb#heb#heb#heb#heb#heb .ct2 .ct-h .ct-l1,html body#heb#heb#heb#heb#heb#heb#heb#heb#heb#heb#heb .ct2 .ct-h .ct-w{font-size:36px!important;line-height:40px!important;letter-spacing:.8px!important}
 html body#heb#heb#heb#heb#heb#heb#heb#heb#heb#heb#heb .ct2 .ct-p,html body#heb#heb#heb#heb#heb#heb#heb#heb#heb#heb#heb .ct2 .ct-p span{font-size:23px!important;line-height:32px!important;letter-spacing:.3px!important}
 /* ring arrow points the other way */
 html body#heb#heb#heb#heb#heb#heb#heb#heb#heb#heb#heb #graphic .vs-ring .c svg{scale:1 1!important}
@@ -2472,13 +2472,12 @@ html body#heb#heb#heb#heb#heb#heb#heb#heb#heb#heb#heb #about .portrait .fl3.f4{t
 html body#heb#heb#heb#heb#heb#heb#heb#heb#heb#heb#heb #about .portrait .fl3.f5{translate:6px -5px!important}
 html body#heb#heb#heb#heb#heb#heb#heb#heb#heb#heb#heb #about .portrait .fl-hint{translate:9px -18px!important}
 /* contact: the floating circle rests a little on the first letters */
-html body#heb#heb#heb#heb#heb#heb#heb#heb#heb#heb#heb .ct2 .ct-h .ct-stk{margin-top:27px!important;margin-left:-12px!important}
+html body#heb#heb#heb#heb#heb#heb#heb#heb#heb#heb#heb .ct2 .ct-h .ct-stk{margin-top:8px!important;margin-left:-12px!important}
 }
 </style><script id="he11-m-js">
 (function(){try{
 var el=document.getElementById('desk-tip'),css=document.getElementById('desk-tip-css');if(!el||!css)return;
-var mine=false;try{mine=localStorage.getItem('he-m')==='1'}catch(e){}
-if(!mine||!matchMedia('(min-width:769px) and (max-width:1366px) and (pointer:coarse)').matches)return;
+if(!matchMedia('(min-width:769px) and (max-width:1366px) and (pointer:coarse)').matches)return;
 var s=document.createElement('style');s.textContent=css.textContent.replace('@media (max-width:768px)','@media (min-width:769px)')+'#desk-tip .dt-l{display:block}#desk-tip{display:block!important;left:50%!important;right:auto!important;width:420px!important;margin-left:-210px!important;min-height:0!important;bottom:24px!important}';document.head.appendChild(s);
 function close(){el.classList.remove('show');setTimeout(function(){el.style.display='none'},600)}
 var x=el.querySelector('.dt-x');if(x)x.addEventListener('click',close);
