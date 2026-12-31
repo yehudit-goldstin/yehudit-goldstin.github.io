@@ -3448,21 +3448,19 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(sch);
 <script id="s36-warm" src="../he/ready.js" defer></script>
 
 
+
+
 <style id="he10">
 /* ===== he10: Hebrew case studies, round 10 (computers) ===== */
 @media (min-width:1001px){
 /* the section labels are in Hebrew now: the letters stand closer than the Latin ones did */
 html body#heb#heb#heb#heb#heb#heb#heb#heb#heb .grid .lab,html body#heb#heb#heb#heb#heb#heb#heb#heb#heb #story .lab{letter-spacing:.02em!important}
-/* the lines under the big section headings: about 18px (three quarters of the size they had), in a light weight; the script below brings them a fifth closer to the heading */
-html body#heb#heb#heb#heb#heb#heb#heb#heb#heb #story .sec .s31b{zoom:.75;font-weight:300!important}
-html body#heb#heb#heb#heb#heb#heb#heb#heb#heb section.idea .grid .s31o{zoom:.79;font-weight:300!important}
-html body#heb#heb#heb#heb#heb#heb#heb#heb#heb #story .sec.ctx>div>p.w10h.body{zoom:.78;font-weight:300!important}
-}
-@media (min-width:1280px){
-/* the two gift apps: the text a little larger again, between the size it had (17.2px) and the last one (15.5px) */
-html body#heb#heb#heb#heb#heb#heb#heb#heb#heb .he3rt .r:not(.h)>p{font-size:16.2px!important}
+/* the contact sticker stands further left, less on top of the last letter */
+html body#heb#heb#heb#heb#heb#heb#heb#heb#heb .contact.ct2 .ct-stk{translate:-36px -6px}
 }
 @media (min-width:1001px){
+/* the two gift apps: the text at the size it had */
+html body#heb#heb#heb#heb#heb#heb#heb#heb#heb .he3rt .r:not(.h)>p{font-size:clamp(15.5px,calc(.883*var(--vw1,1vw) + 5.24px),17.2px)!important}
 /* "a sweet greeting film": the line under it lighter and closer */
 html body#heb#heb#heb#heb#heb#heb#heb#heb#heb .uf2 .pk-hd .sub2{font-weight:300!important;margin-top:-7px!important}
 }
@@ -3946,7 +3944,7 @@ function layout(){
  sm.forEach(function(e){if(e!==tl)e.style.removeProperty('font-size');});
  var kp=1;for(var i=0;i<2;i++){var w=sm[i].getBoundingClientRect().width,room=x[i+1]-x[i]-14;if(w>room)kp=Math.min(kp,room/w);}
  if(kp<1){sm.forEach(function(e){var fz=parseFloat(getComputedStyle(e).fontSize);e.style.setProperty('font-size',(fz*kp).toFixed(2)+'px','important');});}
- /* round 9: laptops and desktops (1001px and up) start from the one full size at every width; the wording condenses instead of the type shrinking */var DK=innerWidth>=1001,f0=DK?16.67:Math.max(13,Math.min(19.5,cr.width*.0195)),TK=DK?1.393:1.08,best=null;/* he9: computers - running text 15.5px as drawn (the research table's size), the step names as they were */
+ /* round 9: laptops and desktops (1001px and up) start from the one full size at every width; the wording condenses instead of the type shrinking */var DK=innerWidth>=1001,f0=DK?21.5:Math.max(13,Math.min(19.5,cr.width*.0195)),TK=1.08,best=null;/* he9: computers - running text 15.5px as drawn (the research table's size), the step names as they were */
  for(var f=f0;f>=11&&!best;f-=.25){
   var ft=f*TK,gap=Math.max(26,f*2.3),k=f/REF,kt=ft/REF;
   var av=[x[1]-gap-x[0],x[2]-gap-x[1],innerR-x[2]];
@@ -4285,13 +4283,6 @@ run();addEventListener('load',function(){run();setTimeout(run,400)});addEventLis
 var RULES=[
 ["section.hero>div>p.s31.s31h.lede2",22.77,1174],
 ["div>p.s31.s31h.lede2>span.hl",22.77,1174],
-[".idea .grid .s31o",18.1,1000],
-["#story .sec .s31b",18.1,1000],
-[".summary .sc .s31p",18.29,1174],
-["#story .sec.ctx .tl .tl7-p span",15.5,1000],
-[".pcs .pc .pq7>span,div.r4pq>div.pq7>span",17.99,1174],
-[".he3rt .r:not(.h)>p",16.2,1279],
-[".ft .ft-txt .s31e",20.3,1535],
 [".contact .ct-h",57.8,1344,1],
 [".contact .ct-p .pd",23.1,1344,1]
 ];

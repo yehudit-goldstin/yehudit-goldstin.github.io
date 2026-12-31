@@ -3905,15 +3905,15 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(sch);
 <script id="s36-warm" src="../he/ready.js" defer></script>
 
 
+
+
 <style id="he10">
 /* ===== he10: Hebrew case studies, round 10 (computers) ===== */
 @media (min-width:1001px){
 /* the section labels are in Hebrew now: the letters stand closer than the Latin ones did */
 html body#heb#heb#heb#heb#heb#heb#heb#heb#heb .grid .lab,html body#heb#heb#heb#heb#heb#heb#heb#heb#heb #story .lab{letter-spacing:.02em!important}
-/* the lines under the big section headings: about 18px (three quarters of the size they had), in a light weight; the script below brings them a fifth closer to the heading */
-html body#heb#heb#heb#heb#heb#heb#heb#heb#heb #story .sec .s31b{zoom:.75;font-weight:300!important}
-html body#heb#heb#heb#heb#heb#heb#heb#heb#heb section.idea .grid .s31o{zoom:.79;font-weight:300!important}
-html body#heb#heb#heb#heb#heb#heb#heb#heb#heb #story .sec.ctx>div>p.w10h.body{zoom:.78;font-weight:300!important}
+/* the contact sticker stands further left, less on top of the last letter */
+html body#heb#heb#heb#heb#heb#heb#heb#heb#heb .contact.ct2 .ct-stk{translate:-36px -6px}
 }
 @media (min-width:1001px){
 /* "what sets Eventy apart": the three cards stand as far under the heading as they did before */
@@ -3921,6 +3921,8 @@ html body#heb#heb#heb#heb#heb#heb#heb#heb#heb .summary.diffc{margin-top:88px!imp
 /* the three personas: the quotes in regular weight, and shorter cards */
 html body#heb#heb#heb#heb#heb#heb#heb#heb#heb .pcs .pc .pq7,html body#heb#heb#heb#heb#heb#heb#heb#heb#heb .pcs .pc .pq7 *{font-weight:400!important}
 html body#heb#heb#heb#heb#heb#heb#heb#heb#heb .pcs .pc{padding-bottom:21px!important}
+/* the six services: a little heavier and larger */
+html body#heb#heb#heb#heb#heb#heb#heb#heb#heb ul.tasks .tk-l .text-desktop{font-weight:520!important;zoom:1.07}
 }
 </style><script id="he10-js">
 /* he10: the line under each big section heading stands a fifth closer to its heading (the size and the weight are set in the styles) */
@@ -5544,14 +5546,6 @@ run();addEventListener('load',function(){run();setTimeout(run,400)});addEventLis
 var RULES=[
 ["section.hero>div.lt>p.s31.s31h.lede2",24.49,1174],
 ["div.lt>p.s31.s31h.lede2>span.hl",24.49,1174],
-[".idea .grid .s31o",18.1,1000],
-["#story .sec .s31b",18.1,1000],
-["#story .sec.ctx .uniq",21,1000],
-[".summary .sc .s31p",21.03,1174],
-["ul.tasks .tk-l .text-desktop",20.35,1174],
-[".pcs .pc .pq7>span",20.33,1174],
-[".pcs .pc>.w14",20.33,1174],
-[".comp .cc .w14",19.09,1174],
 [".ds-h .ds10,.ds-h .ds10 *",15.5,1174],
 ["div.ds-h>span.ds-k>span.he3-en",15,1174],
 ["div.ds-h>span.ds-s>span.he3-en",15.5,1174],
@@ -5559,10 +5553,11 @@ var RULES=[
 ["div.sw>div.sw-i>span",13.5,1174],
 ["div.ds-h>span.ds-s.ds-font>b",15.5,1174],
 ["div.ty-r>div>span",13,1174],
-[".decs .dc .s31f",20.3,1000],
-["ul.checks>li>span.s31.s31k",20.09,1174],
 [".summary:not(.diffc) .s31t",22.84,1408,1],
 [".summary.diffc .s31t",20.35,1408,1],
+[".summary .s31p",20.76,1408,1],
+[".pcs .pq7 span",23.26,1408,1],
+[".comp .cc .w14",18.47,1408,1],
 [".contact .ct-h",57.8,1344,1],
 [".contact .ct-p .pd",23.1,1344,1]
 ];
