@@ -1001,4 +1001,40 @@ function run(){var h=document.querySelector('.td-intro h1'),l=document.querySele
 function later(){clearTimeout(t);t=setTimeout(run,300)}
 run();addEventListener('load',later);addEventListener('resize',later);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(later);setTimeout(run,1500);
 })();</script>
+
+<style id="he9">
+/* ===== he9: Hebrew, round 9 (computers only: nothing here applies on phone-size screens) ===== */
+@media (min-width:769px){
+/* the two ways back at the end of a project: the weight of the words and the thickness of the arrow of "send a message" */
+html body#heb#heb#heb#heb#heb#heb#heb#heb .ebk,html body#heb#heb#heb#heb#heb#heb#heb#heb .ebk .t{font-weight:500!important}
+html body#heb#heb#heb#heb#heb#heb#heb#heb .ebk .c svg{stroke-width:2.07!important}
+/* the project facts: the values in regular weight, lighter than they were */
+html body#heb#heb#heb#heb#heb#heb#heb#heb :is(.td-meta,.tr-meta,.ps-meta) dd,html body#heb#heb#heb#heb#heb#heb#heb#heb :is(.td-meta,.tr-meta,.ps-meta) dd *{font-weight:400!important}
+}
+/* ----- terracotta invitation: the two cards on the right and the line on the left, as on the English page; smaller words, larger cards, less room between them ----- */
+@media (min-width:861px){
+html body#heb#heb#heb#heb#heb#heb#heb#heb .stg.tc2{direction:ltr!important;grid-template-columns:max-content minmax(0,1fr)!important;column-gap:clamp(44px,calc(7.4*var(--vw1)),128px)!important;padding-left:var(--pi)!important;padding-right:var(--pi)!important}
+html body#heb#heb#heb#heb#heb#heb#heb#heb .stg.tc2 .tc-tx{direction:rtl!important;text-align:right!important}
+html body#heb#heb#heb#heb#heb#heb#heb#heb .stg.tc2 .tc-tx .sub{font-size:clamp(19px,calc(1.95*var(--vw1)),32px)!important;max-width:7em!important}
+html body#heb#heb#heb#heb#heb#heb#heb#heb .stg.tc2 .tcw{justify-self:end!important;width:min(100%,1070px,calc((100vh - 84px)*1.13))!important}
+html body#heb#heb#heb#heb#heb#heb#heb#heb .tcs .mb{inset:-60cqw -60cqw -60cqw -300cqw!important;background-position:0 0!important}
+html body#heb#heb#heb#heb#heb#heb#heb#heb .tcs .ph{left:-82.680%!important;right:auto!important;-webkit-mask-image:linear-gradient(90deg,transparent 13%,rgba(0,0,0,.3) 21%,rgba(0,0,0,.6) 30%,rgba(0,0,0,.86) 38%,#000 46%)!important;mask-image:linear-gradient(90deg,transparent 13%,rgba(0,0,0,.3) 21%,rgba(0,0,0,.6) 30%,rgba(0,0,0,.86) 38%,#000 46%)!important}
+html body#heb#heb#heb#heb#heb#heb#heb#heb .tcc{left:0!important;right:auto!important}
+html body#heb#heb#heb#heb#heb#heb#heb#heb .tcc.r{left:52.474%!important;right:auto!important}
+html body#heb#heb#heb#heb#heb#heb#heb#heb .tcf .a{box-shadow:.4cqw .45cqw 1.1cqw rgba(35,40,52,.32)!important}
+html body#heb#heb#heb#heb#heb#heb#heb#heb .tcf .b{box-shadow:-.4cqw .45cqw 1.1cqw rgba(35,40,52,.32)!important}
+}
+@media (min-width:1729px){
+html body#heb#heb#heb#heb#heb#heb#heb#heb .stg.tc2{column-gap:92px!important}
+html body#heb#heb#heb#heb#heb#heb#heb#heb .stg.tc2 .tc-tx .sub{font-size:27px!important}
+html body#heb#heb#heb#heb#heb#heb#heb#heb .tcs .ph{left:calc(100% + var(--pm) - 100vw)!important;right:auto!important;object-position:60% 30%!important;-webkit-mask-image:linear-gradient(90deg,transparent 28%,rgba(0,0,0,.22) 35%,rgba(0,0,0,.55) 42%,#000 53%)!important;mask-image:linear-gradient(90deg,transparent 28%,rgba(0,0,0,.22) 35%,rgba(0,0,0,.55) 42%,#000 53%)!important}
+}
+</style><script id="he9-js">
+/* he9 (computers): next project - 1.3 times the room above its top line */
+(function(){try{var e=document.querySelector('.enx');if(!e)return;var mq=matchMedia('(min-width:769px)'),t,mine=null;
+function fit(){if(mine!==null&&e.style.getPropertyValue('margin-top')===mine)e.style.removeProperty('margin-top');mine=null;if(!mq.matches)return;
+var m=parseFloat(getComputedStyle(e).marginTop)||0;if(m>0){e.style.setProperty('margin-top',(m*1.3).toFixed(1)+'px','important');mine=e.style.getPropertyValue('margin-top');}}
+fit();addEventListener('resize',function(){clearTimeout(t);t=setTimeout(fit,120);});addEventListener('load',fit);
+}catch(e){}})();
+</script>
 </body></html>

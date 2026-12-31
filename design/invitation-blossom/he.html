@@ -1121,4 +1121,37 @@ function run(){var h=document.querySelector('.td-intro h1'),l=document.querySele
 function later(){clearTimeout(t);t=setTimeout(run,300)}
 run();addEventListener('load',later);addEventListener('resize',later);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(later);setTimeout(run,1500);
 })();</script>
+
+<style id="he9">
+/* ===== he9: Hebrew, round 9 (computers only: nothing here applies on phone-size screens) ===== */
+@media (min-width:769px){
+/* the two ways back at the end of a project: the weight of the words and the thickness of the arrow of "send a message" */
+html body#heb#heb#heb#heb#heb#heb#heb#heb .ebk,html body#heb#heb#heb#heb#heb#heb#heb#heb .ebk .t{font-weight:500!important}
+html body#heb#heb#heb#heb#heb#heb#heb#heb .ebk .c svg{stroke-width:2.07!important}
+/* the project facts: the values in regular weight, lighter than they were */
+html body#heb#heb#heb#heb#heb#heb#heb#heb :is(.td-meta,.tr-meta,.ps-meta) dd,html body#heb#heb#heb#heb#heb#heb#heb#heb :is(.td-meta,.tr-meta,.ps-meta) dd *{font-weight:400!important}
+}
+</style><script id="he9-js">
+/* he9 (computers): next project - 1.3 times the room above its top line */
+(function(){try{var e=document.querySelector('.enx');if(!e)return;var mq=matchMedia('(min-width:769px)'),t,mine=null;
+function fit(){if(mine!==null&&e.style.getPropertyValue('margin-top')===mine)e.style.removeProperty('margin-top');mine=null;if(!mq.matches)return;
+var m=parseFloat(getComputedStyle(e).marginTop)||0;if(m>0){e.style.setProperty('margin-top',(m*1.3).toFixed(1)+'px','important');mine=e.style.getPropertyValue('margin-top');}}
+fit();addEventListener('resize',function(){clearTimeout(t);t=setTimeout(fit,120);});addEventListener('load',fit);
+}catch(e){}})();
+/* he9: laptops (1181-1439px): the name is a touch smaller, exactly as wide as the first line of the text under it (it starts over the last letter of that line). Only what this script set itself is ever taken back, so phones and other widths keep their own sizes */
+(function(){try{var h=document.querySelector('.td-intro h1.en-h1'),p=document.querySelector('.td-intro .td-lead');if(!h||!p)return;var t,mine={};
+function put(k,v){h.style.setProperty(k,v,'important');mine[k]=h.style.getPropertyValue(k);}
+function clear(){for(var k in mine){if(h.style.getPropertyValue(k)===mine[k])h.style.removeProperty(k);}mine={};}
+function fit(){clear();var w=innerWidth;if(w<1181||w>1439)return;
+var ld=[].filter.call(p.querySelectorAll('.ld'),function(e){return e.getClientRects().length;})[0];if(!ld)return;
+var g=document.createRange();g.selectNodeContents(ld);var rc=[].filter.call(g.getClientRects(),function(c){return c.width>2;});if(!rc.length)return;
+var top=rc[0].top,l=1e9,r=-1e9;rc.forEach(function(c){if(Math.abs(c.top-top)<c.height*.6){l=Math.min(l,c.left);r=Math.max(r,c.right);}});
+var g2=document.createRange();g2.selectNodeContents(h);var hr=g2.getBoundingClientRect(),fs=parseFloat(getComputedStyle(h).fontSize),k=(r-l)/hr.width;
+if(!(k>.86&&k<1.02))return;
+put('font-size',(fs*k).toFixed(2)+'px');
+var hr2=g2.getBoundingClientRect(),d=r-hr2.right;if(Math.abs(d)>.4&&Math.abs(d)<24)put('translate',d.toFixed(1)+'px 0px');}
+function later(){clearTimeout(t);t=setTimeout(fit,140);}
+fit();addEventListener('resize',later);addEventListener('load',fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);[400,1500].forEach(function(ms){setTimeout(fit,ms);});
+}catch(e){}})();
+</script>
 </body></html>
