@@ -299,6 +299,7 @@ html:root:root:root body .hero .tags>span[data-p="2"],html:root:root:root body .
 @media (max-width:1000px){html:root:root body .hero .tags>span[data-p="5"]{order:1}html:root:root body .hero .tags>span[data-p="2"]{order:2}html:root:root body .hero .tags>span[data-p="7"]{order:3}html:root:root body .hero .tags>span[data-p="1"]{order:4}html:root:root body .hero .tags>span[data-p="9"]{order:5}html:root:root body .hero .tags>span[data-p="3"]{order:6}html:root:root body .hero .tags>span[data-p="8"]{order:7}html:root:root body .hero .tags>span[data-p="4"]{order:8}}
 @media (min-width:769px){html:root body .hero .tags{padding-top:clamp(22px,2.4vw,36px)!important}}</style>
 <style id="he5-ct">#heb#heb#heb#heb #contact .ct-h,#heb#heb#heb#heb #contact .ct-h *{font-family:'IBM Plex Sans Hebrew','Raleway',system-ui,sans-serif!important}</style>
+<style id="he7">@media (min-width:1001px){html body#heb#heb#heb#heb#heb#heb .grid h2.fit1{margin-bottom:15px!important}html body#heb#heb#heb#heb#heb#heb .sec>div>h2~.s31.s31b{margin-top:-10px!important}html body#heb#heb#heb#heb#heb#heb .summary.diffc{margin-top:59px!important}html body#heb#heb#heb#heb#heb#heb .comp{margin-top:91px!important}}@media (max-width:1000px){html body#heb#heb#heb#heb#heb#heb .summary.diffc{margin-top:29px!important}html body#heb#heb#heb#heb#heb#heb .comp{margin-top:45px!important}}html body#heb#heb#heb#heb#heb#heb ul.tasks .tk-l::before{background:#41496b!important}</style>
 </head><body id="heb">
 <script>(function(){try{
 /* Open every page at the very top, instantly (no visible scrolling). Smooth scrolling only for in-page links. */
@@ -5405,3 +5406,60 @@ html:root:root body #story .sec.ctx .uniq{zoom:1.17}
 /* Let's Work Together, the line under it and the icons: a little further right, under "Graphic design work" (the form keeps its place) */
 @media (min-width:861px){html:root:root body section#contact.contact.ct2 .ct-l{translate:-clamp(10px,1vw,18px) 0}}
 </style>
+<script id="he7-js">(function(){
+/* texts that were growing on large screens stop at the size they have on a 1408px screen */
+var CAP=[[".summary:not(.diffc) .s31t", 22.84], [".summary .s31p", 20.76], [".summary.diffc .s31t", 20.35], ["ul.tasks .tk-l .text-desktop", 20], [".pcs .pq7 span", 26.73], [".comp .cc .w14", 18.47]],W=1408,mo=null,t;
+function cap(){
+  if(mo)mo.disconnect();
+  var wide=innerWidth>W,seen=[];
+  CAP.forEach(function(c){document.querySelectorAll(c[0]).forEach(function(e){
+    if(e.__h7c!==undefined&&e.style.getPropertyValue('font-size')===e.__h7c){
+      if(e.__h7v)e.style.setProperty('font-size',e.__h7v,e.__h7p);else e.style.removeProperty('font-size');
+    }
+    e.__h7c=undefined;seen.push(e);
+    if(!wide)return;
+    var fs=parseFloat(getComputedStyle(e).fontSize);
+    if(fs>c[1]+.05){
+      e.__h7v=e.style.getPropertyValue('font-size');e.__h7p=e.style.getPropertyPriority('font-size');
+      e.style.setProperty('font-size',c[1]+'px','important');e.__h7c=e.style.getPropertyValue('font-size');
+    }
+  })});
+  if(window.MutationObserver){
+    if(!mo)mo=new MutationObserver(function(){clearTimeout(t);t=setTimeout(cap,120)});
+    seen.forEach(function(e){mo.observe(e,{attributes:true,attributeFilter:['style']});if(e.parentElement)mo.observe(e.parentElement,{attributes:true,attributeFilter:['style']})});
+  }
+}
+function later(){clearTimeout(t);t=setTimeout(cap,300)}
+if(document.readyState==='complete')later();else addEventListener('load',later);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(later);
+addEventListener('resize',later);setTimeout(cap,1600);setTimeout(cap,3500);
+})();
+
+(function(){
+/* texts that were growing on large screens stop at the size they have on a 1344px screen */
+var CAP=[[".contact .ct-h", 57.8], [".contact .ct-p .pd", 23.1]],W=1344,mo=null,t;
+function cap(){
+  if(mo)mo.disconnect();
+  var wide=innerWidth>W,seen=[];
+  CAP.forEach(function(c){document.querySelectorAll(c[0]).forEach(function(e){
+    if(e.__h7c!==undefined&&e.style.getPropertyValue('font-size')===e.__h7c){
+      if(e.__h7v)e.style.setProperty('font-size',e.__h7v,e.__h7p);else e.style.removeProperty('font-size');
+    }
+    e.__h7c=undefined;seen.push(e);
+    if(!wide)return;
+    var fs=parseFloat(getComputedStyle(e).fontSize);
+    if(fs>c[1]+.05){
+      e.__h7v=e.style.getPropertyValue('font-size');e.__h7p=e.style.getPropertyPriority('font-size');
+      e.style.setProperty('font-size',c[1]+'px','important');e.__h7c=e.style.getPropertyValue('font-size');
+    }
+  })});
+  if(window.MutationObserver){
+    if(!mo)mo=new MutationObserver(function(){clearTimeout(t);t=setTimeout(cap,120)});
+    seen.forEach(function(e){mo.observe(e,{attributes:true,attributeFilter:['style']});if(e.parentElement)mo.observe(e.parentElement,{attributes:true,attributeFilter:['style']})});
+  }
+}
+function later(){clearTimeout(t);t=setTimeout(cap,300)}
+if(document.readyState==='complete')later();else addEventListener('load',later);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(later);
+addEventListener('resize',later);setTimeout(cap,1600);setTimeout(cap,3500);
+})();</script>

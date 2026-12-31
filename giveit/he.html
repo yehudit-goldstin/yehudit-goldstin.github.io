@@ -2229,6 +2229,7 @@ html body .gdw .t{letter-spacing:.07em}
 #heb#heb#heb#heb .he3rt .k.ok.up svg{width:16px!important;height:16px!important}
 </style>
 <style id="he5-ct">#heb#heb#heb#heb #contact .ct-h,#heb#heb#heb#heb #contact .ct-h *{font-family:'IBM Plex Sans Hebrew','Raleway',system-ui,sans-serif!important}</style>
+<style id="he7">@media (min-width:1001px){html body#heb#heb#heb#heb#heb#heb .idea .grid h2{margin-bottom:13px!important}html body#heb#heb#heb#heb#heb#heb .summary.diffc .sc .s31p{margin-top:8px!important}html body#heb#heb#heb#heb#heb#heb .summary.diffc .sc>svg.sci{width:44px!important;height:44px!important}}html body#heb#heb#heb#heb#heb#heb ol.tl .tl7-ln.l0{background-image:linear-gradient(270deg,#00a8b4,#ef0a80)!important}html body#heb#heb#heb#heb#heb#heb ol.tl .tl7-ln.l1{background-image:linear-gradient(270deg,#ef0a80,#e3a83c)!important}html body#heb#heb#heb#heb#heb#heb ol.tl .tl7-ln.l2{background-image:linear-gradient(270deg,#e3a83c,#fbf0d8)!important}</style>
 </head><body id="heb">
 <script>(function(){try{
 /* Open every page at the very top, instantly (no visible scrolling). Smooth scrolling only for in-page links. */
@@ -3284,7 +3285,7 @@ if(C.checks){var cl=q('.checks li'),ul=q('.checks')[0],w5=inner(ul)-36,zc=WD()?Z
 /* the five phones: number, title, text and button start on the left edge of the coloured panel above them */
 if(C.feat){var ft=q('.ft'),bx=ft.map(function(a){return a.querySelector('.ft-txt');});bx.forEach(function(b){S(b,{translate:'0px 0px'});});
 var lft=ft.map(function(a){return a.querySelector('.ft-bg').getBoundingClientRect().left;}),av6=[];
-bx.forEach(function(b,i){var src=i?lft[i-1]:lft[1],h3=b.querySelector('h3'),d=src-h3.getBoundingClientRect().left;b._d=d;S(b,{translate:d.toFixed(1)+'px 0px'});
+bx.forEach(function(b,i){var src=i?lft[i-1]:lft[1],h3=b.querySelector('h3'),d=src-h3.getBoundingClientRect().left;b._d=d;S(b,{translate:(d+(b._he7||0)).toFixed(1)+'px 0px'});
 var vis=ft[i].querySelector('.ph')||ft[i].querySelector('.ft-vis'),lim=(i%2===0?vis.getBoundingClientRect().left-26:q('.fts')[0].getBoundingClientRect().right+4)-src;av6.push(lim);});
 var r6=pick(C.feat,av6,I(FEAT),400,LC);bx.forEach(function(b,i){var n=node('ft'+i,b.querySelector('h3'),'after','div','s31e');txt(n,C.feat[r6.i][i]);S(n,{'font-size':r6.f.toFixed(2)+'px'});});}
 }
@@ -4133,3 +4134,60 @@ addEventListener('load',function(){run();[600,1600,3000].forEach(function(t){set
 
 
 <script id="tune-g2js">(function(){var l=document.querySelector('header .logo');if(!l||l.children.length)return;l.innerHTML=l.textContent.trim().replace(/i/g,'<span class="yi">i</span>');})();</script>
+<script id="he7-js">(function(){
+/* final screens: where the text is on the right, the end of its button sits as far from the coloured rectangle
+   as the text on the left sits from its rectangle. The page's own layout script places each text block (translate);
+   this adds an offset to it (b._he7), which that script keeps on its later runs. */
+var real=window.__real&&window.__real.rect,R=real||function(e){return e.getBoundingClientRect()},M=real?-1:1;
+var fts=[].slice.call(document.querySelectorAll('.fts > article.ft'));if(!fts.length)return;var t;
+function tx(e){var v=parseFloat(getComputedStyle(e).translate);return isFinite(v)?v:0}
+function run(){
+  var on=document.documentElement.classList.contains('s31on'),G=null,items=[];
+  fts.forEach(function(ft){
+    var b=ft.querySelector('.ft-txt'),bg=ft.querySelector('.ft-bg'),btn=b&&b.querySelector('a.r3try'),h=b&&b.querySelector('h3');
+    if(!b||!bg||!h)return;
+    var base=on&&isFinite(b._d)?b._d:0,k=M*(base-tx(b)),p=R(bg),x=R(b),hr=R(h);
+    if(!p.width||x.top>p.bottom||x.bottom<p.top){b._he7=0;return}
+    if(hr.right+k<=p.left+1){var g=p.left-(hr.right+k);G=(G===null)?g:Math.min(G,g);b._he7=0;items.push([b,base,0])}
+    else if(btn)items.push([b,base,R(btn).left+k-p.right]);
+  });
+  items.forEach(function(it){
+    var o=(G!==null&&it[2]-G>2)?M*-(it[2]-G):0;
+    it[0]._he7=o;
+    if(on||o)it[0].style.setProperty('translate',(it[1]+o).toFixed(1)+'px 0px','important');
+  });
+}
+function later(){clearTimeout(t);t=setTimeout(run,320)}
+if(document.readyState==='complete')later();else addEventListener('load',later);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(later);
+addEventListener('resize',function(){later();setTimeout(run,1200)});setTimeout(run,1800);setTimeout(run,3700);setTimeout(run,6500);
+})();
+
+(function(){
+/* texts that were growing on large screens stop at the size they have on a 1344px screen */
+var CAP=[[".contact .ct-h", 57.8], [".contact .ct-p .pd", 23.1]],W=1344,mo=null,t;
+function cap(){
+  if(mo)mo.disconnect();
+  var wide=innerWidth>W,seen=[];
+  CAP.forEach(function(c){document.querySelectorAll(c[0]).forEach(function(e){
+    if(e.__h7c!==undefined&&e.style.getPropertyValue('font-size')===e.__h7c){
+      if(e.__h7v)e.style.setProperty('font-size',e.__h7v,e.__h7p);else e.style.removeProperty('font-size');
+    }
+    e.__h7c=undefined;seen.push(e);
+    if(!wide)return;
+    var fs=parseFloat(getComputedStyle(e).fontSize);
+    if(fs>c[1]+.05){
+      e.__h7v=e.style.getPropertyValue('font-size');e.__h7p=e.style.getPropertyPriority('font-size');
+      e.style.setProperty('font-size',c[1]+'px','important');e.__h7c=e.style.getPropertyValue('font-size');
+    }
+  })});
+  if(window.MutationObserver){
+    if(!mo)mo=new MutationObserver(function(){clearTimeout(t);t=setTimeout(cap,120)});
+    seen.forEach(function(e){mo.observe(e,{attributes:true,attributeFilter:['style']});if(e.parentElement)mo.observe(e.parentElement,{attributes:true,attributeFilter:['style']})});
+  }
+}
+function later(){clearTimeout(t);t=setTimeout(cap,300)}
+if(document.readyState==='complete')later();else addEventListener('load',later);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(later);
+addEventListener('resize',later);setTimeout(cap,1600);setTimeout(cap,3500);
+})();</script>
