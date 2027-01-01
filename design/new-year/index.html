@@ -947,4 +947,5 @@ var io=new IntersectionObserver(function(es){es.forEach(function(e){var full=e.i
 if(first){first=false;if(full){io.disconnect();}return;}
 if(!full)return;io.disconnect();st.classList.remove('on');void st.offsetWidth;setTimeout(function(){st.classList.add('on');st.dispatchEvent(new Event('replay'));},60);});},{threshold:[0,.9]});
 io.observe(card);}catch(e){}})();</script>
+<script id="mfx4js">(function(){if(!matchMedia("(max-width:768px)").matches)return;var go=function(){document.querySelectorAll('img[loading="lazy"]').forEach(function(i){i.loading="eager"});document.querySelectorAll('video').forEach(function(v){if(v.preload!=="auto"){v.preload="auto";if(v.paused&&v.readyState===0&&(v.getAttribute("src")||v.querySelector("source[src]")))v.load()}})};go();addEventListener("load",go);})();</script>
 </body></html>
